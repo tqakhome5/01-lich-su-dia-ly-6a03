@@ -13,3 +13,4 @@ pages/
 Thumbs.db
 *.tmp
 *.log
+.agent-state/

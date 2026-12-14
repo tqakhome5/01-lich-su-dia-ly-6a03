@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
   <title>Quả Địa Cầu 3D: Kinh độ, Vĩ độ, 24 Múi giờ GMT &amp; Google Maps — Địa lí 6</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -20,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
   <style>
-    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
     .globe-canvas { touch-action: none; cursor: grab; }
     .globe-canvas:active { cursor: grabbing; }
     .tz-cell { transition: transform 0.15s ease, box-shadow 0.15s ease; }
@@ -30,100 +31,98 @@
     .no-scrollbar::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.45); border-radius: 999px; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+<body class="khtn-page antialiased" data-subject="dia-li">
 
-  <!-- HERO HEADER -->
-  <header class="bg-gradient-to-br from-slate-900 via-indigo-950 to-sky-900 text-white shadow-xl">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <a href="index.html" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold transition">🏠 Trang chủ</a>
-          <a href="ban-do-dia-li-lop-6.html" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold transition">← Bản đồ Địa lí 6</a>
-          <a href="on-tap-chuong-1-ban-do.html" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold transition">🧭 Ôn tập Chương 1</a>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="speakFullPage()" data-tts-id="full" type="button" class="tts-btn px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow cursor-pointer transition">🔊 Nghe giảng toàn bộ</button>
-          <button id="themeToggle" type="button" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold cursor-pointer transition"><span id="themeIcon">🌙</span> <span id="themeLabel">Tối</span></button>
-        </div>
-      </div>
-
-      <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold mb-2">
-        🌍 MÔ PHỎNG 3D KÉP • ĐỊA LÍ 6 (CHƯƠNG 1 &amp; 24 MÚI GIỜ)
-      </span>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-        Quả Địa Cầu 3D: Kinh độ, Vĩ độ, 24 Múi giờ GMT &amp; Bí mật Google Maps
-      </h1>
-      <p class="mt-2.5 text-sm sm:text-base text-sky-100 max-w-3xl leading-relaxed">
-        Học từng bước siêu dễ: <strong>Bước 1</strong> xoay Quả Địa Cầu Khái Niệm (sạch sẽ, nhìn rõ Xích đạo, Chí tuyến, Vòng cực, Kinh độ gắn thẳng Múi giờ). <strong>Bước 2</strong> xem ngay lúc này ở Hà Nội thì bạn bè ở Nhật, Singapore, Úc, Pháp, Đức, Mỹ (từ New York đến Hollywood, Alaska, Hawaii) đang đi học hay ngủ khò!
-      </p>
-
-      <!-- QUICK JUMP PILLS -->
-      <div class="mt-5 flex flex-wrap gap-2 text-xs font-bold">
-        <a href="#sec-concept-3d" class="px-3 py-1.5 rounded-xl bg-cyan-500/30 hover:bg-cyan-500/50 border border-cyan-300/40 transition">1. Địa Cầu 3D Khái Niệm</a>
-        <a href="#sec-friends-3d" class="px-3 py-1.5 rounded-xl bg-sky-500/30 hover:bg-sky-500/50 border border-sky-300/40 transition">2. Địa Cầu 3D Bạn Bè &amp; Giờ Thật</a>
-        <a href="#sec-gmt" class="px-3 py-1.5 rounded-xl bg-amber-500/30 hover:bg-amber-500/50 border border-amber-300/40 transition">3. Bảng 12 Nơi &amp; Thước 24 Múi Giờ</a>
-        <a href="#sec-gmaps" class="px-3 py-1.5 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/50 border border-emerald-300/40 transition">4. Google Maps &amp; Chương 1</a>
-        <a href="#sec-quiz" class="px-3 py-1.5 rounded-xl bg-rose-500/30 hover:bg-rose-500/50 border border-rose-300/40 transition">5. Kiểm tra 15 câu</a>
+  <!-- TOP BAR 1 DÒNG (Atlas v2.2 tự thu gọn Sidebar nhường sân khấu rộng cho 2 Quả Địa Cầu 3D) -->
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">🏠 Trang chủ</a>
+      <div class="khtn-header-actions">
+        <button onclick="speakFullPage()" data-tts-id="full" type="button" class="tts-btn khtn-icon-btn khtn-icon-btn-accent">🔊 <span class="khtn-btn-text">Nghe bài</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10">
+  <main class="w-full min-w-0 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- MASTHEAD GỌN + NGUYÊN LÝ GỐC -->
+    <section class="khtn-masthead space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-extrabold text-[var(--sub-dia-li)]">🌐 MÔ PHỎNG 3D KÉP · ĐỊA LÍ 6 (CHƯƠNG 1 &amp; 24 MÚI GIỜ)</span>
+        <span id="globe3dBestTag" class="text-sm font-bold text-[var(--sub-dia-li)]">Mục tiêu: Xoay 2 quả cầu &amp; Chinh phục 17 câu Quiz</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+        Quả Địa Cầu 3D: Kinh độ, Vĩ độ, 24 Múi giờ GMT &amp; Google Maps
+      </h1>
+      <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--sub-dia-li-soft)]">
+        <p class="text-[15.5px] font-bold leading-relaxed">
+          🔑 Nguyên lý gốc: Trái Đất hình cầu tự quay 360° từ <strong>Tây sang Đông</strong> trong 24 giờ ⇒ cứ cách nhau <strong>15° kinh tuyến</strong> chênh đúng <strong>1 múi giờ</strong>: bên Đông đón Mặt Trời sớm hơn (<strong>+</strong>), bên Tây muộn hơn (<strong>−</strong>)!
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-sm font-bold">
+        <a href="#sec-concept-3d" class="khtn-cta-subtle min-h-[44px]">1. Địa Cầu 3D Khái Niệm</a>
+        <a href="#sec-friends-3d" class="khtn-cta-subtle min-h-[44px]">2. Địa Cầu 3D Bạn Bè &amp; Giờ Thật</a>
+        <a href="#sec-gmt" class="khtn-cta-subtle min-h-[44px]">3. Thước 24 Múi Giờ</a>
+        <a href="#sec-gmaps" class="khtn-cta-subtle min-h-[44px]">4. Google Maps &amp; Ch.1</a>
+        <a href="#sec-quiz" class="khtn-cta-subtle min-h-[44px]">5. Kiểm tra 17 câu</a>
+      </div>
+    </section>
 
     <!-- ==================== PHẦN 1: QUẢ ĐỊA CẦU 3D #1 — KHÁI NIỆM SẠCH SẼ ==================== -->
     <section id="sec-concept-3d" class="rounded-3xl bg-white dark:bg-slate-900 border-2 border-cyan-400/60 dark:border-cyan-600/50 shadow-lg overflow-hidden">
       <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-cyan-50/80 to-indigo-50/70 dark:from-cyan-950/40 dark:to-indigo-950/30">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">Phần 1 • Học nền tảng trước (Không bị rối mắt!)</span>
+          <span class="text-sm font-extrabold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">Phần 1 • Học nền tảng trước (Không bị rối mắt!)</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
             🧭 Quả Địa Cầu 3D #1: Giải mã Cực, 5 Vĩ tuyến đặc biệt, 4 Bán cầu &amp; Kinh độ gắn Múi giờ
           </h2>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
             Quả cầu này <strong>giữ thật sạch sẽ</strong> (chưa gắn tên các nước) để bạn tập trung nhìn rõ từng đường kẻ trên Trái Đất. Bấm từng nút bên dưới để khám phá nhé!
           </p>
         </div>
-        <button onclick="speakConceptMode()" data-tts-id="concept" type="button" class="tts-btn px-3 py-1.5 rounded-full bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow cursor-pointer transition">
+        <button onclick="speakConceptMode()" data-tts-id="concept" type="button" class="tts-btn px-3 py-1.5 rounded-full bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold shadow cursor-pointer transition">
           🔊 Nghe giải thích mục này
         </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12">
         <!-- LEFT: CONCEPT 3D CANVAS -->
-        <div class="lg:col-span-7 p-4 sm:p-6 bg-slate-950 text-white flex flex-col justify-between">
+        <div class="lg:col-span-7 min-w-0 p-4 sm:p-6 bg-slate-950 text-white flex flex-col justify-between">
           <!-- 6 Step Mode Buttons -->
           <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
-            <button type="button" id="cBtn-ns" onclick="setConceptMode('ns')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition">1. Bắc / Nam</button>
-            <button type="button" id="cBtn-lat5" onclick="setConceptMode('lat5')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition">2. 5 Vĩ tuyến đặc biệt</button>
-            <button type="button" id="cBtn-ew" onclick="setConceptMode('ew')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition">3. Đông / Tây (Gốc 0°)</button>
-            <button type="button" id="cBtn-tz" onclick="setConceptMode('tz')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition">4. Kinh độ = Múi (+ / −)</button>
-            <button type="button" id="cBtn-date180" onclick="setConceptMode('date180')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition">5. Mốc +12 &amp; −12 (180°)</button>
-            <button type="button" id="cBtn-all" onclick="setConceptMode('all')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition">6. Tổng hợp</button>
-            <button type="button" id="cBtnSpin" onclick="toggleConceptSpin()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer transition">🔄 Tự xoay: TẮT</button>
+            <button type="button" id="cBtn-ns" onclick="setConceptMode('ns')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-sm font-bold cursor-pointer transition">1. Bắc / Nam</button>
+            <button type="button" id="cBtn-lat5" onclick="setConceptMode('lat5')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-sm font-bold cursor-pointer transition">2. 5 Vĩ tuyến đặc biệt</button>
+            <button type="button" id="cBtn-ew" onclick="setConceptMode('ew')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-sm font-bold cursor-pointer transition">3. Đông / Tây (Gốc 0°)</button>
+            <button type="button" id="cBtn-tz" onclick="setConceptMode('tz')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-sm font-bold cursor-pointer transition">4. Kinh độ = Múi (+ / −)</button>
+            <button type="button" id="cBtn-date180" onclick="setConceptMode('date180')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-sm font-bold cursor-pointer transition">5. Mốc +12 &amp; −12 (180°)</button>
+            <button type="button" id="cBtn-all" onclick="setConceptMode('all')" class="c-mode-btn px-2.5 py-1.5 rounded-xl text-sm font-bold cursor-pointer transition">6. Tổng hợp</button>
+            <button type="button" id="cBtnSpin" onclick="toggleConceptSpin()" class="px-2.5 py-1.5 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer transition">🔄 Tự xoay: TẮT</button>
           </div>
 
           <!-- Live Hemisphere Compass Indicator -->
-          <div id="conceptLiveCompass" class="mb-2 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold text-center transition">
+          <div id="conceptLiveCompass" class="mb-2 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-sm font-extrabold text-center transition">
             ➡️ Bạn đang nhìn: BÁN CẦU ĐÔNG • Kinh độ Đông (Đ) • Múi giờ DƯƠNG (+1 → +12)
           </div>
 
           <!-- Canvas 1 -->
           <div class="relative flex items-center justify-center my-1">
             <canvas id="conceptCanvas" width="560" height="450" class="globe-canvas w-full max-w-[540px] h-auto rounded-2xl"></canvas>
-            <div class="absolute bottom-2 left-2 right-2 text-center text-[11px] bg-slate-900/80 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-1.5 text-slate-200 pointer-events-none">
+            <div class="absolute bottom-2 left-2 right-2 text-center text-sm bg-slate-900/80 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-1.5 text-slate-200 pointer-events-none">
               👆 Kéo chuột hoặc ngón tay để xoay 360° • Quan sát Cực Bắc, Cực Nam, các đường vĩ tuyến ngang &amp; kinh tuyến dọc!
             </div>
           </div>
         </div>
 
         <!-- RIGHT: KID-FRIENDLY EXPLANATION PANEL -->
-        <div class="lg:col-span-5 p-5 sm:p-6 bg-slate-50/80 dark:bg-slate-900/70 flex flex-col justify-between gap-4">
+        <div class="lg:col-span-5 min-w-0 p-5 sm:p-6 bg-slate-50/80 dark:bg-slate-900/70 flex flex-col justify-between gap-4">
           <div id="conceptExplainBox" class="space-y-4">
             <!-- Populated by JS -->
           </div>
 
           <!-- Quick Legend Cheatsheet -->
-          <div class="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 space-y-2 text-xs">
-            <div class="font-extrabold text-slate-900 dark:text-white uppercase tracking-wide text-[11px]">📌 Bảng màu các đường quan trọng trên Quả Cầu 3D #1:</div>
+          <div class="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 space-y-2 text-sm">
+            <div class="font-extrabold text-slate-900 dark:text-white uppercase tracking-wide text-sm">📌 Bảng màu các đường quan trọng trên Quả Cầu 3D #1:</div>
             <div class="grid grid-cols-2 gap-1.5 text-slate-700 dark:text-slate-300 font-semibold">
               <div class="flex items-center gap-1.5"><span class="w-4 h-1 bg-rose-500 rounded inline-block"></span> Xích đạo (0°)</div>
               <div class="flex items-center gap-1.5"><span class="w-4 h-1 bg-amber-400 rounded inline-block"></span> Kinh tuyến gốc (0°)</div>
@@ -141,15 +140,15 @@
     <section id="sec-friends-3d" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
       <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Phần 2 • Áp dụng ngay vào đời sống hàng ngày</span>
+          <span class="text-sm font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Phần 2 • Áp dụng ngay vào đời sống hàng ngày</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
             🌐 Quả Địa Cầu 3D #2: Giờ Hà Nội Lúc Này &amp; Bạn Bè Khắp Thế Giới Đang Làm Gì?
           </h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Tự động lấy <strong>đúng giờ hiện tại ở Hà Nội</strong> để tính ra giờ ở 12 địa điểm (từ Nhật, Singapore, Úc, Pháp, Đức, New York đến <strong>Denver −7, Hollywood −8, Alaska −9, Hawaii −10</strong>). Bấm chọn ai là quả cầu tự bay tới ngay!
           </p>
         </div>
-        <button onclick="speakSection(2)" data-tts-id="sec2" type="button" class="tts-btn px-3 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 dark:bg-sky-900/50 dark:hover:bg-sky-900 text-sky-800 dark:text-sky-200 text-xs font-bold cursor-pointer transition">
+        <button onclick="speakSection(2)" data-tts-id="sec2" type="button" class="tts-btn px-3 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 dark:bg-sky-900/50 dark:hover:bg-sky-900 text-sky-800 dark:text-sky-200 text-sm font-bold cursor-pointer transition">
           🔊 Nghe hướng dẫn
         </button>
       </div>
@@ -159,18 +158,18 @@
         <div class="lg:col-span-7 p-4 sm:p-6 bg-slate-950 text-white flex flex-col justify-between relative">
           <!-- Layer toggles -->
           <div class="flex flex-wrap items-center gap-1.5 mb-3 z-10">
-            <button type="button" id="btnModeNormal" onclick="setGlobeOverlay('none')" class="overlay-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500 text-white cursor-pointer transition">🌍 Bình thường</button>
-            <button type="button" id="btnModeTZ" onclick="setGlobeOverlay('tz')" class="overlay-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer transition">🕒 Kinh độ + Múi giờ</button>
-            <button type="button" id="btnModeNS" onclick="setGlobeOverlay('ns')" class="overlay-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer transition">⬆️⬇️ Bắc / Nam</button>
-            <button type="button" id="btnModeEW" onclick="setGlobeOverlay('ew')" class="overlay-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer transition">⬅️➡️ Đông / Tây</button>
-            <button type="button" id="btnNightToggle" onclick="toggleNightLayer()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/25 border border-amber-400/50 text-amber-200 cursor-pointer transition">☀️🌙 Ngày/Đêm: BẬT</button>
-            <button type="button" id="btnSpinToggle" onclick="toggleAutoSpin()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer transition">🔄 Tự xoay: TẮT</button>
+            <button type="button" id="btnModeNormal" onclick="setGlobeOverlay('none')" class="overlay-btn px-2.5 py-1 rounded-lg text-sm font-bold bg-sky-500 text-white cursor-pointer transition">🌍 Bình thường</button>
+            <button type="button" id="btnModeTZ" onclick="setGlobeOverlay('tz')" class="overlay-btn px-2.5 py-1 rounded-lg text-sm font-bold bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer transition">🕒 Kinh độ + Múi giờ</button>
+            <button type="button" id="btnModeNS" onclick="setGlobeOverlay('ns')" class="overlay-btn px-2.5 py-1 rounded-lg text-sm font-bold bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer transition">⬆️⬇️ Bắc / Nam</button>
+            <button type="button" id="btnModeEW" onclick="setGlobeOverlay('ew')" class="overlay-btn px-2.5 py-1 rounded-lg text-sm font-bold bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer transition">⬅️➡️ Đông / Tây</button>
+            <button type="button" id="btnNightToggle" onclick="toggleNightLayer()" class="px-2.5 py-1 rounded-lg text-sm font-bold bg-amber-500/25 border border-amber-400/50 text-amber-200 cursor-pointer transition">☀️🌙 Ngày/Đêm: BẬT</button>
+            <button type="button" id="btnSpinToggle" onclick="toggleAutoSpin()" class="px-2.5 py-1 rounded-lg text-sm font-bold bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer transition">🔄 Tự xoay: TẮT</button>
           </div>
 
           <!-- Canvas 2 -->
           <div class="relative flex items-center justify-center my-1">
             <canvas id="globeCanvas" width="560" height="450" class="globe-canvas w-full max-w-[540px] h-auto rounded-2xl"></canvas>
-            <div class="absolute bottom-2 left-2 right-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] bg-slate-900/80 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-1.5 text-slate-200 pointer-events-none">
+            <div class="absolute bottom-2 left-2 right-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm bg-slate-900/80 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-1.5 text-slate-200 pointer-events-none">
               <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-500 inline-block"></span> Xích đạo 0°</span>
               <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span> Gốc 0° Greenwich</span>
               <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Bấm ghim để xem giờ &amp; sinh hoạt</span>
@@ -179,13 +178,13 @@
 
           <!-- Vietnam Real-Time Clock + Daily Life Presets -->
           <div class="mt-3 p-3.5 rounded-2xl bg-slate-900/90 border border-white/10 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span class="font-bold text-sky-300">🕒 Giờ Hà Nội (Việt Nam • GMT+7):</span>
               <span id="vnTimeDisplay" class="px-2.5 py-1 rounded-lg bg-sky-500/25 border border-sky-400/40 font-extrabold text-sm text-white">--:--</span>
             </div>
 
             <!-- 4 Everyday Presets for 6th Graders -->
-            <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <div class="flex flex-wrap gap-1.5 text-sm">
               <button type="button" id="presetNow" onclick="setNowVNTime()" class="preset-btn px-2.5 py-1 rounded-lg bg-emerald-500 text-white font-bold cursor-pointer transition">🕒 Giờ thật lúc này</button>
               <button type="button" id="presetMorning" onclick="setPresetVNTime(6, 30, 'presetMorning')" class="preset-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-bold cursor-pointer transition">🌅 06:30 (Dậy đi học)</button>
               <button type="button" id="presetNoon" onclick="setPresetVNTime(12, 0, 'presetNoon')" class="preset-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-bold cursor-pointer transition">☀️ 12:00 (Ăn cơm trưa)</button>
@@ -194,7 +193,7 @@
 
             <input id="vnHourSlider" type="range" min="0" max="1439" step="15" value="720" oninput="onVNSliderChange(this.value)"
               class="w-full accent-sky-400 cursor-pointer" />
-            <div class="flex justify-between text-[10px] text-slate-400 font-semibold">
+            <div class="flex justify-between text-sm text-slate-400 font-semibold">
               <span>00:00 (Ngủ say)</span>
               <span>06:00 (Thức dậy)</span>
               <span>12:00 (Ăn trưa)</span>
@@ -208,10 +207,10 @@
         <div class="lg:col-span-5 p-4 sm:p-5 flex flex-col justify-between gap-3.5 bg-slate-50/70 dark:bg-slate-900/60">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-700 dark:text-slate-200">
+              <h3 class="text-sm font-extrabold uppercase tracking-wide text-slate-700 dark:text-slate-200">
                 📍 Bấm chọn để bay tới trên quả cầu 3D:
               </h3>
-              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">17 địa điểm (đủ 4 góc Trái Đất)</span>
+              <span class="text-sm font-bold text-slate-500 dark:text-slate-400">17 địa điểm (đủ 4 góc Trái Đất)</span>
             </div>
             <div id="friendsGrid" class="grid grid-cols-2 gap-1.5 max-h-[300px] overflow-y-auto pr-1 no-scrollbar"></div>
           </div>
@@ -230,26 +229,26 @@
       <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg p-5 sm:p-7 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Phần 3 • Thước 24 Múi giờ &amp; Bảng tra cứu đầy đủ</span>
+            <span class="text-sm font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Phần 3 • Thước 24 Múi giờ &amp; Bảng tra cứu đầy đủ</span>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
               ⏰ Thước 24 Múi Giờ Thế Giới: GMT−12 → GMT 0 → GMT+12
             </h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Mỗi múi giờ rộng đúng <strong>15° kinh tuyến</strong> (`360° ÷ 24 giờ`). Toàn bộ giờ trên thước tự động tính theo <strong>giờ Hà Nội</strong> bạn đang chọn ở trên!
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Mỗi múi giờ rộng đúng <strong>15° kinh tuyến</strong> (360° ÷ 24 giờ). Toàn bộ giờ trên thước tự động tính theo <strong>giờ Hà Nội</strong> bạn đang chọn ở trên!
             </p>
           </div>
-          <button onclick="speakSection(3)" data-tts-id="sec3" type="button" class="tts-btn px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer transition">
+          <button onclick="speakSection(3)" data-tts-id="sec3" type="button" class="tts-btn px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-sm font-bold cursor-pointer transition">
             🔊 Nghe giải thích múi giờ
           </button>
         </div>
 
         <!-- Golden Rule 3-Column Box: TÂY (-) vs GỐC 0 vs ĐÔNG (+) & +12 / -12 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
           <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-700 space-y-1.5">
             <div class="font-extrabold text-amber-800 dark:text-amber-300 text-sm">⬅️ BÁN CẦU TÂY = MÚI GIỜ ÂM (−)</div>
             <p class="text-slate-700 dark:text-slate-300">• Nằm <strong>bên trái</strong> đường 0° (kinh độ ghi chữ <strong>T</strong>).</p>
             <p class="text-slate-700 dark:text-slate-300">• Gồm các múi: <strong>GMT−1 → GMT−12</strong> (Mặt Trời mọc muộn hơn → TRỪ giờ).</p>
-            <div class="px-2.5 py-1.5 rounded-xl bg-amber-200/70 dark:bg-amber-900/60 text-amber-950 dark:text-amber-100 font-extrabold text-xs">
+            <div class="px-2.5 py-1.5 rounded-xl bg-amber-200/70 dark:bg-amber-900/60 text-amber-950 dark:text-amber-100 font-extrabold text-sm">
               ⬇️ Múi ÂM nhỏ nhất: <strong>GMT−12</strong> (tại đường 180° — đón ngày mới muộn nhất!)
             </div>
           </div>
@@ -258,7 +257,7 @@
             <div class="font-extrabold text-sky-800 dark:text-sky-300 text-sm">⭐ RANH GIỚI GỐC: KINH TUYẾN 0°</div>
             <p class="text-slate-700 dark:text-slate-300">• Đi qua <strong>Greenwich (Luân Đôn, Anh)</strong> — gọi là <strong>GMT 0</strong>.</p>
             <p class="text-slate-700 dark:text-slate-300">• Không dương, không âm — là vạch chia đôi Đông và Tây!</p>
-            <div class="px-2.5 py-1.5 rounded-xl bg-sky-200/70 dark:bg-sky-900/60 text-sky-950 dark:text-sky-100 font-extrabold text-xs">
+            <div class="px-2.5 py-1.5 rounded-xl bg-sky-200/70 dark:bg-sky-900/60 text-sky-950 dark:text-sky-100 font-extrabold text-sm">
               🧮 Đổi từ Hà Nội (GMT+7): <strong>Giờ nơi đó = Giờ VN + (GMT − 7)</strong>
             </div>
           </div>
@@ -267,7 +266,7 @@
             <div class="font-extrabold text-emerald-800 dark:text-emerald-300 text-sm">➡️ BÁN CẦU ĐÔNG = MÚI GIỜ DƯƠNG (+)</div>
             <p class="text-slate-700 dark:text-slate-300">• Nằm <strong>bên phải</strong> đường 0° (kinh độ ghi chữ <strong>Đ</strong>).</p>
             <p class="text-slate-700 dark:text-slate-300">• Gồm các múi: <strong>GMT+1 → GMT+12</strong> (Mặt Trời mọc sớm hơn → CỘNG giờ).</p>
-            <div class="px-2.5 py-1.5 rounded-xl bg-emerald-200/70 dark:bg-emerald-900/60 text-emerald-950 dark:text-emerald-100 font-extrabold text-xs">
+            <div class="px-2.5 py-1.5 rounded-xl bg-emerald-200/70 dark:bg-emerald-900/60 text-emerald-950 dark:text-emerald-100 font-extrabold text-sm">
               ⬆️ Múi DƯƠNG lớn nhất: <strong>GMT+12</strong> (New Zealand, Fiji — đón năm mới sớm nhất!)
             </div>
           </div>
@@ -278,7 +277,7 @@
 
         <!-- Interactive 25-zone Ribbon (-12 to +12) -->
         <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs font-bold">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-sm font-bold">
             <span class="text-indigo-600 dark:text-indigo-400">← Bán cầu Tây (Kinh độ Tây • GMT−12 đến GMT−1)</span>
             <span class="text-emerald-600 dark:text-emerald-400">Bán cầu Đông (Kinh độ Đông • GMT+1 đến GMT+12) →</span>
           </div>
@@ -289,7 +288,7 @@
         <div id="tzInspector" class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 sm:p-5"></div>
 
         <!-- Note on DST -->
-        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800/70 text-xs sm:text-sm text-violet-900 dark:text-violet-200 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800/70 text-sm text-violet-900 dark:text-violet-200 leading-relaxed">
           <strong>💡 Mách nhỏ khỏi bất ngờ (Giờ mùa hè — DST):</strong> Việt Nam, Singapore, Nhật Bản và Hawaii giữ giờ <strong>không đổi quanh năm</strong>. Còn Pháp, Đức, Mỹ (New York, Denver, Los Angeles, Alaska) vào mùa hè (tháng 3–11) và Úc (Sydney) vào mùa hè Nam bán cầu (tháng 10–4) sẽ vặn đồng hồ sớm thêm <strong>+1 tiếng</strong> để tiết kiệm điện ban ngày.
         </div>
       </div>
@@ -300,12 +299,12 @@
           <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">
             📋 Bảng Tra Cứu Đầy Đủ 17 Địa Điểm: Tọa Độ, Bán Cầu, Múi Giờ &amp; Đang Làm Gì Lúc Này
           </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Bấm <strong>"Xem 3D"</strong> để bay thẳng tới điểm đó trên Quả Địa Cầu #2, hoặc bấm <strong>"Maps ↗"</strong> để mở Google Maps thật!
           </p>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 font-extrabold">
                 <th class="py-3 px-3.5">Địa điểm &amp; Người quen</th>
@@ -327,15 +326,15 @@
     <section id="sec-gmaps" class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Phần 4 • Ứng dụng thực tế</span>
+          <span class="text-sm font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Phần 4 • Ứng dụng thực tế</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
             📱 Google Maps hoạt động thế nào &amp; Liên quan gì đến Chương 1 Địa lí 6?
           </h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Mỗi lần mở Google Maps gọi xe, tìm đường đi học hay xem nhà bạn Jack ở Úc, thực chất chiếc điện thoại đang chạy <strong>y hệt 5 bài học Chương 1 Địa lí 6</strong> đấy!
           </p>
         </div>
-        <button onclick="speakSection(4)" data-tts-id="sec4" type="button" class="tts-btn px-3 py-1.5 rounded-full bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 text-xs font-bold cursor-pointer transition">
+        <button onclick="speakSection(4)" data-tts-id="sec4" type="button" class="tts-btn px-3 py-1.5 rounded-full bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 text-sm font-bold cursor-pointer transition">
           🔊 Nghe giải thích Google Maps
         </button>
       </div>
@@ -345,28 +344,28 @@
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
           <div class="text-2xl mb-1.5">🛰️</div>
           <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Bước 1: Vệ tinh GPS tìm Tọa độ</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
             Hơn 24 vệ tinh bay quanh Trái Đất gửi tín hiệu xuống điện thoại để tính ra chính xác <strong>Vĩ độ &amp; Kinh độ</strong> (chấm xanh nhấp nháy của mình).
           </p>
         </div>
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
           <div class="text-2xl mb-1.5">🗺️</div>
           <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Bước 2: "Trải phẳng" Quả cầu 3D</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
             Google Maps dùng <strong>Phép chiếu hình trụ (Web Mercator)</strong> để trải mặt cong Trái Đất thành ô vuông phẳng trên màn hình — y hệt Bài 2 SGK!
           </p>
         </div>
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
           <div class="text-2xl mb-1.5">🧱</div>
           <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Bước 3: Ghép 3 Lớp Kí hiệu</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
             Máy tính xếp chồng 3 lớp: <strong>Vùng</strong> (công viên xanh, hồ nước), <strong>Đường</strong> (đường phố, cao tốc, kẹt xe), và <strong>Điểm / Tòa nhà</strong> (trường học, quán ăn).
           </p>
         </div>
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
           <div class="text-2xl mb-1.5">🚗</div>
           <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Bước 4: Tính đường &amp; Đổi Tỉ lệ</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
             Dùng <strong>Tỉ lệ bản đồ</strong> khi zoom to/nhỏ, đo tốc độ xe để báo tắc đường và tìm lộ trình ngắn nhất, nhanh nhất (y hệt Bài 3 &amp; Bài 4 SGK!).
           </p>
         </div>
@@ -379,11 +378,11 @@
             <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">
               🎛️ Thử làm Kỹ sư Google Maps: Bật/tắt các Lớp Kí hiệu &amp; Zoom Tỉ lệ!
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
+            <p class="text-sm text-slate-500 dark:text-slate-400">
               Thử tích bật/tắt từng lớp (Vùng, Đường, Tòa nhà/Điểm, Lưới tọa độ) và kéo thanh Zoom để xem bản đồ thay đổi thế nào nhé.
             </p>
           </div>
-          <span id="gmapsScaleBadge" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 text-xs font-extrabold">
+          <span id="gmapsScaleBadge" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 text-sm font-extrabold">
             Tỉ lệ 1 : 10.000 (Rất chi tiết)
           </span>
         </div>
@@ -463,32 +462,32 @@
 
           <div class="lg:col-span-5 space-y-4">
             <div class="space-y-2">
-              <div class="text-xs font-extrabold uppercase tracking-wide text-slate-600 dark:text-slate-300">Bật / Tắt các lớp bản đồ (Layers):</div>
-              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-xs sm:text-sm font-semibold">
+              <div class="text-sm font-extrabold uppercase tracking-wide text-slate-600 dark:text-slate-300">Bật / Tắt các lớp bản đồ (Layers):</div>
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-sm font-semibold">
                 <span>🏞️ Lớp 1: Vùng (Công viên, hồ, khu dân cư)</span>
                 <input type="checkbox" checked onchange="toggleMapLayer('layerArea', this.checked)" class="w-4 h-4 accent-emerald-600" />
               </label>
-              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-xs sm:text-sm font-semibold">
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-sm font-semibold">
                 <span>🛣️ Lớp 2: Đường (Phố, kẹt xe, lộ trình)</span>
                 <input type="checkbox" checked onchange="toggleMapLayer('layerRoad', this.checked)" class="w-4 h-4 accent-blue-600" />
               </label>
-              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-xs sm:text-sm font-semibold">
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-sm font-semibold">
                 <span>🏢 Lớp 3: Tòa nhà &amp; Điểm (Nhà, trường, quán)</span>
                 <input type="checkbox" checked onchange="toggleMapLayer('layerBuilding', this.checked)" class="w-4 h-4 accent-rose-600" />
               </label>
-              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-xs sm:text-sm font-semibold">
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-sm font-semibold">
                 <span>🧭 Lớp 4: Lưới Kinh–Vĩ tuyến &amp; La bàn Bắc</span>
                 <input type="checkbox" checked onchange="toggleMapLayer('layerGrid', this.checked)" class="w-4 h-4 accent-indigo-600" />
               </label>
             </div>
 
             <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-2">
-              <div class="flex items-center justify-between text-xs font-extrabold text-emerald-800 dark:text-emerald-200">
+              <div class="flex items-center justify-between text-sm font-extrabold text-emerald-800 dark:text-emerald-200">
                 <span>🔍 Kéo nút Zoom (Giống nút + / − trên Google Maps):</span>
                 <span id="zoomLevelLabel">Mức 3 / 4</span>
               </div>
               <input type="range" min="1" max="4" value="3" oninput="updateGmapsZoom(this.value)" class="w-full accent-emerald-600 cursor-pointer" />
-              <p id="zoomExplain" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p id="zoomExplain" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 <strong>Tỉ lệ lớn (1 : 10.000):</strong> Mẫu số nhỏ → phóng to từng con phố, công viên, tòa nhà. Đúng như Bài 3 SGK: <em>"Bản đồ tỉ lệ càng lớn thì thể hiện càng nhiều chi tiết!"</em>
               </p>
             </div>
@@ -502,12 +501,12 @@
           <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">
             📊 Bảng Đối Chiếu Đầy Đủ: Kiến Thức Chương 1 Địa Lí 6 ↔ Ứng Dụng Trên Google Maps &amp; Đời Sống
           </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Học Địa lí chính là nền tảng để tạo ra Google Maps, xe công nghệ, máy bay và thành phố thông minh!
           </p>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 font-extrabold">
                 <th class="py-3 px-3.5 w-1/4">Kiến thức Chương 1 (SGK Địa lí 6)</th>
@@ -517,42 +516,42 @@
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">1. Kinh độ, Vĩ độ &amp; Tọa độ địa lí<br/><span class="text-[11px] font-normal text-slate-500">(Bài 1 • tr. 102–103)</span></td>
+                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">1. Kinh độ, Vĩ độ &amp; Tọa độ địa lí<br/><span class="text-sm font-normal text-slate-500">(Bài 1 • tr. 102–103)</span></td>
                 <td class="py-3 px-3.5">Dãy 2 con số khi bấm giữ một điểm, VD: <code>21.0285, 105.8542</code> (số đầu là Vĩ độ B/N, số sau là Kinh độ Đ/T) + chấm tròn xanh GPS.</td>
                 <td class="py-3 px-3.5">Gọi Grab/Be đón đúng cổng nhà, gửi vị trí cứu hộ khi lạc trong rừng/ngoài biển, máy bay &amp; tàu thủy định vị chính xác từng mét.</td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">2. Bản đồ &amp; Lưới kinh vĩ tuyến (Phép chiếu)<br/><span class="text-[11px] font-normal text-slate-500">(Bài 2 • tr. 104–105)</span></td>
+                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">2. Bản đồ &amp; Lưới kinh vĩ tuyến (Phép chiếu)<br/><span class="text-sm font-normal text-slate-500">(Bài 2 • tr. 104–105)</span></td>
                 <td class="py-3 px-3.5">Cách Google Maps "trải phẳng" quả cầu 3D thành bản đồ 2D bằng phép chiếu hình trụ (và chế độ <em>Quả địa cầu</em> khi thu nhỏ hết cỡ).</td>
                 <td class="py-3 px-3.5">Giúp bản đồ hiển thị rõ góc rẽ vuông góc ở ngã tư để tài xế không bị nhầm đường, đồng thời vẫn xem được toàn cầu.</td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">3. Phương hướng (8 hướng chính)<br/><span class="text-[11px] font-normal text-slate-500">(Bài 2 • tr. 105)</span></td>
+                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">3. Phương hướng (8 hướng chính)<br/><span class="text-sm font-normal text-slate-500">(Bài 2 • tr. 105)</span></td>
                 <td class="py-3 px-3.5">Biểu tượng <strong>La bàn mũi tên đỏ chỉ hướng Bắc</strong> + chùm sáng xanh xoay theo hướng mình đang quay mặt điện thoại.</td>
                 <td class="py-3 px-3.5">Biết ngay nên rẽ trái hay rẽ phải, đi về hướng Bắc hay hướng Nam mà không bị đi ngược chiều khi mới ra khỏi ngõ.</td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">4. Tỉ lệ bản đồ &amp; Tính khoảng cách<br/><span class="text-[11px] font-normal text-slate-500">(Bài 3 • tr. 106–107)</span></td>
+                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">4. Tỉ lệ bản đồ &amp; Tính khoảng cách<br/><span class="text-sm font-normal text-slate-500">(Bài 3 • tr. 106–107)</span></td>
                 <td class="py-3 px-3.5"><strong>Thước tỉ lệ</strong> ở góc dưới màn hình tự đổi (<code>50 m → 200 m → 5 km → 500 km</code>) mỗi khi mình phóng to/thu nhỏ, và công cụ <em>Đo khoảng cách</em>.</td>
                 <td class="py-3 px-3.5">Tự động tính quãng đường bao nhiêu km, dự đoán hết bao nhiêu phút đi bộ, xe máy hay ô tô và tính tiền cước giao hàng.</td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">5. Kí hiệu ĐIỂM (Tòa nhà &amp; Địa điểm)<br/><span class="text-[11px] font-normal text-slate-500">(Bài 4 • tr. 108)</span></td>
+                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">5. Kí hiệu ĐIỂM (Tòa nhà &amp; Địa điểm)<br/><span class="text-sm font-normal text-slate-500">(Bài 4 • tr. 108)</span></td>
                 <td class="py-3 px-3.5">Các ghim biểu tượng (POI) và mô hình <strong>tòa nhà 3D</strong>: 🏫 Trường học, 🏥 Bệnh viện, ⛽ Cây xăng, 🍜 Quán ăn, ✈️ Sân bay, 🏨 Khách sạn.</td>
                 <td class="py-3 px-3.5">Tìm nhanh cây xăng gần nhất, bệnh viện gần nhất, xem giờ mở cửa và đánh giá của hàng triệu địa điểm trên thế giới.</td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">6. Kí hiệu ĐƯỜNG (Giao thông &amp; Ranh giới)<br/><span class="text-[11px] font-normal text-slate-500">(Bài 4 • tr. 108)</span></td>
+                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">6. Kí hiệu ĐƯỜNG (Giao thông &amp; Ranh giới)<br/><span class="text-sm font-normal text-slate-500">(Bài 4 • tr. 108)</span></td>
                 <td class="py-3 px-3.5">Đường cao tốc (vàng/cam), đường phố (trắng), đường sắt (nét gạch), biên giới quốc gia (nét đứt), và <strong>màu kẹt xe</strong> (xanh = thoáng, đỏ = tắc).</td>
                 <td class="py-3 px-3.5">Giúp tài xế tránh đường tắc, tránh đường cấm ô tô/đường một chiều, lập lộ trình xe buýt và tàu điện.</td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">7. Kí hiệu DIỆN TÍCH (Các vùng)<br/><span class="text-[11px] font-normal text-slate-500">(Bài 4 • tr. 108)</span></td>
+                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">7. Kí hiệu DIỆN TÍCH (Các vùng)<br/><span class="text-sm font-normal text-slate-500">(Bài 4 • tr. 108)</span></td>
                 <td class="py-3 px-3.5">Các mảng màu phủ kín bề mặt: <strong>Xanh lá</strong> (công viên, rừng), <strong>Xanh dương</strong> (sông, hồ, biển), <strong>Vàng nhạt</strong> (khu mua sắm), <strong>Xám</strong> (khu dân cư, tòa nhà).</td>
                 <td class="py-3 px-3.5">Nhìn thoáng qua là biết khu vực nào có nhiều cây xanh, gần hồ, đâu là khu dân cư đông đúc hay vùng núi cao (chế độ Địa hình).</td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">8. Tìm đường đi &amp; Lược đồ trí nhớ<br/><span class="text-[11px] font-normal text-slate-500">(Bài 4 &amp; Bài 5 • tr. 111–114)</span></td>
+                <td class="py-3 px-3.5 font-bold text-slate-900 dark:text-white">8. Tìm đường đi &amp; Lược đồ trí nhớ<br/><span class="text-sm font-normal text-slate-500">(Bài 4 &amp; Bài 5 • tr. 111–114)</span></td>
                 <td class="py-3 px-3.5">Tính năng <strong>Chỉ đường (Directions)</strong> gợi ý 2–3 cung đường ngắn/nhanh nhất + chế độ <strong>Street View</strong> (xem ảnh thực tế 360° để nhớ cột mốc).</td>
                 <td class="py-3 px-3.5">Giúp du khách tự đi du lịch khắp thế giới không sợ lạc, còn mình tự hình dung được đường từ nhà tới trường và các mốc quen thuộc.</td>
               </tr>
@@ -566,19 +565,19 @@
     <section id="sec-quiz" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg p-5 sm:p-7 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Phần 5 • Tự kiểm tra &amp; Thực hành</span>
+          <span class="text-sm font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Phần 5 • Tự kiểm tra &amp; Thực hành</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
             🎯 Thử thách 17 Câu Hỏi Thực Tế (Đủ Đông/Tây, +12/−12, 5 Vĩ tuyến, Múi giờ &amp; Google Maps)
           </h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Làm thử xem mình được bao nhiêu trên 17 điểm nhé! Bấm đáp án là có giải thích ngay lập tức.
           </p>
         </div>
         <div class="flex items-center gap-2">
-          <span id="quizScoreBadge" class="px-3.5 py-1.5 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 text-xs sm:text-sm font-extrabold">
+          <span id="quizScoreBadge" class="px-3.5 py-1.5 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 text-sm font-extrabold">
             Điểm: 0 / 17
           </span>
-          <button type="button" onclick="resetQuiz()" class="px-3 py-1.5 rounded-full bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold cursor-pointer transition">
+          <button type="button" onclick="resetQuiz()" class="px-3 py-1.5 rounded-full bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-bold cursor-pointer transition">
             🔄 Làm lại
           </button>
         </div>
@@ -1577,7 +1576,7 @@
           <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
             <div class="text-slate-500 dark:text-slate-400 text-[10.5px]">Tọa độ (SGK &amp; Google Maps)</div>
             <div class="font-extrabold text-slate-900 dark:text-white mt-0.5">${fmtLat(f.lat)} • ${fmtLon(f.lon)}</div>
-            <div class="text-[10px] text-slate-500 mt-0.5 font-mono">${f.lat.toFixed(2)}, ${f.lon.toFixed(2)}</div>
+            <div class="text-sm text-slate-500 mt-0.5 khtn-nums">${f.lat.toFixed(2)}, ${f.lon.toFixed(2)}</div>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
             <div class="text-slate-500 dark:text-slate-400 text-[10.5px]">Lúc này (${fmtGMT(f.gmt)})</div>
@@ -1777,6 +1776,13 @@
       }).join('');
       const score = Object.keys(quizAnswers).filter(k => quizAnswers[k] === QUIZZES[k].ans).length;
       document.getElementById('quizScoreBadge').textContent = `Điểm: ${score} / ${QUIZZES.length}`;
+      if (Object.keys(quizAnswers).length > 0 && window.SubjectProgress) {
+        const score10 = Math.round((score / QUIZZES.length) * 100) / 10;
+        window.SubjectProgress.saveExamScore('diacau3d', score10);
+        if (window.SubjectAtlas) window.SubjectAtlas.refresh();
+        const tag = document.getElementById('globe3dBestTag');
+        if (tag) tag.textContent = `🏆 Kỉ lục Quiz 3D: ${window.SubjectProgress.getBestScore('diacau3d').best} / 10đ`;
+      }
     }
     function answerQuiz(idx, oi) { quizAnswers[idx] = oi; renderQuiz(); }
     function resetQuiz() { quizAnswers = {}; renderQuiz(); }
@@ -1796,24 +1802,32 @@
           'Google Maps vận dụng trọn vẹn Chương 1 Địa lí 6: vệ tinh G P S tìm tọa độ kinh vĩ độ, phép chiếu trải phẳng Trái Đất, la bàn chỉ hướng Bắc, tỉ lệ bản đồ khi phóng to thu nhỏ, và 3 loại kí hiệu vùng, đường, điểm tòa nhà!'
         ]
       };
-      if (typeof startTTS === 'function' && scripts[num]) startTTS('sec' + num, scripts[num]);
+      if (typeof startTTS === 'function' && scripts[num]) {
+        startTTS('sec' + num, '🔊 Giải thích Phần ' + num, scripts[num].join(' '));
+      }
     }
 
     function speakFullPage() {
       if (typeof startTTS !== 'function') return;
-      startTTS('full', [
-        'Xin chào các bạn lớp 6A03! Trang học tập này có 2 quả Địa Cầu 3D siêu dễ hiểu.',
+      startTTS('full', '🔊 Quả Địa Cầu 3D & 24 Múi giờ GMT', [
+        'Xin chào Khải và các bạn lớp 6A03! Trang học tập này có 2 quả Địa Cầu 3D siêu dễ hiểu.',
         'Quả Địa Cầu 3D thứ nhất giúp bạn nhìn thật sạch sẽ Cực Bắc, Cực Nam, Xích đạo 0 độ, hai đường Chí tuyến 23 độ 27 phút, hai đường Vòng cực 66 độ 33 phút, Kinh tuyến gốc 0 độ và các đường kinh độ gắn thẳng múi giờ G M T cộng trừ.',
-        'Quả Địa Cầu 3D thứ hai lấy đúng giờ hiện tại ở Hà Nội để xem 12 địa điểm từ Nhật Bản, Singapore, Úc, Pháp, Đức, New York đến núi Rocky trừ 7, Hollywood trừ 8, Alaska trừ 9 và Hawaii trừ 10 đang là ban ngày hay ban đêm và đang làm gì.',
-        'Cuối trang có mô phỏng Google Maps ứng dụng Chương 1 Địa lí 6 và 15 câu hỏi tự kiểm tra. Chúc bạn học thật vui và đạt 15 trên 15 điểm nhé!'
-      ]);
+        'Quả Địa Cầu 3D thứ hai lấy đúng giờ hiện tại ở Hà Nội để xem 17 địa điểm khắp thế giới đang là ban ngày hay ban đêm và đang làm gì.',
+        'Cuối trang có mô phỏng Google Maps ứng dụng Chương 1 Địa lí 6 và 17 câu hỏi tự kiểm tra. Chúc bạn học thật vui và đạt điểm 10 nhé!'
+      ].join(' '));
     }
 
     // ==================== 11. KHỞI TẠO TRANG ====================
     setConceptMode('ns');
     setNowVNTime();
     renderQuiz();
+    if (window.SubjectProgress) {
+      const best3d = window.SubjectProgress.getBestScore('diacau3d');
+      const tag = document.getElementById('globe3dBestTag');
+      if (best3d && tag) tag.textContent = `🏆 Kỉ lục Quiz 3D: ${best3d.best} / 10đ`;
+    }
     animateBothGlobes();
   </script>
+  <script src="assets/atlas-nav.js"></script>
 </body>
 </html>

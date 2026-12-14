@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
   <title>Bản Đồ Lịch Sử Lớp 6 &amp; Bí Kíp 10 Điểm — Lớp 6A03</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -20,15 +21,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
   <style>
-    body { font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
     .tab-btn-active {
-      background: linear-gradient(135deg, #b45309, #dc2626);
+      background-color: var(--sub-lich-su);
       color: #ffffff;
-      box-shadow: 0 6px 16px -4px rgba(180, 83, 9, 0.45);
+    }
+    html.dark .tab-btn-active {
+      color: #0E1318;
     }
     .chapter-card-active {
-      box-shadow: 0 0 0 3px #f59e0b, 0 12px 24px -8px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 0 2.5px var(--sub-lich-su);
       transform: translateY(-2px);
     }
     .blur-cell {
@@ -47,59 +50,57 @@
     .animate-fade-up { animation: fadeUp 0.25s ease-out; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex flex-col">
+<body class="khtn-page antialiased" data-subject="lich-su">
 
-  <!-- HERO HEADER -->
-  <header class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-amber-950 to-rose-950 text-white shadow-xl">
-    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-9">
-      <!-- Top nav bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-        <div class="flex flex-wrap items-center gap-2">
-          <a href="index.html" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold transition">🏠 Trang chủ</a>
-          <a href="ban-do-dia-li-lop-6.html" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold transition">🗺️ Bản đồ Địa lí 6</a>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="speakIntro()" data-tts-id="intro" type="button" class="tts-btn px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow cursor-pointer transition">🔊 Nghe giới thiệu</button>
-          <button id="copyLinkBtn" onclick="copyShareLink()" type="button" class="px-3 py-1.5 rounded-full bg-amber-500/90 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold shadow cursor-pointer transition">🔗 Chia sẻ</button>
-          <button id="themeToggle" type="button" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold cursor-pointer transition"><span id="themeIcon">🌙</span> <span id="themeLabel">Tối</span></button>
-        </div>
-      </div>
-
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold mb-3">
-        🏛️ BẢN ĐỒ TƯ DUY &amp; BÍ KÍP 10 ĐIỂM • LỊCH SỬ 6 (KNTT)
-      </span>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-        Lịch Sử Lớp 6: Hiểu Quy Luật — Né Bẫy Đề — Ăn Trọn 10 Điểm!
-      </h1>
-      <p class="mt-2.5 text-sm sm:text-base text-amber-100/90 max-w-3xl leading-relaxed">
-        Không cần học vẹt ngày tháng! Toàn bộ <strong>5 Chương • 20 Bài học</strong> (từ Người tối cổ đến Chiến thắng Bạch Đằng năm 938) được xâu chuỗi theo quy luật nhân – quả, ma trận so sánh, Top 10 bẫy hay sai và đấu trường luyện phản xạ.
-      </p>
-
-      <!-- Quick jump pills -->
-      <div class="mt-5 flex flex-wrap gap-2">
-        <button onclick="switchTab(1); selectChapter(1)" type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-amber-500/30 border border-white/15 text-xs font-bold transition cursor-pointer">Ch.1: Học sử &amp; Thời gian</button>
-        <button onclick="switchTab(1); selectChapter(2)" type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-amber-500/30 border border-white/15 text-xs font-bold transition cursor-pointer">Ch.2: Xã hội nguyên thuỷ</button>
-        <button onclick="switchTab(1); selectChapter(3)" type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-amber-500/30 border border-white/15 text-xs font-bold transition cursor-pointer">Ch.3: 4 nền văn minh cổ đại</button>
-        <button onclick="switchTab(1); selectChapter(4)" type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-amber-500/30 border border-white/15 text-xs font-bold transition cursor-pointer">Ch.4: Đông Nam Á cổ</button>
-        <button onclick="switchTab(1); selectChapter(5)" type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-amber-500/30 border border-white/15 text-xs font-bold transition cursor-pointer">Ch.5: Việt Nam đến 938</button>
+  <!-- TOP BAR 1 DÒNG (Atlas v2.2 đồng trục 52px) -->
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">🏠 Trang chủ</a>
+      <div class="khtn-header-actions">
+        <button onclick="speakIntro()" data-tts-id="intro" type="button" class="tts-btn khtn-icon-btn khtn-icon-btn-accent">🔊 <span class="khtn-btn-text">Nghe giới thiệu</span></button>
+        <button id="copyLinkBtn" onclick="copyShareLink()" type="button" class="khtn-icon-btn">🔗 <span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
       </div>
     </div>
   </header>
 
-  <!-- STICKY TAB NAV -->
-  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto">
-      <button id="tabBtn-1" onclick="switchTab(1)" type="button" class="tab-btn tab-btn-active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer transition">🗺️ 1. Bản đồ 5 Chương &amp; Thời gian</button>
-      <button id="tabBtn-2" onclick="switchTab(2)" type="button" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">⚙️ 2. 6 Quy luật &amp; Sự thật</button>
-      <button id="tabBtn-3" onclick="switchTab(3)" type="button" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">📊 3. Ma trận So sánh</button>
-      <button id="tabBtn-4" onclick="switchTab(4)" type="button" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">🪤 4. Top 10 Bẫy đề thi</button>
-      <button id="tabBtn-5" onclick="switchTab(5)" type="button" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">🏆 5. Bí kíp 10đ &amp; Quiz 15 câu</button>
-      <button id="tabBtn-6" onclick="switchTab(6)" type="button" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">📚 6. Tra cứu 20 Bài</button>
-    </div>
-  </nav>
-
   <!-- MAIN CONTENT -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 w-full">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 w-full space-y-6">
+
+    <!-- MASTHEAD GỌN + NGUYÊN LÝ GỐC -->
+    <section class="khtn-masthead space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-extrabold text-[var(--sub-lich-su)]">🏺 PHẦN LỊCH SỬ 6 · 5 CHƯƠNG · 20 BÀI (KNTT)</span>
+        <span class="text-sm font-bold khtn-muted" id="lichsuProgressTag">Mục tiêu: Nắm quy luật &amp; Chinh phục 15 câu Quiz</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+        Lịch Sử Lớp 6: Hiểu Quy Luật — Né Bẫy Đề — Ăn Trọn 10 Điểm!
+      </h1>
+      <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--sub-lich-su-soft)]">
+        <p class="text-[15.5px] font-bold leading-relaxed">
+          🔑 Nguyên lý gốc: Không học vẹt ngày tháng! Mọi sự kiện Lịch sử đều đi theo 1 chuỗi nhân–quả: <strong>Điều kiện Địa lí (sông lớn, biển, đất màu mỡ) → Đời sống &amp; Công cụ → Nhà nước &amp; Văn minh → Đấu tranh giữ độc lập</strong>.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchTab(1); selectChapter(1)" type="button" class="khtn-cta-subtle min-h-[44px]">Ch.1: Học sử &amp; Thời gian</button>
+        <button onclick="switchTab(1); selectChapter(2)" type="button" class="khtn-cta-subtle min-h-[44px]">Ch.2: Xã hội nguyên thuỷ</button>
+        <button onclick="switchTab(1); selectChapter(3)" type="button" class="khtn-cta-subtle min-h-[44px]">Ch.3: 4 nền văn minh cổ đại</button>
+        <button onclick="switchTab(1); selectChapter(4)" type="button" class="khtn-cta-subtle min-h-[44px]">Ch.4: Đông Nam Á cổ</button>
+        <button onclick="switchTab(1); selectChapter(5)" type="button" class="khtn-cta-subtle min-h-[44px]">Ch.5: Việt Nam đến 938</button>
+      </div>
+    </section>
+
+    <!-- STICKY TAB NAV -->
+    <nav class="sticky top-[52px] z-30 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm">
+      <div class="px-3 py-2 flex items-center gap-2 overflow-x-auto">
+        <button id="tabBtn-1" onclick="switchTab(1)" type="button" class="tab-btn tab-btn-active shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-extrabold cursor-pointer transition-colors">🗺️ 1. Bản đồ 5 Chương &amp; Thời gian</button>
+        <button id="tabBtn-2" onclick="switchTab(2)" type="button" class="tab-btn shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">⚙️ 2. 6 Quy luật &amp; Sự thật</button>
+        <button id="tabBtn-3" onclick="switchTab(3)" type="button" class="tab-btn shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">📊 3. Ma trận So sánh</button>
+        <button id="tabBtn-4" onclick="switchTab(4)" type="button" class="tab-btn shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">🪤 4. Top 10 Bẫy đề thi</button>
+        <button id="tabBtn-5" onclick="switchTab(5)" type="button" class="tab-btn shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">🏆 5. Bí kíp 10đ &amp; Quiz 15 câu</button>
+        <button id="tabBtn-6" onclick="switchTab(6)" type="button" class="tab-btn shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">📚 6. Tra cứu 20 Bài</button>
+      </div>
+    </nav>
 
     <!-- ==================== TAB 1: BẢN ĐỒ 5 CHƯƠNG & THỜI GIAN ==================== -->
     <section id="tabPanel-1" class="animate-fade-up space-y-8">
@@ -108,9 +109,9 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">🧭 Sơ đồ Dòng chảy 5 Chương Lịch sử 6</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Bấm vào từng chương để xem mạch liên kết, kiến thức bắt buộc phải thuộc và chỗ hay nhầm nhất!</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Bấm vào từng chương để xem mạch liên kết, kiến thức bắt buộc phải thuộc và chỗ hay nhầm nhất!</p>
           </div>
-          <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 text-xs font-extrabold">5 Chương • 20 Bài • SGK tr. 7–94</span>
+          <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 text-sm font-extrabold">5 Chương • 20 Bài • SGK tr. 7–94</span>
         </div>
 
         <div id="chaptersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
@@ -124,9 +125,9 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">⏳ Trục Thời Gian Vàng (12 Mốc Bắt Buộc Phải Nhớ)</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Bấm vào từng chấm tròn trên trục thời gian để xem sự kiện và mẹo nhớ 5 giây!</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Bấm vào từng chấm tròn trên trục thời gian để xem sự kiện và mẹo nhớ 5 giây!</p>
           </div>
-          <button onclick="speakTimeline()" data-tts-id="timeline" type="button" class="tts-btn px-3 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer transition">🔊 Nghe trục thời gian</button>
+          <button onclick="speakTimeline()" data-tts-id="timeline" type="button" class="tts-btn px-3 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold cursor-pointer transition">🔊 Nghe trục thời gian</button>
         </div>
 
         <div class="overflow-x-auto pb-2">
@@ -140,9 +141,9 @@
       <div class="rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-300 dark:border-indigo-700/70 p-5 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold mb-1">MÔ PHỎNG TƯƠNG TÁC • BÀI 3 (HAY THI NHẤT GIỮA KÌ 1!)</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-sm font-extrabold mb-1">MÔ PHỎNG TƯƠNG TÁC • BÀI 3 (HAY THI NHẤT GIỮA KÌ 1!)</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">🧮 Máy Tính Thời Gian Lịch Sử (TCN ↔ CN &amp; Đổi Thế Kỉ)</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Nhập bất kỳ năm nào hoặc bấm mốc mẫu để xem máy vẽ trục Công lịch, tính khoảng cách tới năm 2026 và đổi ra Thế kỉ La Mã!</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Nhập bất kỳ năm nào hoặc bấm mốc mẫu để xem máy vẽ trục Công lịch, tính khoảng cách tới năm 2026 và đổi ra Thế kỉ La Mã!</p>
           </div>
         </div>
 
@@ -159,13 +160,13 @@
               <button onclick="updateTimeCalc()" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm cursor-pointer transition">Tính</button>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <button onclick="setCalcPreset(3200,'TCN','Mê-nét thống nhất Ai Cập')" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs font-bold cursor-pointer">3200 TCN (Ai Cập)</button>
-              <button onclick="setCalcPreset(208,'TCN','Thục Phán lập nước Âu Lạc')" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs font-bold cursor-pointer">208 TCN (Âu Lạc)</button>
-              <button onclick="setCalcPreset(179,'TCN','Triệu Đà chiếm Âu Lạc')" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs font-bold cursor-pointer">179 TCN (Bắc thuộc)</button>
-              <button onclick="setCalcPreset(40,'CN','Khởi nghĩa Hai Bà Trưng')" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs font-bold cursor-pointer">40 CN (Hai Bà Trưng)</button>
-              <button onclick="setCalcPreset(938,'CN','Chiến thắng Bạch Đằng')" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs font-bold cursor-pointer">938 CN (Bạch Đằng)</button>
+              <button onclick="setCalcPreset(3200,'TCN','Mê-nét thống nhất Ai Cập')" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-sm font-bold cursor-pointer">3200 TCN (Ai Cập)</button>
+              <button onclick="setCalcPreset(208,'TCN','Thục Phán lập nước Âu Lạc')" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-sm font-bold cursor-pointer">208 TCN (Âu Lạc)</button>
+              <button onclick="setCalcPreset(179,'TCN','Triệu Đà chiếm Âu Lạc')" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-sm font-bold cursor-pointer">179 TCN (Bắc thuộc)</button>
+              <button onclick="setCalcPreset(40,'CN','Khởi nghĩa Hai Bà Trưng')" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-sm font-bold cursor-pointer">40 CN (Hai Bà Trưng)</button>
+              <button onclick="setCalcPreset(938,'CN','Chiến thắng Bạch Đằng')" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-sm font-bold cursor-pointer">938 CN (Bạch Đằng)</button>
             </div>
-            <div class="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 p-3 text-xs leading-relaxed">
+            <div class="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 p-3 text-sm leading-relaxed">
               <strong>💡 Mẹo nhớ 10 giây:</strong><br/>
               • Từ <strong>TCN → Năm hiện tại</strong>: <strong>CỘNG</strong> 2 số lại (vì ở hai bên mốc năm 1).<br/>
               • Từ <strong>CN → Năm hiện tại</strong>: <strong>TRỪ</strong> 2 số (vì ở cùng bên phải).<br/>
@@ -186,9 +187,9 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">⚙️ 6 Quy Luật &amp; Nguyên Lý Vàng Của Lịch Sử 6</h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Nắm 6 quy luật này, bạn sẽ hiểu ngay TẠI SAO sự kiện xảy ra — gặp câu tự luận khó vẫn tự suy luận ra ý đúng!</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Nắm 6 quy luật này, bạn sẽ hiểu ngay TẠI SAO sự kiện xảy ra — gặp câu tự luận khó vẫn tự suy luận ra ý đúng!</p>
         </div>
-        <button onclick="speakRules()" data-tts-id="rules" type="button" class="tts-btn px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold cursor-pointer transition">🔊 Nghe 6 quy luật</button>
+        <button onclick="speakRules()" data-tts-id="rules" type="button" class="tts-btn px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold cursor-pointer transition">🔊 Nghe 6 quy luật</button>
       </div>
 
       <div id="rulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
@@ -205,19 +206,19 @@
       <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">📊 4 Ma Trận So Sánh &amp; Kiến Thức Bắt Buộc Phải Thuộc</h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Chuyên trị câu hỏi tự luận so sánh 2–3 điểm! Bật chế độ <strong>Che để tự nhẩm</strong> rồi chạm vào từng ô để kiểm tra trí nhớ.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Chuyên trị câu hỏi tự luận so sánh 2–3 điểm! Bật chế độ <strong>Che để tự nhẩm</strong> rồi chạm vào từng ô để kiểm tra trí nhớ.</p>
         </div>
-        <button id="recallToggleBtn" onclick="toggleRecallMode()" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer transition">🙈 Bật chế độ Che để tự ôn</button>
+        <button id="recallToggleBtn" onclick="toggleRecallMode()" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow cursor-pointer transition">🙈 Bật chế độ Che để tự ôn</button>
       </div>
 
       <!-- Matrix 1: Phương Đông vs Phương Tây -->
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h3 class="text-base sm:text-lg font-extrabold text-amber-700 dark:text-amber-300">1️⃣ So sánh 4 Nền Văn Minh Phương Đông vs Phương Tây Cổ Đại (Chương 3)</h3>
-          <span class="text-xs font-bold text-slate-500">SGK Bài 7 → Bài 10</span>
+          <span class="text-sm font-bold text-slate-500">SGK Bài 7 → Bài 10</span>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <table class="w-full text-sm text-left border-collapse">
             <thead>
               <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
                 <th class="p-2.5 border border-slate-200 dark:border-slate-700 font-extrabold">Quốc gia</th>
@@ -236,10 +237,10 @@
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-300">2️⃣ So sánh 3 Quốc Gia Cổ Trên Đất Nước Việt Nam (Bài 14, 19, 20)</h3>
-          <span class="text-xs font-bold text-slate-500">Bắc Bộ • Trung Bộ • Nam Bộ</span>
+          <span class="text-sm font-bold text-slate-500">Bắc Bộ • Trung Bộ • Nam Bộ</span>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <table class="w-full text-sm text-left border-collapse">
             <thead>
               <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
                 <th class="p-2.5 border border-slate-200 dark:border-slate-700 font-extrabold">Tiêu chí</th>
@@ -257,10 +258,10 @@
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h3 class="text-base sm:text-lg font-extrabold text-rose-700 dark:text-rose-300">3️⃣ Chuỗi 8 Mốc Đấu Tranh Giành Độc Lập Thời Bắc Thuộc (40 → 938)</h3>
-          <span class="text-xs font-bold text-slate-500">SGK Bài 16 &amp; Bài 18 (Trọng tâm thi Học kì 2!)</span>
+          <span class="text-sm font-bold text-slate-500">SGK Bài 16 &amp; Bài 18 (Trọng tâm thi Học kì 2!)</span>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <table class="w-full text-sm text-left border-collapse">
             <thead>
               <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
                 <th class="p-2.5 border border-slate-200 dark:border-slate-700 font-extrabold">Thời gian</th>
@@ -279,10 +280,10 @@
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h3 class="text-base sm:text-lg font-extrabold text-sky-700 dark:text-sky-300">4️⃣ Tiến Hoá Loài Người &amp; Các Di Chỉ Khảo Cổ Tại Việt Nam (Bài 4–6)</h3>
-          <span class="text-xs font-bold text-slate-500">Đá cũ → Đá mới → Đồ đồng</span>
+          <span class="text-sm font-bold text-slate-500">Đá cũ → Đá mới → Đồ đồng</span>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <table class="w-full text-sm text-left border-collapse">
             <thead>
               <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
                 <th class="p-2.5 border border-slate-200 dark:border-slate-700 font-extrabold">Giai đoạn</th>
@@ -302,9 +303,9 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">🪤 Top 10 Bẫy Đề Thi Lịch Sử 6 &amp; Cách Né Trong 3 Giây</h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">90% các bạn bị mất điểm 10 là do vướng phải 1 trong 10 cái bẫy quen thuộc dưới đây!</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">90% các bạn bị mất điểm 10 là do vướng phải 1 trong 10 cái bẫy quen thuộc dưới đây!</p>
         </div>
-        <button onclick="speakTraps()" data-tts-id="traps" type="button" class="tts-btn px-3.5 py-1.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer transition">🔊 Nghe Top 10 bẫy</button>
+        <button onclick="speakTraps()" data-tts-id="traps" type="button" class="tts-btn px-3.5 py-1.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold cursor-pointer transition">🔊 Nghe Top 10 bẫy</button>
       </div>
 
       <div id="trapsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -317,34 +318,34 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">🏆 Công Thức 4 Bước Ăn Trọn 10 Điểm Môn Lịch Sử</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Chiến thuật làm bài thực chiến cho kiểm tra 15 phút, giữa kì và cuối kì!</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Chiến thuật làm bài thực chiến cho kiểm tra 15 phút, giữa kì và cuối kì!</p>
           </div>
-          <button onclick="speakStrategy()" data-tts-id="strategy" type="button" class="tts-btn px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold cursor-pointer transition">🔊 Nghe bí kíp 10đ</button>
+          <button onclick="speakStrategy()" data-tts-id="strategy" type="button" class="tts-btn px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold cursor-pointer transition">🔊 Nghe bí kíp 10đ</button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 p-4">
             <div class="font-extrabold text-sky-800 dark:text-sky-200 text-sm mb-1.5">🎯 Bước 1: Trắc nghiệm — Gạch chân 3 Từ khoá Vàng</div>
-            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               Đọc đề gạch ngay 3 thứ: <strong>Thời gian</strong> (TCN/CN, thế kỉ nào?), <strong>Đối tượng</strong> (Ai Cập hay Lưỡng Hà? Hán hay Đường?), và <strong>Từ bẫy</strong> (<em>"không đúng"</em>, <em>"sớm nhất"</em>, <em>"quan trọng nhất"</em>). Loại 2 đáp án sai rõ ràng trước khi chọn!
             </p>
           </div>
           <div class="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 p-4">
             <div class="font-extrabold text-amber-800 dark:text-amber-200 text-sm mb-1.5">✍️ Bước 2: Tự luận kể sự kiện — Dùng Khung 5 Ý (Khỏi thiếu!)</div>
-            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               Khi đề hỏi trình bày 1 cuộc khởi nghĩa hay 1 nhà nước, cứ gạch đủ 5 đầu dòng: <strong>① Thời gian</strong> → <strong>② Nguyên nhân</strong> → <strong>③ Lãnh đạo &amp; Địa điểm</strong> → <strong>④ Diễn biến chính (2–3 mốc)</strong> → <strong>⑤ Kết quả &amp; Ý nghĩa</strong>. Thầy cô chấm theo ý, viết tách dòng rất dễ ăn trọn điểm!
             </p>
           </div>
           <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 p-4">
             <div class="font-extrabold text-emerald-800 dark:text-emerald-200 text-sm mb-1.5">⚖️ Bước 3: Tự luận "So sánh / Vì sao?" — Kẻ bảng &amp; Nối Nhân – Quả</div>
-            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               • <strong>Đề so sánh</strong> (VD: Văn Lang vs Âu Lạc; Chăm-pa vs Phù Nam): Luôn nêu <strong>Giống nhau</strong> trước, rồi kẻ bảng <strong>Khác nhau</strong> theo tiêu chí (Địa bàn, Kinh tế, Nhà nước, Văn hoá).<br/>
               • <strong>Đề "Vì sao?"</strong>: Lôi ngay <strong>6 Quy luật ở Tab 2</strong> (Điều kiện tự nhiên → Kinh tế → Xã hội).
             </p>
           </div>
           <div class="rounded-xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800/60 p-4">
             <div class="font-extrabold text-violet-800 dark:text-violet-200 text-sm mb-1.5">🌟 Bước 4: Câu Vận dụng (Lấy điểm 9–10) — Nối Quá Khứ Với Hôm Nay</div>
-            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               Luôn liên hệ 1 di sản/phong tục đang còn sống: <em>Giỗ Tổ 10/3, bánh chưng bánh giầy, tiếng Việt, Chùa Trấn Quốc, Thánh địa Mỹ Sơn, lễ hội Ka-tê, chữ số 0, dương lịch…</em> + nêu 2 việc học sinh lớp 6 có thể làm (tìm hiểu, trân trọng, giữ gìn di tích, học tốt).
             </p>
           </div>
@@ -355,12 +356,12 @@
       <div class="rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-400/70 dark:border-amber-600/60 p-5 sm:p-6 shadow-md">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-[11px] font-extrabold mb-1">ĐẤU TRƯỜNG PHẢN XẠ • PHỦ ĐỦ 5 CHƯƠNG + TOP BẪY</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-sm font-extrabold mb-1">ĐẤU TRƯỜNG PHẢN XẠ • PHỦ ĐỦ 5 CHƯƠNG + TOP BẪY</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">🎮 Thử Thách 15 Câu Săn Điểm 10 Lịch Sử 6</h2>
           </div>
           <div class="flex items-center gap-2">
-            <span id="quizScoreBadge" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-extrabold">Điểm: 0 / 15</span>
-            <button onclick="resetQuiz()" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-extrabold cursor-pointer transition">🔄 Làm lại</button>
+            <span id="quizScoreBadge" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-sm font-extrabold">Điểm: 0 / 15</span>
+            <button onclick="resetQuiz()" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-sm font-extrabold cursor-pointer transition">🔄 Làm lại</button>
           </div>
         </div>
 
@@ -376,9 +377,9 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">📚 Bảng Tra Cứu Nhanh 20 Bài Lịch Sử 6 (SGK KNTT)</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Gõ từ khoá (VD: <em>Bạch Đằng, Ai Cập, Phù Nam, La Mã, 208</em>…) hoặc lọc theo chương để ôn cực nhanh!</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Gõ từ khoá (VD: <em>Bạch Đằng, Ai Cập, Phù Nam, La Mã, 208</em>…) hoặc lọc theo chương để ôn cực nhanh!</p>
           </div>
-          <span id="lessonCountBadge" class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-xs font-extrabold">20 / 20 bài</span>
+          <span id="lessonCountBadge" class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-sm font-extrabold">20 / 20 bài</span>
         </div>
 
         <div class="flex flex-wrap gap-2.5 mb-4">
@@ -396,7 +397,7 @@
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <table class="w-full text-sm text-left border-collapse">
             <thead>
               <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
                 <th class="p-2.5 border border-slate-200 dark:border-slate-700 font-extrabold w-16">Bài</th>
@@ -1072,6 +1073,15 @@
       const score = quizAnswers.filter((a, i) => a === QUIZ_DATA[i].ans).length;
       const doneCount = quizAnswers.filter(a => a !== null).length;
       document.getElementById('quizScoreBadge').textContent = `Điểm: ${score} / ${QUIZ_DATA.length}`;
+      if (doneCount > 0 && window.SubjectProgress) {
+        const score10 = Math.round((score / QUIZ_DATA.length) * 100) / 10;
+        window.SubjectProgress.saveExamScore('lichsu', score10);
+        if (score >= 12) window.SubjectProgress.saveLessonStars('lichsu-nguyenly', 5, 5);
+        else if (score >= 8) window.SubjectProgress.saveLessonStars('lichsu-nguyenly', 3, 5);
+        if (window.SubjectAtlas) window.SubjectAtlas.refresh();
+        const tag = document.getElementById('lichsuProgressTag');
+        if (tag) tag.textContent = `🏆 Kỉ lục Quiz Lịch sử: ${window.SubjectProgress.getBestScore('lichsu').best} / 10đ`;
+      }
 
       const sumBox = document.getElementById('quizSummary');
       if (doneCount === QUIZ_DATA.length) {
@@ -1165,6 +1175,15 @@
     renderTraps();
     renderQuiz();
     renderLessonsTable();
+    if (window.SubjectProgress) {
+      const bestLs = window.SubjectProgress.getBestScore('lichsu');
+      const tag = document.getElementById('lichsuProgressTag');
+      if (bestLs && tag) tag.textContent = `🏆 Kỉ lục Quiz Lịch sử: ${bestLs.best} / 10đ`;
+    }
+    if (/^#tab-[1-6]$/.test(window.location.hash)) {
+      switchTab(parseInt(window.location.hash.replace('#tab-', ''), 10));
+    }
   </script>
+  <script src="assets/atlas-nav.js"></script>
 </body>
 </html>
