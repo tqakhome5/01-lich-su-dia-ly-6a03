@@ -132,10 +132,24 @@ body.khtn-page {
   background-color: var(--bg);
   color: var(--ink);
   font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.96875rem; /* 15.5px — dễ đọc, không mỏi mắt cho HS lớp 6 (11 tuổi) */
-  line-height: 1.65;
+  font-size: 1rem; /* 16px — chuẩn đọc sâu đẳng cấp thế giới cho HS lớp 6 (11 tuổi) */
+  line-height: 1.68;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+/* World-Class Vietnamese EdTech Typography Guard trong <main> (không đụng <svg> / Sidebar / Top Bar) */
+body.khtn-page main p,
+body.khtn-page main li,
+body.khtn-page main td {
+  line-height: 1.65;
+}
+body.khtn-page main table th {
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.4;
+}
+body.khtn-page main table td {
+  font-size: 0.96875rem; /* 15.5px */
 }
 
 body.khtn-page h1,
@@ -365,7 +379,7 @@ html.dark .khtn-cta {
   background-color: var(--surface-soft);
   color: var(--ink);
   border: 1px solid var(--border);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
@@ -758,13 +772,13 @@ body.khtn-page textarea:focus-visible {
   align-items: center;
   gap: 0.5rem;
   width: 100%;
-  min-height: 46px;
-  padding: 0.625rem 0.9375rem;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
   border-radius: 12px;
   border: 1.5px solid var(--border);
   background-color: var(--surface);
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -795,20 +809,20 @@ body.khtn-page textarea:focus-visible {
 }
 
 .khtn-trap-callout {
-  padding: 0.875rem 1rem;
+  padding: 1rem 1.125rem;
   border-radius: 12px;
   background-color: var(--sub-ly-soft);
   border-left: 3px solid var(--sub-ly);
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.68;
 }
 
 .khtn-sol-drawer {
-  padding: 1rem 1.125rem;
+  padding: 1rem 1.25rem;
   border-radius: 14px;
   background-color: var(--sub-sinh-soft);
   border-left: 3px solid var(--sub-sinh);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -980,11 +994,11 @@ html.dark .khtn-atlas-content > .khtn-header {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--accent);
   text-decoration: none;
-  padding: 0.2rem 0.5rem;
+  padding: 0.25rem 0.55rem;
   border-radius: 7px;
   transition: background-color 140ms var(--ease-out);
 }
