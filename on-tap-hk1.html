@@ -227,8 +227,44 @@
     }
     .svg-hit:hover { transform: translateY(-2px); }
 
+    /* Warrior Mastery Progress Bar & Sprint Arena */
+    .hk1-rank-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .hk1-rank-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hk1-combo-pop {
+      animation: hk1Pop 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes hk1Pop {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .hk1-flashcard {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .hk1-stage-enter, .svg-hit:hover, .hk1-word-chip:hover { animation: none; transform: none; }
+      .hk1-stage-enter, .svg-hit:hover, .hk1-word-chip:hover, .hk1-combo-pop { animation: none; transform: none; }
     }
   </style>
 </head>
@@ -268,22 +304,34 @@
               Bám sát Đề cương Trường Ngôi Sao Hoàng Mai (60% Trắc nghiệm · 40% Tự luận) dành riêng cho Khải lớp 6A03: nắm 4 Nguyên lý gốc trước, tự kiểm tra bằng hình ảnh và luyện sạch bẫy đề.
             </p>
           </div>
-          <div class="shrink-0">
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="scrollToSprintArena()" class="hk1-btn hk1-btn-su">
+              ⚡ Đấu Phản xạ 60s
+            </button>
             <button type="button" onclick="goHk1Stage('thi-thu')" class="hk1-btn hk1-btn-primary">
-              🏆 Vào Phòng Thi Thử 20 câu →
+              🏆 Phòng Thi Thử 20 câu →
             </button>
           </div>
         </div>
 
-        <!-- Thanh tiến độ sống HK1 (lưu bền vững qua SubjectProgress) -->
-        <div class="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-sm khtn-nums">
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span class="font-extrabold text-[var(--ink)]">Tiến độ ôn thi của Khải</span>
+        <!-- THANH CẤP BẬC CHIẾN BINH HK1 CỦA KHẢI (Lưu bền vững qua SubjectProgress) -->
+        <div class="pt-4 border-t border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="hk1RankBadge" class="text-base font-extrabold text-[var(--ink)]">🧭 Tân binh 6A03</span>
+              <span id="hk1RankPct" class="khtn-star-pill khtn-nums">0% sẵn sàng đi thi</span>
+            </div>
+            <span id="hk1RankHint" class="text-sm khtn-muted font-medium">Mốc kế tiếp: Đạt 30% để lên hạng ⚔️ Thám hiểm</span>
+          </div>
+          <div class="hk1-rank-track" role="progressbar" aria-label="Tiến độ sẵn sàng đi thi Học kì 1 của Khải" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hk1RankBarWrap">
+            <div id="hk1RankFill" class="hk1-rank-fill"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm khtn-nums">
             <span id="hk1StatPrinciples" class="font-bold text-[var(--sub-lich-su)]">🔑 Nguyên lý gốc: 0/4</span>
+            <span id="hk1StatSprint" class="font-bold text-[var(--sub-lich-su)]">⚡ Phản xạ 60s: chưa đấu</span>
             <span id="hk1StatEssays" class="font-bold text-[var(--sub-dia-li)]">✍️ Tự luận đã thuộc: 0/8</span>
             <span id="hk1StatExam" class="font-bold text-[var(--accent)]">🏆 Thi thử: chưa nộp bài</span>
           </div>
-          <span class="khtn-muted font-medium">Lộ trình chuẩn: 45 phút = 4 Nguyên lý + Ma trận + Luyện đề + Thi thử</span>
         </div>
 
         <!-- Hộp Nguyên lý gốc 1 câu cốt tủy (Luật #1) -->
@@ -328,6 +376,21 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- ĐẤU TRƯỜNG PHẢN XẠ 60 GIÂY — SĂN COMBO STREAK (24 CÂU CHI TIẾT SỬ & ĐỊA) -->
+      <div id="sprintArenaCard" class="hk1-sheet hk1-accent-su">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold tracking-[-0.02em]">⚡ Đấu Phản xạ 60 giây: Săn Combo Streak cùng Khải</h2>
+            <p class="text-base khtn-muted">24 câu hỏi chớp nhoáng phủ sạch mọi chi tiết Sử (Bài 7–10) &amp; Địa (Bài 6–8) — đúng liên tiếp để nhân Combo 🔥!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="sprintSoundBtn" onclick="toggleSprintSound()" class="hk1-btn" aria-pressed="true">🔊 Âm thanh: Bật</button>
+            <span id="sprintBestBadge" class="khtn-star-pill khtn-nums">🏆 Kỉ lục: 0 điểm</span>
+          </div>
+        </div>
+        <div id="sprintBody" class="p-5 space-y-4"></div>
       </div>
 
       <!-- 4 NGUYÊN LÝ GỐC BẮT BUỘC THÔNG (Lưu SubjectProgress) -->
@@ -790,10 +853,16 @@
         <p class="text-base khtn-muted leading-[1.65]">
           Bí kíp đạt điểm tuyệt đối của Khải: nhìn khung <strong>Từ khóa ăn điểm</strong>, tự nhẩm câu trả lời thành tiếng trước, sau đó mới bấm <strong>Hiện dàn ý chuẩn</strong> để đối chiếu và gạch đầu dòng rõ ràng khi làm bài thi!
         </p>
-        <div class="hk1-segmented" role="tablist" aria-label="Lọc câu Tự luận theo phân môn">
-          <button type="button" id="essFilterAll" onclick="setEssayFilter('all')" class="hk1-seg-item is-active">Tất cả (8 câu)</button>
-          <button type="button" id="essFilterSu" onclick="setEssayFilter('su')" class="hk1-seg-item">🏺 Lịch sử (4 câu đề trường)</button>
-          <button type="button" id="essFilterDia" onclick="setEssayFilter('dia')" class="hk1-seg-item">🌍 Địa lí (3 câu vở + 1 mở rộng)</button>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="hk1-segmented" role="tablist" aria-label="Lọc câu Tự luận theo phân môn">
+            <button type="button" id="essFilterAll" onclick="setEssayFilter('all')" class="hk1-seg-item is-active">Tất cả (8 câu)</button>
+            <button type="button" id="essFilterSu" onclick="setEssayFilter('su')" class="hk1-seg-item">🏺 Lịch sử (4 câu)</button>
+            <button type="button" id="essFilterDia" onclick="setEssayFilter('dia')" class="hk1-seg-item">🌍 Địa lí (4 câu)</button>
+          </div>
+          <div class="hk1-segmented" role="tablist" aria-label="Chế độ ôn Tự luận">
+            <button type="button" id="essModeList" onclick="setEssayMode('list')" class="hk1-seg-item is-active">📋 Danh sách chi tiết</button>
+            <button type="button" id="essModeCard" onclick="setEssayMode('card')" class="hk1-seg-item">🃏 Lật thẻ Flashcard</button>
+          </div>
         </div>
       </div>
 
@@ -1745,13 +1814,50 @@
       ];
 
       var essayFilter = 'all';
+      var essayMode = 'list';
+      var essayCardIdx = 0;
+      var essayCardFlipped = false;
       var essayOpen = {};
 
       window.setEssayFilter = function (f) {
         essayFilter = f;
+        essayCardIdx = 0;
+        essayCardFlipped = false;
         document.getElementById('essFilterAll').classList.toggle('is-active', f === 'all');
         document.getElementById('essFilterSu').classList.toggle('is-active', f === 'su');
         document.getElementById('essFilterDia').classList.toggle('is-active', f === 'dia');
+        renderEssays();
+      };
+
+      window.setEssayMode = function (m) {
+        essayMode = m;
+        essayCardFlipped = false;
+        document.getElementById('essModeList').classList.toggle('is-active', m === 'list');
+        document.getElementById('essModeCard').classList.toggle('is-active', m === 'card');
+        renderEssays();
+      };
+
+      window.flipEssayCard = function () {
+        essayCardFlipped = !essayCardFlipped;
+        renderEssays();
+      };
+
+      window.gradeEssayCard = function (id, mastered) {
+        if (window.SubjectProgress) {
+          window.SubjectProgress.markTaskDone(id, mastered);
+          if (window.SubjectAtlas) window.SubjectAtlas.refresh();
+        }
+        if (mastered) playTone('good');
+        var visible = ESSAYS.filter(function (e) { return essayFilter === 'all' || e.sub === essayFilter; });
+        essayCardIdx = (essayCardIdx + 1) % visible.length;
+        essayCardFlipped = false;
+        renderEssays();
+      };
+
+      window.stepEssayCard = function (delta) {
+        var visible = ESSAYS.filter(function (e) { return essayFilter === 'all' || e.sub === essayFilter; });
+        essayCardIdx = (essayCardIdx + delta + visible.length) % visible.length;
+        essayCardFlipped = false;
         renderEssays();
       };
 
@@ -1765,6 +1871,55 @@
         if (counter) counter.textContent = '✅ Đã tự nói trôi chảy: ' + doneCount + '/' + ESSAYS.length + ' câu';
 
         var visible = ESSAYS.filter(function (e) { return essayFilter === 'all' || e.sub === essayFilter; });
+        if (essayMode === 'card') {
+          if (essayCardIdx >= visible.length) essayCardIdx = 0;
+          var cur = visible[essayCardIdx];
+          var curDone = !!tasks[cur.id];
+          var curAccent = cur.sub === 'su' ? 'hk1-accent-su' : 'hk1-accent-dia';
+          box.innerHTML =
+            '<div class="hk1-flashcard ' + curAccent + '">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold khtn-nums">' +
+                '<span class="' + (cur.sub === 'su' ? 'text-[var(--sub-lich-su)]' : 'text-[var(--sub-dia-li)]') + '">' + cur.label + '</span>' +
+                '<span class="khtn-muted">Thẻ ' + (essayCardIdx + 1) + ' / ' + visible.length + (curDone ? ' · ✅ Đã thuộc' : ' · ⏳ Chưa thuộc') + '</span>' +
+              '</div>' +
+              (!essayCardFlipped ? (
+                '<div class="py-4 space-y-4">' +
+                  '<h2 class="text-xl sm:text-2xl font-extrabold leading-snug">' + cur.q + '</h2>' +
+                  '<p class="text-base khtn-muted leading-[1.65]">💡 Thử thách 5 giây: Khải tự nói to các ý chính trước khi bấm lật thẻ xem đáp án chi tiết chuẩn 10 điểm nhé!</p>' +
+                '</div>' +
+                '<div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">' +
+                  '<div class="flex gap-2">' +
+                    '<button type="button" onclick="stepEssayCard(-1)" class="hk1-btn">← Thẻ trước</button>' +
+                    '<button type="button" onclick="stepEssayCard(1)" class="hk1-btn">Thẻ sau →</button>' +
+                  '</div>' +
+                  '<button type="button" onclick="flipEssayCard()" class="hk1-btn hk1-btn-primary">🔄 Lật thẻ xem dàn ý chi tiết</button>' +
+                '</div>'
+              ) : (
+                '<div class="space-y-4">' +
+                  '<div class="p-3.5 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)]">' +
+                    '<div class="text-sm font-extrabold khtn-muted mb-1">🔑 Từ khóa ăn điểm bắt buộc:</div>' +
+                    '<div class="text-base font-bold leading-[1.6]">' + cur.keywords.join(' · ') + '</div>' +
+                  '</div>' +
+                  '<ul class="list-disc pl-5 space-y-2 text-base leading-[1.65]">' +
+                    cur.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') +
+                  '</ul>' +
+                '</div>' +
+                '<div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">' +
+                  '<div class="flex flex-wrap gap-2">' +
+                    '<button type="button" onclick="flipEssayCard()" class="hk1-btn">↩️ Úp lại mặt câu hỏi</button>' +
+                    '<button type="button" onclick="speakEssay(\'' + cur.id + '\')" data-tts-id="' + cur.id + '" class="tts-btn hk1-btn">🔊 Nghe đọc</button>' +
+                  '</div>' +
+                  '<div class="flex flex-wrap gap-2">' +
+                    '<button type="button" onclick="gradeEssayCard(\'' + cur.id + '\', false)" class="hk1-btn">😅 Luyện lại sau</button>' +
+                    '<button type="button" onclick="gradeEssayCard(\'' + cur.id + '\', true)" class="hk1-btn hk1-btn-primary">😎 Trúng phóc! Thẻ tiếp →</button>' +
+                  '</div>' +
+                '</div>'
+              )) +
+            '</div>';
+          updateHeaderStats();
+          return;
+        }
+
         box.innerHTML = visible.map(function (e) {
           var isDone = !!tasks[e.id];
           var isOpen = !!essayOpen[e.id];
@@ -1999,7 +2154,270 @@
       };
 
       /* =========================================================================
-       * 8. CHECKLIST TRƯỚC GIỜ THI (LƯU LOCALSTORAGE) + STATS + TTS
+       * 7B. MINI-GAME ĐẤU PHẢN XẠ 60 GIÂY (24 CÂU CHI TIẾT SỬ & ĐỊA + COMBO)
+       * ========================================================================= */
+      var SPRINT_BEST_KEY = 'lsdl6_hk1_sprint_best';
+      var sprintSoundOn = true;
+      var audioCtx = null;
+
+      function playTone(kind) {
+        if (!sprintSoundOn) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          var now = audioCtx.currentTime;
+          if (kind === 'good') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.3, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.start(now);
+            osc.stop(now + 0.17);
+          } else if (kind === 'combo') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(659.2, now);
+            osc.frequency.setValueAtTime(987.8, now + 0.08);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          } else {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(160, now + 0.14);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+            osc.start(now);
+            osc.stop(now + 0.18);
+          }
+        } catch (e) {}
+      }
+
+      function getSprintBest() {
+        try { return parseInt(localStorage.getItem(SPRINT_BEST_KEY) || '0', 10) || 0; } catch (e) { return 0; }
+      }
+      function saveSprintBest(val) {
+        var best = Math.max(getSprintBest(), val);
+        try { localStorage.setItem(SPRINT_BEST_KEY, String(best)); } catch (e) {}
+        return best;
+      }
+
+      var SPRINT_BANK = [
+        { sub: 'su', q: 'Sông Nin là "tặng phẩm" tạo nên nền văn minh nào?', opts: ['Ai Cập cổ đại', 'Lưỡng Hà cổ đại', 'Ấn Độ cổ đại'], ans: 0, note: 'Ai Cập gắn liền sông Nin (Bài 7).' },
+        { sub: 'su', q: 'Hai sông Ti-gơ-rơ và Ơ-phơ-rát thuộc nền văn minh nào?', opts: ['Trung Quốc', 'Lưỡng Hà', 'Hy Lạp'], ans: 1, note: 'Lưỡng Hà nằm giữa Ti-gơ-rơ và Ơ-phơ-rát (Bài 7).' },
+        { sub: 'su', q: 'Lưu vực sông Ấn và sông Hằng gắn liền với văn minh nào?', opts: ['Ấn Độ cổ đại', 'Trung Quốc cổ đại', 'Ai Cập cổ đại'], ans: 0, note: 'Ấn Độ cổ đại hình thành trên sông Ấn và sông Hằng (Bài 8).' },
+        { sub: 'su', q: 'Hoàng Hà và Trường Giang là hai con sông lớn của nước nào?', opts: ['Ấn Độ', 'Lưỡng Hà', 'Trung Quốc'], ans: 2, note: 'Văn minh Trung Quốc gắn với Hoàng Hà và Trường Giang (Bài 9).' },
+        { sub: 'su', q: 'Trình tự 3 triều đại đầu tiên của Trung Quốc cổ đại là?', opts: ['Thương – Hạ – Chu', 'Hạ – Thương – Chu', 'Chu – Thương – Hạ'], ans: 1, note: 'Hạ → Thương → Chu (Câu 6 đề cương).' },
+        { sub: 'su', q: 'Chế độ đẳng cấp Vác-na là đặc trưng của xã hội nước nào?', opts: ['Ấn Độ cổ đại', 'Hy Lạp cổ đại', 'Ai Cập cổ đại'], ans: 0, note: 'Ấn Độ chia 4 đẳng cấp Vác-na có địa vị khác nhau (Câu 3).' },
+        { sub: 'su', q: 'Ai sáng tạo ra hệ 10 chữ số có chữ số 0?', opts: ['Trung Quốc', 'Ấn Độ cổ đại', 'La Mã cổ đại'], ans: 1, note: 'Đóng góp vĩ đại cho toán học thế giới của Ấn Độ (Câu 9).' },
+        { sub: 'su', q: 'Chữ cái La-tinh (A, B, C...) và số La Mã là thành tựu của?', opts: ['Hy Lạp và La Mã', 'Ai Cập và Lưỡng Hà', 'Ấn Độ cổ đại'], ans: 0, note: 'Thành tựu chữ viết của Hy Lạp và La Mã (Bài 10).' },
+        { sub: 'su', q: 'Chữ giáp cốt (khắc trên mai rùa, xương thú) thuộc nước nào?', opts: ['Ấn Độ', 'Trung Quốc cổ đại', 'Lưỡng Hà'], ans: 1, note: 'Chữ giáp cốt thời nhà Thương là gốc chữ Hán (Bài 9).' },
+        { sub: 'su', q: 'Sử thi Ma-ha-bha-ra-ta và Ra-ma-y-a-na thuộc văn minh nào?', opts: ['Ấn Độ cổ đại', 'Hy Lạp cổ đại', 'Trung Quốc cổ đại'], ans: 0, note: 'Hai bộ sử thi nổi tiếng của Ấn Độ (Bài 8).' },
+        { sub: 'su', q: 'Kinh Thi, Sở Từ và Nho giáo (Khổng Tử) thuộc văn minh nào?', opts: ['Ấn Độ cổ đại', 'Trung Quốc cổ đại', 'Ai Cập cổ đại'], ans: 1, note: 'Thành tựu văn học & tư tưởng Trung Quốc cổ đại (Bài 9).' },
+        { sub: 'su', q: 'Đền Pác-tê-nông và đấu trường Cô-li-dê thuộc nền văn minh nào?', opts: ['Hy Lạp và La Mã', 'Ấn Độ cổ đại', 'Lưỡng Hà cổ đại'], ans: 0, note: 'Hai công trình kiến trúc kinh điển của Hy Lạp – La Mã (Bài 10).' },
+        { sub: 'su', q: 'Câu bẫy Đúng/Sai: "Văn minh cổ đại hoàn toàn phụ thuộc tự nhiên, không do con người" là?', opts: ['Đúng', 'Sai'], ans: 1, note: 'SAI! Con người trị thủy, thích ứng và sáng tạo mới quyết định!' },
+        { sub: 'dia', q: 'Trái Đất đứng vị trí thứ mấy theo thứ tự xa dần Mặt Trời?', opts: ['Thứ 2', 'Thứ 3', 'Thứ 4'], ans: 1, note: 'Thuỷ – Kim – Trái Đất (thứ 3) – Hoả (Bài 6).' },
+        { sub: 'dia', q: 'Hướng tự quay quanh trục của Trái Đất là gì?', opts: ['Từ Đông sang Tây', 'Từ Tây sang Đông', 'Từ Bắc xuống Nam'], ans: 1, note: 'Trái Đất tự quay từ Tây sang Đông (Bài 7).' },
+        { sub: 'dia', q: 'Trục Trái Đất nghiêng với mặt phẳng quỹ đạo một góc bao nhiêu?', opts: ['23°27′', '66°33′', '90°00′'], ans: 1, note: 'Nghiêng góc 66°33′ trên mặt phẳng quỹ đạo (Vở Khải đã chấm đúng).' },
+        { sub: 'dia', q: 'Thời gian thực tế Trái Đất tự quay 1 vòng quanh trục là?', opts: ['23 giờ 56 phút 4 giây', '24 giờ 56 phút', '365 ngày 6 giờ'], ans: 0, note: '23 giờ 56 phút 4 giây ≈ 24 giờ (Bài 7).' },
+        { sub: 'dia', q: 'Bề mặt Trái Đất chia thành bao nhiêu khu vực giờ và VN ở múi mấy?', opts: ['12 khu vực · GMT+7', '24 khu vực · GMT+7', '24 khu vực · GMT+8'], ans: 1, note: '24 khu vực giờ, Việt Nam thống nhất dùng GMT+7 (Bài 7).' },
+        { sub: 'dia', q: 'Lực Cô-ri-ô-lít ở bán cầu Bắc làm vật chuyển động lệch về bên nào?', opts: ['Bên phải', 'Bên trái'], ans: 0, note: 'Nhớ mẹo 4 chữ: Bắc Phải – Nam Trái!' },
+        { sub: 'dia', q: 'Lực Cô-ri-ô-lít ở bán cầu Nam làm vật chuyển động lệch về bên nào?', opts: ['Bên phải', 'Bên trái'], ans: 1, note: 'Ở bán cầu Nam lệch về bên trái (Điền khuyết ý e vở Khải).' },
+        { sub: 'dia', q: 'Quỹ đạo và thời gian Trái Đất quay quanh Mặt Trời là?', opts: ['Hình tròn · 24 giờ', 'Elip gần tròn · 365 ngày 6 giờ', 'Elip · 360 ngày'], ans: 1, note: '365 ngày 6 giờ → 4 năm có 1 năm nhuận 366 ngày (Bài 8).' },
+        { sub: 'dia', q: 'Ngày 22 tháng 6, bán cầu Bắc đang là mùa gì và ngày đêm ra sao?', opts: ['Mùa hạ · ngày dài đêm ngắn', 'Mùa đông · ngày ngắn đêm dài'], ans: 0, note: '22/6 bán cầu Bắc ngả về Mặt Trời → mùa hạ, ngày dài đêm ngắn.' },
+        { sub: 'dia', q: 'Nơi nào quanh năm độ dài ban ngày và ban đêm bằng nhau 12 giờ?', opts: ['Hai cực', 'Xích đạo', 'Chí tuyến Bắc'], ans: 1, note: 'Tại Xích đạo quanh năm ngày đêm bằng nhau 12 giờ (Bài 8).' },
+        { sub: 'dia', q: 'Câu bẫy: "Mùa nóng là do Trái Đất tiến lại gần Mặt Trời hơn" là?', opts: ['Đúng', 'Sai'], ans: 1, note: 'SAI! Nguyên nhân mùa là trục nghiêng không đổi hướng khi quay quanh Mặt Trời!' }
+      ];
+
+      var sprintState = {
+        running: false,
+        finished: false,
+        timeLeft: 60,
+        score: 0,
+        correct: 0,
+        streak: 0,
+        maxStreak: 0,
+        queue: [],
+        pos: 0,
+        lastMsg: '',
+        lastOk: true,
+        mistakes: [],
+        timerId: null
+      };
+
+      function shuffleArr(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      window.scrollToSprintArena = function () {
+        if (currentStage !== 'tong-quan') showHk1Stage('tong-quan', true);
+        var el = document.getElementById('sprintArenaCard');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      window.toggleSprintSound = function () {
+        sprintSoundOn = !sprintSoundOn;
+        var btn = document.getElementById('sprintSoundBtn');
+        if (btn) {
+          btn.textContent = sprintSoundOn ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+          btn.setAttribute('aria-pressed', sprintSoundOn ? 'true' : 'false');
+        }
+      };
+
+      window.startSprintGame = function () {
+        if (sprintState.timerId) clearInterval(sprintState.timerId);
+        sprintState.running = true;
+        sprintState.finished = false;
+        sprintState.timeLeft = 60;
+        sprintState.score = 0;
+        sprintState.correct = 0;
+        sprintState.streak = 0;
+        sprintState.maxStreak = 0;
+        sprintState.queue = shuffleArr(SPRINT_BANK);
+        sprintState.pos = 0;
+        sprintState.lastMsg = '';
+        sprintState.mistakes = [];
+        sprintState.timerId = setInterval(function () {
+          sprintState.timeLeft -= 1;
+          var tEl = document.getElementById('sprintTimerVal');
+          if (tEl) tEl.textContent = sprintState.timeLeft + 's';
+          if (sprintState.timeLeft <= 0) finishSprintGame();
+        }, 1000);
+        renderSprintArena();
+      };
+
+      function finishSprintGame() {
+        if (sprintState.timerId) {
+          clearInterval(sprintState.timerId);
+          sprintState.timerId = null;
+        }
+        sprintState.running = false;
+        sprintState.finished = true;
+        var prevBest = getSprintBest();
+        var best = saveSprintBest(sprintState.score);
+        sprintState.isNewRecord = sprintState.score > prevBest && sprintState.score > 0;
+        if (window.SubjectProgress && sprintState.correct >= 6) {
+          var stars = Math.min(5, Math.max(1, Math.ceil((sprintState.correct / 15) * 5)));
+          window.SubjectProgress.saveLessonStars('hk1-sprint', stars, 5);
+          if (window.SubjectAtlas) window.SubjectAtlas.refresh();
+        }
+        if (sprintState.score >= 100) playTone('combo');
+        updateHeaderStats();
+        renderSprintArena();
+      }
+
+      window.stopSprintGame = function () {
+        finishSprintGame();
+      };
+
+      window.answerSprint = function (oIdx) {
+        if (!sprintState.running) return;
+        var item = sprintState.queue[sprintState.pos % sprintState.queue.length];
+        var ok = oIdx === item.ans;
+        if (ok) {
+          sprintState.correct += 1;
+          sprintState.streak += 1;
+          if (sprintState.streak > sprintState.maxStreak) sprintState.maxStreak = sprintState.streak;
+          var bonus = sprintState.streak >= 5 ? 20 : (sprintState.streak >= 3 ? 15 : 10);
+          sprintState.score += bonus;
+          sprintState.lastOk = true;
+          sprintState.lastMsg = '✅ +' + bonus + 'đ · ' + item.note;
+          playTone(sprintState.streak >= 3 ? 'combo' : 'good');
+        } else {
+          sprintState.streak = 0;
+          sprintState.lastOk = false;
+          sprintState.lastMsg = '❌ Đáp án đúng: ' + item.opts[item.ans] + ' — ' + item.note;
+          sprintState.mistakes.push({ q: item.q, ans: item.opts[item.ans], note: item.note });
+          playTone('bad');
+        }
+        sprintState.pos += 1;
+        if (sprintState.pos >= sprintState.queue.length) {
+          sprintState.queue = shuffleArr(SPRINT_BANK);
+          sprintState.pos = 0;
+        }
+        renderSprintArena();
+      };
+
+      function renderSprintArena() {
+        var body = document.getElementById('sprintBody');
+        var bestBadge = document.getElementById('sprintBestBadge');
+        var best = getSprintBest();
+        if (bestBadge) bestBadge.textContent = '🏆 Kỉ lục: ' + best + ' điểm';
+        if (!body) return;
+
+        if (!sprintState.running && !sprintState.finished) {
+          body.innerHTML =
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)]">' +
+              '<div class="space-y-1.5">' +
+                '<p class="text-base font-bold leading-[1.6]">Luật chơi siêu nhanh cho Khải: Trong 60 giây, trả lời càng nhiều càng tốt!</p>' +
+                '<p class="text-base khtn-muted leading-[1.6]">Đúng 1 câu = +10đ · Chuỗi 3 câu 🔥 = +15đ/câu · Chuỗi 5 câu 🔥🔥 = +20đ/câu. Hết giờ có ngay bảng chốt những câu cần nhớ lại!</p>' +
+              '</div>' +
+              '<button type="button" onclick="startSprintGame()" class="hk1-btn hk1-btn-su shrink-0">🚀 Bắt đầu 60 giây!</button>' +
+            '</div>';
+          return;
+        }
+
+        if (sprintState.finished) {
+          body.innerHTML =
+            '<div class="p-4 sm:p-5 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] space-y-4">' +
+              '<div class="flex flex-wrap items-center justify-between gap-3">' +
+                '<div>' +
+                  '<div class="text-xl font-extrabold text-[var(--accent)] khtn-nums">' +
+                    (sprintState.isNewRecord ? '🎉 KỈ LỤC MỚI! ' : '🏁 Hết giờ! ') + sprintState.score + ' điểm (' + sprintState.correct + ' câu đúng · Combo cao nhất x' + sprintState.maxStreak + ')' +
+                  '</div>' +
+                  '<p class="text-base mt-1 font-semibold">' + (sprintState.correct >= 12 ? 'Phản xạ cực nhanh Khải ơi! Trắc nghiệm ngày mai nắm chắc phần thắng rồi!' : 'Khởi động rất tốt! Chơi thêm 1 ván phá kỷ lục để nhớ như in mọi mốc nhé!') + '</p>' +
+                '</div>' +
+                '<button type="button" onclick="startSprintGame()" class="hk1-btn hk1-btn-su">🔁 Đấu ván mới phá kỉ lục</button>' +
+              '</div>' +
+              (sprintState.mistakes.length ? (
+                '<div class="pt-3 border-t border-[var(--border)] space-y-2">' +
+                  '<div class="text-sm font-extrabold text-[var(--sub-lich-su)]">📌 Các câu Khải vừa nhầm — đọc lướt 10 giây để không bao giờ sai nữa:</div>' +
+                  '<ul class="list-disc pl-5 space-y-1.5 text-base leading-[1.6]">' +
+                    sprintState.mistakes.map(function (m) {
+                      return '<li><strong>' + m.q + '</strong> → <span class="font-bold text-[var(--accent)]">' + m.ans + '</span> (' + m.note + ')</li>';
+                    }).join('') +
+                  '</ul>' +
+                '</div>'
+              ) : '<p class="text-base font-bold text-emerald-700 dark:text-emerald-300">🌟 Hoàn hảo! Không sai một câu nào trong cả ván!</p>') +
+            '</div>';
+          return;
+        }
+
+        var item = sprintState.queue[sprintState.pos % sprintState.queue.length];
+        body.innerHTML =
+          '<div class="space-y-4">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] text-base font-extrabold khtn-nums">' +
+              '<span class="text-[var(--sub-lich-su)]">⏱️ Còn: <span id="sprintTimerVal">' + sprintState.timeLeft + 's</span></span>' +
+              '<span>🎯 Điểm: ' + sprintState.score + '</span>' +
+              '<span class="' + (sprintState.streak >= 3 ? 'hk1-combo-pop text-[var(--sub-lich-su)]' : 'khtn-muted') + '">🔥 Combo: x' + sprintState.streak + '</span>' +
+              '<button type="button" onclick="stopSprintGame()" class="hk1-btn !min-h-[38px] !py-1 !px-3">⏹ Dừng</button>' +
+            '</div>' +
+            (sprintState.lastMsg ? '<div class="p-3 rounded-xl border text-base font-semibold ' + (sprintState.lastOk ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-200') + '">' + sprintState.lastMsg + '</div>' : '') +
+            '<div class="p-4 sm:p-5 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-3.5">' +
+              '<div class="text-sm font-extrabold ' + (item.sub === 'su' ? 'text-[var(--sub-lich-su)]' : 'text-[var(--sub-dia-li)]') + '">' + (item.sub === 'su' ? '🏺 Phản xạ Lịch sử' : '🌍 Phản xạ Địa lí') + '</div>' +
+              '<p class="text-lg font-extrabold leading-snug">' + item.q + '</p>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-' + (item.opts.length === 2 ? '2' : '3') + ' gap-2.5">' +
+                item.opts.map(function (opt, idx) {
+                  return '<button type="button" onclick="answerSprint(' + idx + ')" class="hk1-opt justify-center text-center font-bold">' + opt + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      /* =========================================================================
+       * 8. CHECKLIST TRƯỚC GIỜ THI (LƯU LOCALSTORAGE) + STATS + RANK + TTS
        * ========================================================================= */
       var CHECKLIST_ITEMS = [
         'Nhẩm lại 4 cặp sông Phương Đông (Nin · Ti-gơ-rơ & Ơ-phơ-rát · Ấn & Hằng · Hoàng Hà & Trường Giang) và Hạ → Thương → Chu.',
@@ -2039,16 +2457,49 @@
         var pCount = PRINCIPLES.filter(function (p) { return !!(all.hk1Principles || {})[p.id]; }).length;
         var eCount = ESSAYS.filter(function (e) { return !!(all.hk1Tasks || {})[e.id]; }).length;
         var ex = window.SubjectProgress.getBestScore('hk1');
+        var spBest = getSprintBest();
 
         var pEl = document.getElementById('hk1StatPrinciples');
+        var spEl = document.getElementById('hk1StatSprint');
         var eEl = document.getElementById('hk1StatEssays');
         var exEl = document.getElementById('hk1StatExam');
         var bestPill = document.getElementById('mockBestPill');
 
         if (pEl) pEl.textContent = '🔑 Nguyên lý gốc: ' + pCount + '/4';
+        if (spEl) spEl.textContent = spBest > 0 ? ('⚡ Phản xạ 60s: ' + spBest + 'đ') : '⚡ Phản xạ 60s: chưa đấu';
         if (eEl) eEl.textContent = '✍️ Tự luận đã thuộc: ' + eCount + '/' + ESSAYS.length;
         if (exEl) exEl.textContent = ex ? ('🏆 Thi thử: ' + ex.best + '/10đ') : '🏆 Thi thử: chưa nộp bài';
         if (bestPill) bestPill.textContent = ex ? ('🏆 Kỉ lục: ' + ex.best + '/10đ') : '🏆 Kỉ lục: chưa thi';
+
+        /* Tính % Cấp bậc Chiến binh HK1 của Khải (100% = 20% Nguyên lý + 20% Phản xạ + 30% Tự luận + 30% Thi thử) */
+        var pct = Math.round(
+          (pCount / 4) * 20 +
+          Math.min(1, spBest / 120) * 20 +
+          (eCount / ESSAYS.length) * 30 +
+          (ex ? Math.min(1, ex.best / 9.5) * 30 : 0)
+        );
+        var rankName = '🧭 Tân binh 6A03';
+        var rankHint = 'Mốc kế tiếp: Đạt 30% để lên hạng ⚔️ Thám hiểm';
+        if (pct >= 85) {
+          rankName = '👑 Huyền thoại 10 Điểm HK1';
+          rankHint = '🌟 Khải đã đạt đỉnh phong độ — sáng mai bước vào phòng thi cực kì tự tin!';
+        } else if (pct >= 60) {
+          rankName = '🛡️ Chuyên gia Săn điểm 9+';
+          rankHint = 'Mốc cuối: Đạt 85% để mở khóa danh hiệu 👑 Huyền thoại 10 Điểm!';
+        } else if (pct >= 30) {
+          rankName = '⚔️ Thám hiểm Cổ đại & Vũ trụ';
+          rankHint = 'Mốc kế tiếp: Đạt 60% để lên hạng 🛡️ Chuyên gia Săn điểm 9+';
+        }
+        var rBadge = document.getElementById('hk1RankBadge');
+        var rPct = document.getElementById('hk1RankPct');
+        var rHint = document.getElementById('hk1RankHint');
+        var rFill = document.getElementById('hk1RankFill');
+        var rWrap = document.getElementById('hk1RankBarWrap');
+        if (rBadge) rBadge.textContent = rankName;
+        if (rPct) rPct.textContent = pct + '% sẵn sàng đi thi';
+        if (rHint) rHint.textContent = rankHint;
+        if (rFill) rFill.style.width = pct + '%';
+        if (rWrap) rWrap.setAttribute('aria-valuenow', String(pct));
       }
 
       window.speakHk1Overview = function () {
@@ -2067,6 +2518,7 @@
        * INIT
        * ========================================================================= */
       renderPrinciples();
+      renderSprintArena();
       selectCivOverview(0);
       renderTransferChecks();
       renderCivMatrix();
