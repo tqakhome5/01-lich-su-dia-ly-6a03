@@ -227,11 +227,14 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a href="ban-do-lich-su-lop-6.html" class="khtn-cta-subtle min-h-[44px]" style="border-left: 2.5px solid var(--sub-lich-su);">
-            🏺 Mở Lịch sử 6
+          <a href="on-tap-hk1.html" class="khtn-cta min-h-[44px]">
+            🎯 Ôn thi Học kì I
           </a>
-          <a href="ban-do-dia-li-lop-6.html" class="khtn-cta min-h-[44px]">
-            🌍 Mở Địa lí 6
+          <a href="ban-do-lich-su-lop-6.html" class="khtn-cta-subtle min-h-[44px]" style="border-left: 2.5px solid var(--sub-lich-su);">
+            🏺 Lịch sử 6
+          </a>
+          <a href="ban-do-dia-li-lop-6.html" class="khtn-cta-subtle min-h-[44px]" style="border-left: 2.5px solid var(--sub-dia-li);">
+            🌍 Địa lí 6
           </a>
         </div>
       </div>
@@ -258,6 +261,24 @@
           <div class="text-base font-extrabold text-[var(--ink)] truncate" id="resumeStudyTitle">Tiếp tục bài học gần nhất</div>
         </div>
         <span class="text-sm font-bold text-[var(--accent)] shrink-0">Mở học tiếp <span class="lsdl-arrow">→</span></span>
+      </a>
+    </section>
+
+    <!-- CHUYÊN ĐỀ NỔI BẬT: ÔN THI HỌC KÌ I (ĐỀ CƯƠNG 6A03) -->
+    <section>
+      <a href="on-tap-hk1.html" class="lsdl-pillar" style="border-top: 2.5px solid var(--accent);">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-[65ch]">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="text-lg sm:text-xl font-extrabold leading-snug">🎯 Chuyên đề Ôn thi Học kì I (Sử – Địa 6 · Đề cương 6A03)</h2>
+              <span id="badge-hk1" class="text-sm font-bold text-[var(--accent)] khtn-nums"></span>
+            </div>
+            <p class="text-base khtn-muted leading-[1.65]">
+              Lộ trình 7 chặng bám sát ma trận 60% Trắc nghiệm · 40% Tự luận: 4 Nguyên lý gốc, Ma trận 4 văn minh che ô tự ôn, Mô phỏng Cô-ri-ô-lít &amp; 22/6–22/12, trọn bộ Đề cương Sử–Địa (nhiều lựa chọn, Đúng/Sai, Điền khuyết), 8 câu Tự luận và Phòng Thi Thử 20 câu chấm thang 10.
+            </p>
+          </div>
+          <span class="text-base font-extrabold text-[var(--accent)] shrink-0">Bắt đầu ôn thi ngay <span class="lsdl-arrow">→</span></span>
+        </div>
       </a>
     </section>
 
@@ -579,6 +600,9 @@
       if (lsBadge && s.lichsuBest !== null) lsBadge.textContent = '🏆 ' + s.lichsuBest + 'đ';
       var d3Badge = document.getElementById('badge-3d');
       if (d3Badge && s.diacau3dBest !== null) d3Badge.textContent = '🏆 ' + s.diacau3dBest + 'đ';
+      var hk1Rec = window.SubjectProgress.getBestScore('hk1');
+      var hk1Badge = document.getElementById('badge-hk1');
+      if (hk1Badge && hk1Rec) hk1Badge.textContent = '🏆 Thi thử HK1: ' + hk1Rec.best + '/10đ';
 
       var lessonBadges = [
         ['badge-diali', 'diali-tong'],
@@ -594,7 +618,10 @@
       });
 
       if (nextEl) {
-        if (s.lichsuBest === null) {
+        if (!hk1Rec) {
+          nextEl.href = 'on-tap-hk1.html';
+          nextEl.innerHTML = 'Gợi ý bước tới: Chinh phục Chuyên đề Ôn thi Học kì I <span class="lsdl-arrow">→</span>';
+        } else if (s.lichsuBest === null) {
           nextEl.href = 'ban-do-lich-su-lop-6.html#quiz';
           nextEl.innerHTML = 'Gợi ý bước tới: Thử sức 15 câu Quiz Lịch sử <span class="lsdl-arrow">→</span>';
         } else if (s.diacau3dBest === null) {

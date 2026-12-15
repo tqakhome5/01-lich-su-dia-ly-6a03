@@ -21,13 +21,30 @@ window.SUBJECT_ATLAS_CONFIG = {
     { key: 'interactive', label: '🔬 Mô phỏng & Quiz' }
   ],
   branchShortTitles: {
+    'hk1-on-tap': '🎯 Ôn thi HK1',
     'lich-su': '🏺 Lịch sử',
     'dia-li': '🌍 Địa lí'
   },
-  flattenPagerFiles: ['ban-do-lich-su-lop-6.html'],
+  flattenPagerFiles: ['ban-do-lich-su-lop-6.html', 'on-tap-hk1.html'],
 
   /* Cây Tri Thức Hợp Nhất 4 Tầng */
   atlas: [
+    {
+      key: 'hk1-on-tap',
+      section: 'core',
+      title: 'Ôn thi Học kì I (Đề cương 6A03)',
+      icon: '🎯',
+      accent: 'var(--accent)',
+      items: [
+        { title: '🎯 Chiến lược & 4 Nguyên lý gốc', href: 'on-tap-hk1.html#tong-quan', trackKey: 'hk1-tq', keywords: 'on thi hoc ki 1 hk1 de cuong chien luoc 4 nguyen ly goc kiem chung hieu loi' },
+        { title: '🏺 Sử · Ma trận 4 Văn minh', href: 'on-tap-hk1.html#su-he-thong', trackKey: 'hk1-su-ht', keywords: 'lich su hk1 ma tran 4 van minh ai cap luong ha an do trung quoc hy lap la ma vac na ha thuong chu' },
+        { title: '📝 Sử · Luyện Đề cương (TN · Đ/S)', href: 'on-tap-hk1.html#su-luyen-tap', trackKey: 'hk1-su-lt', lessonId: 'hk1-his', keywords: 'de cuong lich su hk1 trac nghiem dung sai dien khuyet song nin luong ha nho giao kinh thi', kind: 'quiz' },
+        { title: '🌍 Địa · Tự quay & Quanh Mặt Trời', href: 'on-tap-hk1.html#dia-he-thong', trackKey: 'hk1-dia-ht', keywords: 'dia li hk1 tu quay quanh truc quay quanh mat troi 66 33 co ri o lit 24 mui gio 22 6 22 12', kind: 'lab' },
+        { title: '🧭 Địa · Luyện Đề cương Ch.2', href: 'on-tap-hk1.html#dia-luyen-tap', trackKey: 'hk1-dia-lt', lessonId: 'hk1-geo', keywords: 'de cuong dia li hk1 trac nghiem dung sai dien khuyet ngay dem luan phien 24 khu vuc gio ben phai ben trai mua ha', kind: 'quiz' },
+        { title: '✍️ Tự luận Ăn trọn 40% (8 câu)', href: 'on-tap-hk1.html#tu-luan', trackKey: 'hk1-tl', keywords: 'tu luan hk1 40 phan tram thanh tuu hy lap la ma an do trung quoc bao ton di san chuyen dong trai dat' },
+        { title: '🏆 Thi thử Tổng hợp 20 câu (10đ)', href: 'on-tap-hk1.html#thi-thu', trackKey: 'hk1-exam', progType: 'exam-hk1', keywords: 'thi thu tong hop hk1 20 cau thang 10 lam lai cau sai checklist phong thi', kind: 'quiz' }
+      ]
+    },
     {
       key: 'lich-su',
       section: 'subjects',
@@ -186,8 +203,9 @@ window.SUBJECT_ATLAS_CONFIG = {
 
   /* Cầu nối liên môn Sử ↔ Địa & Chuyên đề liền mạch */
   crossLinks: {
-    'ban-do-lich-su-lop-6.html': { href: 'ban-do-dia-li-lop-6.html#tong-quan', label: '🌍 Cầu nối Địa lí: Sông lớn & 4 Văn minh cổ đại' },
-    'ban-do-dia-li-lop-6.html': { href: 'ban-do-lich-su-lop-6.html#tong-quan', label: '🏺 Cầu nối Lịch sử: Địa lí tạo nên 4 Văn minh cổ đại' },
+    'on-tap-hk1.html': { href: 'giai-ma-kinh-vi-do-mui-gio-3d.html', label: '🌐 Thực hành sâu: Quả Địa Cầu 3D & 24 Múi giờ' },
+    'ban-do-lich-su-lop-6.html': { href: 'on-tap-hk1.html#su-luyen-tap', label: '🎯 Chuyên đề Ôn thi Học kì I (Sử – Địa 6)' },
+    'ban-do-dia-li-lop-6.html': { href: 'on-tap-hk1.html#dia-he-thong', label: '🎯 Chuyên đề Ôn thi Học kì I (Sử – Địa 6)' },
     'on-tap-chuong-1-ban-do.html': { href: 'giai-ma-kinh-vi-do-mui-gio-3d.html', label: '🌐 Thực hành 3D: Kinh–Vĩ độ & 24 Múi giờ' },
     'giai-ma-kinh-vi-do-mui-gio-3d.html': { href: 'on-tap-chuong-1-ban-do.html#b1', label: '🗺️ Ôn tập Chương 1: Bản đồ & Tọa độ' },
     'on-tap-chuong-2-trai-dat-vu-tru.html': { href: 'giai-ma-bon-mua-gan-xa-mat-troi.html', label: '☀️ Giải mã sâu: 4 Mùa & Gần–Xa Mặt Trời' },
@@ -198,6 +216,7 @@ window.SUBJECT_ATLAS_CONFIG = {
   autoCollapsePages: ['giai-ma-kinh-vi-do-mui-gio-3d.html'],
 
   legacyHashMap: {
+    'on-tap-hk1.html': { '': '#tong-quan' },
     'ban-do-dia-li-lop-6.html': { '': '#tong-quan', '#tab-1': '#tong-quan', '#tab-2': '#do-kho', '#tab-3': '#danh-muc-31-bai' },
     'ban-do-lich-su-lop-6.html': { '': '#tong-quan', '#tab-1': '#tong-quan', '#tab-2': '#quy-luat', '#tab-3': '#so-sanh', '#tab-4': '#bay-thi', '#tab-5': '#quiz', '#tab-6': '#tra-cuu-20-bai' },
     'on-tap-chuong-1-ban-do.html': { '': '#b1' },

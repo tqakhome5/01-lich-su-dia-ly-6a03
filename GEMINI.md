@@ -18,6 +18,7 @@ Tài liệu này được nạp tự động cho mọi Model. Mọi yêu cầu t
   - `01-lich-su/chuong-1..5/` (20 bài học + 5 trang mở chương | Trang SGK 7–94 | PDF 9–96)
   - `02-dia-ly/bai-00-mo-dau.md` & `02-dia-ly/chuong-1..7/` (30 bài học + 7 trang mở chương | Trang SGK 95–189 | PDF 97–191)
   - `03-phu-luc/bang-tra-cuu-thuat-ngu.md` & `bang-phien-am.md` (Trang SGK 190–199 | PDF 192–201)
+- **Kho Đề cương & Tài liệu ôn tập đa đợt (cục bộ — tuyệt đối KHÔNG đẩy lên Public):** `04-on-tap-de-cuong/README.md` (`<nam-hoc>/<ky-thi>/{raw/, text/, TONG-HOP-*.md}`).
 - **Kho ảnh trang gốc SGK:** `pages/page-001.jpg` → `pages/page-203.jpg` (`Trang PDF = Trang SGK + 2`).
 - **File PDF gốc:** `06-sgk-lich-su-va-dia-li-6.pdf` *(Chỉ lưu trữ, KHÔNG dùng để đọc khi xử lý tác vụ)*.
 

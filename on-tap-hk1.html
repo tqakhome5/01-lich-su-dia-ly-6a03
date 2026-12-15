@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
+  <title>Chuyên đề Ôn thi Học kì I (Sử – Địa 6) · Khải 6A03</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <style>
+    /* Editorial Warm Interactive Lab — Chuyên đề Ôn thi HK1 */
+    .hk1-sheet {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .hk1-stage-enter {
+      animation: hk1FadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes hk1FadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hk1-accent-su { border-top: 2.5px solid var(--sub-lich-su); }
+    .hk1-accent-dia { border-top: 2.5px solid var(--sub-dia-li); }
+    .hk1-accent-mix { border-top: 2.5px solid var(--accent); }
+
+    .hk1-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .hk1-btn:hover {
+      background-color: var(--surface-soft);
+      border-color: var(--accent);
+    }
+    .hk1-btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .hk1-btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+    .hk1-btn-su {
+      background-color: var(--sub-lich-su);
+      border-color: var(--sub-lich-su);
+      color: #FFFFFF;
+    }
+    .hk1-btn-su:hover {
+      opacity: 0.92;
+      color: #FFFFFF;
+    }
+
+    /* Segmented control (non-button cluster) */
+    .hk1-segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      padding: 4px;
+      border-radius: 12px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .hk1-seg-item {
+      min-height: 40px;
+      padding: 0.4rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .hk1-seg-item.is-active {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Maskable Active-Recall Matrix Cell */
+    .hk1-cell-mask {
+      cursor: pointer;
+      user-select: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.6rem;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .hk1-cell-mask.is-hidden-val {
+      background-color: var(--surface-soft);
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      font-weight: 600;
+    }
+    .hk1-cell-mask.is-hidden-val:hover {
+      border-color: var(--sub-lich-su);
+      color: var(--sub-lich-su);
+    }
+
+    /* Interactive Fill-in-the-blank token & slot */
+    .hk1-word-chip {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .hk1-word-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .hk1-word-chip.is-selected {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hk1-word-chip.is-used {
+      opacity: 0.45;
+    }
+    .hk1-blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      min-height: 36px;
+      padding: 0.15rem 0.65rem;
+      margin: 0.1rem 0.15rem;
+      border-radius: 8px;
+      border: 1.5px dashed var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+    .hk1-blank-slot.is-correct {
+      border-style: solid;
+      border-color: #15803D;
+      background-color: #DCFCE7;
+      color: #14532D;
+    }
+    .hk1-blank-slot.is-wrong {
+      border-style: solid;
+      border-color: #BE123C;
+      background-color: #FFE4E6;
+      color: #881337;
+    }
+    html.dark .hk1-blank-slot.is-correct {
+      background-color: rgba(21, 128, 61, 0.28);
+      color: #86EFAC;
+      border-color: #4ADE80;
+    }
+    html.dark .hk1-blank-slot.is-wrong {
+      background-color: rgba(190, 18, 60, 0.28);
+      color: #FDA4AF;
+      border-color: #FB7185;
+    }
+
+    /* Quiz option button */
+    .hk1-opt {
+      width: 100%;
+      min-height: 46px;
+      text-align: left;
+      padding: 0.7rem 0.95rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.55;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+    .hk1-opt:hover { border-color: var(--accent); background-color: var(--surface-soft); }
+    .hk1-opt.is-picked { border-color: var(--accent); background-color: var(--accent-soft); font-weight: 700; }
+    .hk1-opt.is-right { border-color: #15803D; background-color: #DCFCE7; color: #14532D; font-weight: 700; }
+    .hk1-opt.is-wrong { border-color: #BE123C; background-color: #FFE4E6; color: #881337; font-weight: 700; }
+    html.dark .hk1-opt.is-right { background-color: rgba(21, 128, 61, 0.28); color: #86EFAC; border-color: #4ADE80; }
+    html.dark .hk1-opt.is-wrong { background-color: rgba(190, 18, 60, 0.28); color: #FDA4AF; border-color: #FB7185; }
+
+    /* Interactive SVG clickable nodes */
+    .svg-hit {
+      cursor: pointer;
+      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .svg-hit:hover { transform: translateY(-2px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hk1-stage-enter, .svg-hit:hover, .hk1-word-chip:hover { animation: none; transform: none; }
+    }
+  </style>
+</head>
+<body class="khtn-page antialiased" data-subject="tong-quan">
+
+  <!-- TOP BAR 1 DÒNG (Atlas v3.1 đồng trục 52px + Breadcrumb 4 tầng sống) -->
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">🏠 Bản đồ tổng</a>
+      <div class="khtn-header-actions">
+        <button onclick="speakHk1Overview()" data-tts-id="hk1-overview" type="button" class="tts-btn khtn-icon-btn khtn-icon-btn-accent" aria-label="Nghe tóm tắt chiến lược ôn thi">
+          🔊 <span class="khtn-btn-text">Nghe tóm tắt</span>
+        </button>
+        <button id="copyLinkBtn" type="button" onclick="copyShareLink()" class="khtn-icon-btn" aria-label="Sao chép link chia sẻ">
+          🔗 <span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Đổi chế độ Sáng hoặc Tối">
+          <span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-7 flex-1 w-full">
+
+    <!-- ==================== CHẶNG 1: CHIẾN LƯỢC 10Đ & 4 NGUYÊN LÝ GỐC (#tong-quan) ==================== -->
+    <section id="sec-tong-quan" class="hk1-stage space-y-6 hk1-stage-enter">
+
+      <!-- Masthead gọn chuẩn Warm Interactive Lab -->
+      <div class="khtn-masthead hk1-accent-mix space-y-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-[64ch]">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] leading-tight">
+              Chuyên đề Ôn thi Học kì I: Chinh phục điểm 10 Sử &amp; Địa 6
+            </h1>
+            <p class="text-base khtn-muted leading-[1.65]">
+              Bám sát Đề cương Trường Ngôi Sao Hoàng Mai (60% Trắc nghiệm · 40% Tự luận) dành riêng cho Khải lớp 6A03: nắm 4 Nguyên lý gốc trước, tự kiểm tra bằng hình ảnh và luyện sạch bẫy đề.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <button type="button" onclick="goHk1Stage('thi-thu')" class="hk1-btn hk1-btn-primary">
+              🏆 Vào Phòng Thi Thử 20 câu →
+            </button>
+          </div>
+        </div>
+
+        <!-- Thanh tiến độ sống HK1 (lưu bền vững qua SubjectProgress) -->
+        <div class="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-sm khtn-nums">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span class="font-extrabold text-[var(--ink)]">Tiến độ ôn thi của Khải</span>
+            <span id="hk1StatPrinciples" class="font-bold text-[var(--sub-lich-su)]">🔑 Nguyên lý gốc: 0/4</span>
+            <span id="hk1StatEssays" class="font-bold text-[var(--sub-dia-li)]">✍️ Tự luận đã thuộc: 0/8</span>
+            <span id="hk1StatExam" class="font-bold text-[var(--accent)]">🏆 Thi thử: chưa nộp bài</span>
+          </div>
+          <span class="khtn-muted font-medium">Lộ trình chuẩn: 45 phút = 4 Nguyên lý + Ma trận + Luyện đề + Thi thử</span>
+        </div>
+
+        <!-- Hộp Nguyên lý gốc 1 câu cốt tủy (Luật #1) -->
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--accent-soft)]">
+          <p class="text-base font-bold leading-[1.65]">
+            🔑 Nguyên lý gốc chung cả kì thi: Tự nhiên tạo nền (<strong>sông lớn &amp; biển</strong> sinh 4 nền văn minh cổ đại; <strong>tự quay 24 giờ &amp; trục nghiêng 66°33′</strong> sinh ngày đêm, múi giờ, Cô-ri-ô-lít và 4 mùa), còn <strong>con người thích ứng và sáng tạo</strong> mới làm nên lịch sử!
+          </p>
+        </div>
+      </div>
+
+      <!-- Lộ trình 4 chặng nhanh (bấm nhảy thẳng sang từng chặng trên Cây Atlas) -->
+      <div class="hk1-sheet">
+        <div class="px-5 py-3.5 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold tracking-[-0.02em]">Lộ trình 45 phút ôn thi thông minh cho Khải</h2>
+          <span class="text-sm khtn-muted khtn-nums">Học theo trình tự Cây Tri Thức bên trái</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--border)]">
+          <div class="p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-[var(--sub-lich-su)]">🏺 Phân môn Lịch sử (Chương 3 · Bài 7–10)</h3>
+              <span class="text-sm font-bold khtn-muted khtn-nums">4 nền văn minh</span>
+            </div>
+            <p class="text-base khtn-muted leading-[1.65]">
+              Ai Cập &amp; Lưỡng Hà, Ấn Độ, Trung Quốc, Hy Lạp &amp; La Mã. Trọng tâm: dòng sông, chế độ Vác-na, trình tự Hạ – Thương – Chu, thành tựu tiêu biểu và 2 giải pháp bảo tồn di sản.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="goHk1Stage('su-he-thong')" class="hk1-btn">🗺️ Mở Ma trận 4 văn minh</button>
+              <button type="button" onclick="goHk1Stage('su-luyen-tap')" class="hk1-btn">📝 Luyện Đề cương Sử</button>
+            </div>
+          </div>
+          <div class="p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-[var(--sub-dia-li)]">🌍 Phân môn Địa lí (Chương 2 · Bài 6–8)</h3>
+              <span class="text-sm font-bold khtn-muted khtn-nums">2 chuyển động</span>
+            </div>
+            <p class="text-base khtn-muted leading-[1.65]">
+              Trái Đất tự quay quanh trục (24 giờ, 24 khu vực giờ, Cô-ri-ô-lít) và quay quanh Mặt Trời (365 ngày 6 giờ, năm nhuận, mùa và ngày đêm dài ngắn ngày 22/6 và 22/12).
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="goHk1Stage('dia-he-thong')" class="hk1-btn">🔬 Mở Mô phỏng Địa lí</button>
+              <button type="button" onclick="goHk1Stage('dia-luyen-tap')" class="hk1-btn">🧭 Luyện Đề cương Địa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 NGUYÊN LÝ GỐC BẮT BUỘC THÔNG (Lưu SubjectProgress) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold tracking-[-0.02em]">4 Nguyên lý gốc: Hiểu 4 câu này là tự suy ra 80% đề thi</h2>
+          <span class="text-sm khtn-muted">Bấm đánh dấu sau khi Khải đã tự giải thích lại được</span>
+        </div>
+        <div id="principlesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- SÂN KHẤU SVG TƯƠNG TÁC: CẦU NỐI SỬ – ĐỊA HỌC KÌ I -->
+      <div class="hk1-sheet">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold tracking-[-0.02em]">Sơ đồ tương tác: Bấm vào 4 nền văn minh để đọc nhanh cốt lõi</h2>
+          <span class="text-sm khtn-muted">Phân biệt ngay Phương Đông (sông lớn) với Phương Tây (biển cả)</span>
+        </div>
+        <div class="p-4 sm:p-5 bg-[var(--surface-soft)]">
+          <svg viewBox="0 0 880 235" class="w-full h-auto select-none" role="img" aria-label="Sơ đồ tương tác 4 nền văn minh cổ đại học kì 1">
+            <!-- Group headers -->
+            <rect x="14" y="10" width="632" height="30" rx="8" fill="var(--sub-lich-su-soft)" stroke="var(--sub-lich-su)" stroke-width="1.2" />
+            <text x="330" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="var(--sub-lich-su)">PHƯƠNG ĐÔNG CỔ ĐẠI · Lưu vực sông lớn → Nông nghiệp tưới tiêu → Vua chuyên chế</text>
+
+            <rect x="662" y="10" width="204" height="30" rx="8" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="1.2" />
+            <text x="764" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="var(--sub-dia-li)">PHƯƠNG TÂY · Biển &amp; Cảng</text>
+
+            <!-- Node 0: Ai Cập & Lưỡng Hà -->
+            <g class="svg-hit" onclick="selectCivOverview(0)">
+              <rect id="civBox-0" x="14" y="56" width="200" height="162" rx="14" fill="var(--surface)" stroke="var(--sub-lich-su)" stroke-width="2.5" />
+              <text x="114" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">1. Ai Cập &amp; Lưỡng Hà</text>
+              <text x="114" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--sub-lich-su)">Sông Nin · Ti-gơ-rơ &amp; Ơ-phơ-rát</text>
+              <line x1="34" y1="122" x2="194" y2="122" stroke="var(--border)" stroke-width="1" />
+              <text x="114" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Chữ tượng hình · Hình nêm</text>
+              <text x="114" y="166" text-anchor="middle" font-size="12" fill="var(--muted)">Kim tự tháp · Vườn treo</text>
+              <text x="114" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">👆 Bấm xem mẹo thi</text>
+            </g>
+
+            <!-- Node 1: Ấn Độ -->
+            <g class="svg-hit" onclick="selectCivOverview(1)">
+              <rect id="civBox-1" x="230" y="56" width="200" height="162" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.6" />
+              <text x="330" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">2. Ấn Độ cổ đại</text>
+              <text x="330" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--sub-lich-su)">Sông Ấn &amp; sông Hằng</text>
+              <line x1="250" y1="122" x2="410" y2="122" stroke="var(--border)" stroke-width="1" />
+              <text x="330" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Đẳng cấp Vác-na · Số 0</text>
+              <text x="330" y="166" text-anchor="middle" font-size="12" fill="var(--muted)">Chữ Phạn · Hin-du &amp; Phật</text>
+              <text x="330" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">👆 Bấm xem mẹo thi</text>
+            </g>
+
+            <!-- Node 2: Trung Quốc -->
+            <g class="svg-hit" onclick="selectCivOverview(2)">
+              <rect id="civBox-2" x="446" y="56" width="200" height="162" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.6" />
+              <text x="546" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">3. Trung Quốc cổ đại</text>
+              <text x="546" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--sub-lich-su)">Hoàng Hà &amp; Trường Giang</text>
+              <line x1="466" y1="122" x2="626" y2="122" stroke="var(--border)" stroke-width="1" />
+              <text x="546" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Hạ → Thương → Chu</text>
+              <text x="546" y="166" text-anchor="middle" font-size="12" fill="var(--muted)">Giáp cốt · Giấy · La bàn · Nho</text>
+              <text x="546" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">👆 Bấm xem mẹo thi</text>
+            </g>
+
+            <!-- Node 3: Hy Lạp & La Mã -->
+            <g class="svg-hit" onclick="selectCivOverview(3)">
+              <rect id="civBox-3" x="662" y="56" width="204" height="162" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.6" />
+              <text x="764" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">4. Hy Lạp &amp; La Mã</text>
+              <text x="764" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--sub-dia-li)">Biển Địa Trung Hải</text>
+              <line x1="682" y1="122" x2="846" y2="122" stroke="var(--border)" stroke-width="1" />
+              <text x="764" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Chữ La-tinh · Số La Mã</text>
+              <text x="764" y="166" text-anchor="middle" font-size="12" fill="var(--muted)">Pác-tê-nông · Cô-li-dê</text>
+              <text x="764" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">👆 Bấm xem mẹo thi</text>
+            </g>
+          </svg>
+          <div id="civOverviewDetail" class="mt-4 p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-base leading-[1.65]"></div>
+        </div>
+      </div>
+
+      <!-- KIỂM CHỨNG HIỂU LÕI ĐỔI BỐI CẢNH (Luật #5 — Transfer Check ngoài SGK) -->
+      <div class="hk1-sheet">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold tracking-[-0.02em]">🧪 Kiểm chứng Hiểu lõi: 2 Tình huống đổi bối cảnh ngoài SGK</h2>
+          <span class="text-sm khtn-muted">Trả lời đúng 2 câu này là Khải đã thật sự hiểu gốc</span>
+        </div>
+        <div id="transferCheckContainer" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== CHẶNG 2: LỊCH SỬ — MA TRẬN 4 VĂN MINH (#su-he-thong) ==================== -->
+    <section id="sec-su-he-thong" class="hk1-stage hidden space-y-6 hk1-stage-enter">
+
+      <div class="khtn-masthead hk1-accent-su space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em]">
+            🏺 Lịch sử Chương 3: Ma trận 4 Nền văn minh Cổ đại
+          </h1>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="speakHistorySummary()" data-tts-id="hk1-his-sum" class="tts-btn hk1-btn">
+              🔊 Nghe thuộc nhanh Sử
+            </button>
+            <button type="button" id="toggleMaskBtn" onclick="toggleMatrixMask()" class="hk1-btn hk1-btn-su">
+              🙈 Bật chế độ Che ô tự kiểm tra
+            </button>
+          </div>
+        </div>
+        <p class="text-base khtn-muted leading-[1.65]">
+          Bật chế độ che ô rồi tự nhẩm trước khi chạm mở từng ô. Cách tự truy hồi này giúp Khải thuộc chắc cả 4 câu Tự luận Lịch sử chỉ sau 2 lượt!
+        </p>
+      </div>
+
+      <!-- MA TRẬN 4 VĂN MINH CÓ CHẾ ĐỘ CHE Ô -->
+      <div class="hk1-sheet">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--surface-soft)] text-sm font-extrabold text-[var(--ink)]">
+                <th class="p-3.5 w-[15%]">Tiêu chí thi</th>
+                <th class="p-3.5 w-[21%]">Ai Cập &amp; Lưỡng Hà (Bài 7)</th>
+                <th class="p-3.5 w-[21%]">Ấn Độ cổ đại (Bài 8)</th>
+                <th class="p-3.5 w-[21%]">Trung Quốc cổ đại (Bài 9)</th>
+                <th class="p-3.5 w-[22%]">Hy Lạp &amp; La Mã (Bài 10)</th>
+              </tr>
+            </thead>
+            <tbody id="civMatrixBody" class="divide-y divide-[var(--border)] text-base"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SƠ ĐỒ SVG TƯƠNG TÁC: THÁP ĐẲNG CẤP VÁC-NA & TRỤC HẠ - THƯƠNG - CHU -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="hk1-sheet p-5 space-y-4">
+          <div class="space-y-1">
+            <h2 class="text-lg font-extrabold">Chế độ đẳng cấp Vác-na (Ấn Độ · Câu 3 Đề cương)</h2>
+            <p class="text-base khtn-muted">Bấm vào từng tầng tháp để nhớ đúng thứ tự địa vị xã hội từ cao xuống thấp.</p>
+          </div>
+          <svg viewBox="0 0 420 210" class="w-full h-auto select-none" role="img" aria-label="Kim tự tháp 4 tầng chế độ đẳng cấp Vác-na">
+            <g class="svg-hit" onclick="selectVarna(0)">
+              <polygon id="varna-0" points="210,10 158,56 262,56" fill="var(--sub-lich-su)" opacity="0.92" />
+              <text x="210" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">1. Bra-man</text>
+            </g>
+            <g class="svg-hit" onclick="selectVarna(1)">
+              <polygon id="varna-1" points="154,60 266,60 302,104 118,104" fill="#C2410C" opacity="0.82" />
+              <text x="210" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">2. Ksa-tri-a (Vương công)</text>
+            </g>
+            <g class="svg-hit" onclick="selectVarna(2)">
+              <polygon id="varna-2" points="114,108 306,108 344,152 76,152" fill="#EA580C" opacity="0.72" />
+              <text x="210" y="136" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">3. Vai-si-a (Người bình dân)</text>
+            </g>
+            <g class="svg-hit" onclick="selectVarna(3)">
+              <polygon id="varna-3" points="72,156 348,156 386,200 34,200" fill="#64748B" opacity="0.88" />
+              <text x="210" y="184" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">4. Su-đra (Địa vị thấp kém)</text>
+            </g>
+          </svg>
+          <div id="varnaDetail" class="p-3.5 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] text-base leading-[1.6]"></div>
+        </div>
+
+        <div class="hk1-sheet p-5 space-y-4">
+          <div class="space-y-1">
+            <h2 class="text-lg font-extrabold">Trục 3 Triều đại Trung Quốc &amp; 3 Bẫy đề hay mất điểm</h2>
+            <p class="text-base khtn-muted">Nhớ mẹo thứ tự bảng chữ cái ngược hay gặp ở Câu 6: <strong>Hạ → Thương → Chu</strong>.</p>
+          </div>
+          <svg viewBox="0 0 420 92" class="w-full h-auto select-none" role="img" aria-label="Trục thời gian 3 triều đại đầu tiên Trung Quốc Hạ Thương Chu">
+            <line x1="25" y1="44" x2="395" y2="44" stroke="var(--sub-lich-su)" stroke-width="3" />
+            <polygon points="395,38 408,44 395,50" fill="var(--sub-lich-su)" />
+            <rect x="20" y="14" width="110" height="60" rx="12" fill="var(--surface-soft)" stroke="var(--sub-lich-su)" stroke-width="1.8" />
+            <text x="75" y="40" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink)">1. Nhà Hạ</text>
+            <text x="75" y="60" text-anchor="middle" font-size="11.5" fill="var(--muted)">TK XXI–XVI TCN</text>
+            <rect x="148" y="14" width="118" height="60" rx="12" fill="var(--surface-soft)" stroke="var(--sub-lich-su)" stroke-width="1.8" />
+            <text x="207" y="40" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink)">2. Nhà Thương</text>
+            <text x="207" y="60" text-anchor="middle" font-size="11.5" fill="var(--muted)">Giáp cốt · Đồ đồng</text>
+            <rect x="284" y="14" width="108" height="60" rx="12" fill="var(--surface-soft)" stroke="var(--sub-lich-su)" stroke-width="1.8" />
+            <text x="338" y="40" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink)">3. Nhà Chu</text>
+            <text x="338" y="60" text-anchor="middle" font-size="11.5" fill="var(--muted)">Lâu nhất · TK XI–III</text>
+          </svg>
+          <ul class="space-y-2.5 text-base leading-[1.6]">
+            <li><strong>⚠️ Bẫy 1 (Đạo giáo với Nho giáo):</strong> Nho giáo (Khổng Tử) đề cao <em>đạo đức, trật tự xã hội</em>; còn Đạo giáo (Lão Tử) mới khuyên <em>thuận theo tự nhiên</em>.</li>
+            <li><strong>⚠️ Bẫy 2 (Hệ chữ số):</strong> Hệ chữ số có <strong>số 0</strong> là của <strong>Ấn Độ</strong>; còn chữ <strong>La-tinh</strong> &amp; số <strong>La Mã</strong> là của <strong>Hy Lạp – La Mã</strong>.</li>
+            <li><strong>⚠️ Bẫy 3 (Ý c câu Đúng/Sai):</strong> Hễ gặp từ tuyệt đối <em>"hoàn toàn phụ thuộc tự nhiên, không do con người"</em> → chắc chắn là <strong>SAI</strong>!</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== CHẶNG 3: LỊCH SỬ — LUYỆN ĐỀ CƯƠNG TRƯỜNG (#su-luyen-tap) ==================== -->
+    <section id="sec-su-luyen-tap" class="hk1-stage hidden space-y-6 hk1-stage-enter">
+
+      <div class="khtn-masthead hk1-accent-su space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em]">
+            📝 Luyện Đề cương Lịch sử (Trọn bộ Phần 1 · 60% điểm)
+          </h1>
+          <div class="flex items-center gap-2">
+            <span id="hisPracticeScore" class="khtn-star-pill khtn-nums">Điểm luyện Sử: 0/22 ý</span>
+            <button type="button" onclick="resetHisPractice()" class="hk1-btn">🔄 Làm lại</button>
+          </div>
+        </div>
+        <p class="text-base khtn-muted leading-[1.65]">
+          Đủ 100% câu hỏi trong Đề cương Trường Ngôi Sao Hoàng Mai: 10 câu nhiều lựa chọn (đã hiệu đính rõ Câu 1 và Câu 2), 2 câu Đúng/Sai theo tư liệu và bài Điền khuyết 6 ô trống tương tác.
+        </p>
+      </div>
+
+      <!-- 1. 10 Câu Nhiều Lựa Chọn Lịch sử -->
+      <div class="hk1-sheet">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold">Phần 1.1 · 10 câu Trắc nghiệm nhiều phương án lựa chọn</h2>
+          <span class="text-sm khtn-muted">Bấm chọn đáp án để kiểm tra và đọc giải thích ngay</span>
+        </div>
+        <div id="hisMcqContainer" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 2. 2 Câu Đúng/Sai Tư Liệu Lịch sử -->
+      <div class="hk1-sheet">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold">Phần 1.2 · 2 câu Trắc nghiệm Đúng / Sai theo tư liệu</h2>
+          <span class="text-sm khtn-muted">Chú ý đặc biệt quy luật phá bẫy ở ý (c)</span>
+        </div>
+        <div id="hisTfContainer" class="p-5 space-y-5"></div>
+      </div>
+
+      <!-- 3. Điền khuyết tương tác Lịch sử -->
+      <div class="hk1-sheet">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold">Phần 1.3 · Điền khuyết 6 từ khóa (có 2 từ nhiễu)</h2>
+          <span class="text-sm khtn-muted">Bước 1: Bấm 1 từ trong hộp → Bước 2: Bấm vào ô trống (a)–(f)</span>
+        </div>
+        <div class="p-5 space-y-4">
+          <div id="hisWordBank" class="flex flex-wrap gap-2"></div>
+          <div id="hisClozeText" class="p-4 sm:p-5 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] text-base leading-[2.05]"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkCloze('his')" class="hk1-btn hk1-btn-su">✅ Chấm bài Điền khuyết Sử</button>
+            <button type="button" onclick="resetCloze('his')" class="hk1-btn">🔄 Xóa điền lại</button>
+            <span id="hisClozeFeedback" class="text-base font-bold"></span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== CHẶNG 4: ĐỊA LÍ — HỆ THỐNG & MÔ PHỎNG SVG (#dia-he-thong) ==================== -->
+    <section id="sec-dia-he-thong" class="hk1-stage hidden space-y-6 hk1-stage-enter">
+
+      <div class="khtn-masthead hk1-accent-dia space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em]">
+            🌍 Địa lí Chương 2: Cặp song sinh Tự quay &amp; Quanh Mặt Trời
+          </h1>
+          <button type="button" onclick="speakGeoSummary()" data-tts-id="hk1-geo-sum" class="tts-btn hk1-btn hk1-btn-primary">
+            🔊 Nghe thuộc nhanh Địa lí
+          </button>
+        </div>
+        <p class="text-base khtn-muted leading-[1.65]">
+          Nắm chắc bảng so sánh 2 chuyển động chuẩn từng con số trong vở cô chấm đúng của Khải, rồi bấm thử 2 mô phỏng SVG để nhớ vĩnh viễn lực Cô-ri-ô-lít, giờ GMT và 2 mốc ngày 22/6 – 22/12.
+        </p>
+      </div>
+
+      <!-- Bảng so sánh 2 chuyển động chuẩn barem 10 điểm -->
+      <div class="hk1-sheet">
+        <div class="px-5 py-3.5 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold">Bảng so sánh chuẩn 10 điểm (khớp 100% 3 câu Tự luận vở Khải)</h2>
+          <span class="text-sm khtn-muted khtn-nums">Góc nghiêng trục luôn là 66°33′ trên mặt phẳng quỹ đạo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--surface-soft)] text-sm font-extrabold">
+                <th class="p-3.5 w-[22%]">Đặc điểm</th>
+                <th class="p-3.5 w-[39%] text-[var(--sub-dia-li)]">1. Tự quay quanh trục (Bài 7)</th>
+                <th class="p-3.5 w-[39%] text-[var(--sub-lich-su)]">2. Quay quanh Mặt Trời (Bài 8)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] text-base leading-[1.65]">
+              <tr>
+                <td class="p-3.5 font-bold">Hướng chuyển động</td>
+                <td class="p-3.5">Từ <strong>Tây sang Đông</strong>.</td>
+                <td class="p-3.5">Từ <strong>Tây sang Đông</strong> (ngược chiều kim đồng hồ nhìn từ cực Bắc).</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-bold">Quỹ đạo &amp; Trục</td>
+                <td class="p-3.5">Quay quanh trục tưởng tượng nghiêng góc <strong>66°33′</strong> trên mặt phẳng quỹ đạo.</td>
+                <td class="p-3.5">Quỹ đạo hình <strong>elip gần tròn</strong>; trục luôn <strong>nghiêng và không đổi hướng</strong>.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-bold">Thời gian 1 vòng</td>
+                <td class="p-3.5 khtn-nums"><strong>23 giờ 56 phút 4 giây ≈ 24 giờ</strong>.</td>
+                <td class="p-3.5 khtn-nums"><strong>365 ngày 6 giờ</strong> (4 năm có 1 năm nhuận <strong>366 ngày</strong>).</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-bold">Hệ quả bắt buộc nhớ</td>
+                <td class="p-3.5">① <strong>Ngày và đêm luân phiên</strong> · ② <strong>24 khu vực giờ (GMT)</strong> · ③ <strong>Lệch hướng Cô-ri-ô-lít</strong> (Bắc phải, Nam trái).</td>
+                <td class="p-3.5">① <strong>Các mùa trái ngược</strong> ở hai bán cầu · ② <strong>Ngày đêm dài ngắn theo mùa</strong> (22/6 &amp; 22/12).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2 MÔ PHỎNG SVG TƯƠNG TÁC THẬT -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <!-- Mô phỏng 1: Lực Cô-ri-ô-lít & Máy tính giờ GMT -->
+        <div class="hk1-sheet p-5 space-y-4">
+          <div class="space-y-1">
+            <h2 class="text-lg font-extrabold">Mô phỏng 1 · Lực Cô-ri-ô-lít &amp; Tính giờ GMT</h2>
+            <p class="text-base khtn-muted">Bấm chọn bán cầu để xem đường bay bị bẻ cong và đổi giờ Hà Nội (GMT+7).</p>
+          </div>
+          <div class="hk1-segmented" role="tablist" aria-label="Chọn bán cầu mô phỏng Cô-ri-ô-lít">
+            <button type="button" id="corBtnN" onclick="setCoriolisHemi('N')" class="hk1-seg-item is-active">Bắc bán cầu (Phải)</button>
+            <button type="button" id="corBtnS" onclick="setCoriolisHemi('S')" class="hk1-seg-item">Nam bán cầu (Trái)</button>
+          </div>
+          <svg viewBox="0 0 380 212" class="w-full h-auto select-none bg-[var(--surface-soft)] rounded-xl border border-[var(--border)]" role="img" aria-label="Mô phỏng lực Cô-ri-ô-lít làm lệch hướng chuyển động">
+            <circle cx="190" cy="106" r="72" fill="var(--surface)" stroke="var(--sub-dia-li)" stroke-width="2" />
+            <line x1="118" y1="106" x2="262" y2="106" stroke="var(--sub-lich-su)" stroke-width="1.8" stroke-dasharray="5 4" />
+            <text x="318" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--sub-lich-su)">Xích đạo 0°</text>
+            <text x="58" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--sub-dia-li)">Tây → Đông</text>
+            <!-- North paths -->
+            <g id="corNorthGroup">
+              <text x="190" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">Bắc bán cầu: Lệch bên PHẢI</text>
+              <line x1="170" y1="46" x2="170" y2="96" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3" />
+              <path d="M 170 46 Q 160 72 146 94" fill="none" stroke="#DC2626" stroke-width="3" />
+              <circle cx="146" cy="94" r="4.5" fill="#DC2626" />
+              <line x1="210" y1="96" x2="210" y2="46" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3" />
+              <path d="M 210 96 Q 222 70 234 50" fill="none" stroke="#DC2626" stroke-width="3" />
+              <circle cx="234" cy="50" r="4.5" fill="#DC2626" />
+            </g>
+            <!-- South paths -->
+            <g id="corSouthGroup" opacity="0.18">
+              <line x1="170" y1="116" x2="170" y2="166" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3" />
+              <path d="M 170 116 Q 180 142 194 164" fill="none" stroke="#0369A1" stroke-width="3" />
+              <circle cx="194" cy="164" r="4.5" fill="#0369A1" />
+              <line x1="210" y1="166" x2="210" y2="116" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3" />
+              <path d="M 210 166 Q 198 142 184 120" fill="none" stroke="#0369A1" stroke-width="3" />
+              <circle cx="184" cy="120" r="4.5" fill="#0369A1" />
+              <text x="190" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">Nam bán cầu: Lệch bên TRÁI</text>
+            </g>
+          </svg>
+          <!-- Mini GMT Calculator -->
+          <div class="p-3.5 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="hk1VnHour" class="text-sm font-extrabold">⏱️ Máy tính giờ nhanh (Hà Nội GMT+7):</label>
+              <div class="flex items-center gap-2">
+                <input id="hk1VnHour" type="range" min="0" max="23" value="20" oninput="updateHk1Gmt()" class="w-28 accent-sky-700" />
+                <span id="hk1VnLabel" class="text-base font-extrabold text-[var(--sub-dia-li)] khtn-nums">20:00</span>
+              </div>
+            </div>
+            <div id="hk1GmtRow" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm khtn-nums"></div>
+          </div>
+        </div>
+
+        <!-- Mô phỏng 2: Mùa & Ngày Đêm dài ngắn (22/6 vs 22/12) -->
+        <div class="hk1-sheet p-5 space-y-4">
+          <div class="space-y-1">
+            <h2 class="text-lg font-extrabold">Mô phỏng 2 · Mùa &amp; Ngày–Đêm ngày 22/6 với 22/12</h2>
+            <p class="text-base khtn-muted">Đổi mốc ngày để nhìn bán cầu nào ngả về Mặt Trời sẽ là mùa hạ và ngày dài hơn đêm.</p>
+          </div>
+          <div class="hk1-segmented" role="tablist" aria-label="Chọn mốc ngày Hạ chí hoặc Đông chí">
+            <button type="button" id="solBtnJun" onclick="setSolstice('jun')" class="hk1-seg-item is-active">☀️ Ngày 22 tháng 6</button>
+            <button type="button" id="solBtnDec" onclick="setSolstice('dec')" class="hk1-seg-item">❄️ Ngày 22 tháng 12</button>
+          </div>
+          <svg viewBox="0 0 380 200" class="w-full h-auto select-none bg-[var(--surface-soft)] rounded-xl border border-[var(--border)]" role="img" aria-label="Mô phỏng góc chiếu Mặt Trời vào ngày 22 tháng 6 và 22 tháng 12">
+            <!-- Sun rays -->
+            <g id="sunGroup">
+              <circle id="sunCircle" cx="46" cy="100" r="24" fill="#F59E0B" />
+              <line id="ray1" x1="74" y1="62" x2="178" y2="62" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3" />
+              <line id="ray2" x1="74" y1="100" x2="176" y2="100" stroke="#F59E0B" stroke-width="2.6" />
+              <line id="ray3" x1="74" y1="138" x2="178" y2="138" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3" />
+            </g>
+            <!-- Earth with night half -->
+            <g transform="translate(245, 100)">
+              <circle cx="0" cy="0" r="66" fill="#38BDF8" opacity="0.22" stroke="var(--sub-dia-li)" stroke-width="2" />
+              <path id="nightHalf" d="M 0 -66 A 66 66 0 0 1 0 66 Z" fill="#1E293B" opacity="0.42" />
+              <!-- Tilted axis (always tilted 23.5 deg from vertical) -->
+              <g id="earthAxisGroup" transform="rotate(-23.5)">
+                <line x1="0" y1="-80" x2="0" y2="80" stroke="var(--sub-lich-su)" stroke-width="2.4" />
+                <line x1="-66" y1="0" x2="66" y2="0" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3" />
+                <text x="-4" y="-84" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sub-lich-su)">Bắc</text>
+                <text x="4" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sub-lich-su)">Nam</text>
+              </g>
+              <text id="solSvgLabel" x="0" y="-73" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)"></text>
+            </g>
+          </svg>
+          <div id="solsticeDetail" class="p-3.5 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] text-base leading-[1.65]"></div>
+        </div>
+
+      </div>
+
+      <!-- Cầu nối sang 3 Phòng thí nghiệm 3D/SVG sẵn có -->
+      <div class="hk1-sheet p-5 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-base font-semibold">Muốn xoay hẳn Quả Địa Cầu 3D hoặc xem thí nghiệm đèn pin?</p>
+        <div class="flex flex-wrap gap-2">
+          <a href="giai-ma-kinh-vi-do-mui-gio-3d.html" class="hk1-btn no-underline">🌐 Quả cầu 3D &amp; 24 Múi giờ</a>
+          <a href="giai-ma-bon-mua-gan-xa-mat-troi.html" class="hk1-btn no-underline">☀️ Giải mã 4 mùa &amp; Gần–Xa</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== CHẶNG 5: ĐỊA LÍ — LUYỆN ĐỀ CƯƠNG CHƯƠNG 2 (#dia-luyen-tap) ==================== -->
+    <section id="sec-dia-luyen-tap" class="hk1-stage hidden space-y-6 hk1-stage-enter">
+
+      <div class="khtn-masthead hk1-accent-dia space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em]">
+            🧭 Luyện Đề cương Địa lí (Trắc nghiệm · Đúng/Sai · Điền khuyết)
+          </h1>
+          <div class="flex items-center gap-2">
+            <span id="geoPracticeScore" class="khtn-star-pill khtn-nums">Điểm luyện Địa: 0/22 ý</span>
+            <button type="button" onclick="resetGeoPractice()" class="hk1-btn">🔄 Làm lại</button>
+          </div>
+        </div>
+        <p class="text-base khtn-muted leading-[1.65]">
+          Bài Điền khuyết 6 ô trống khớp 100% đáp án cô giáo chấm đúng trong vở của Khải; 10 câu nhiều lựa chọn và 2 câu Đúng/Sai được biên soạn bổ sung bám sát SGK Chương 2 (Bài 6–7–8) để Khải không bị hổng dạng nào.
+        </p>
+      </div>
+
+      <!-- 1. 10 Câu Nhiều Lựa Chọn Địa lí -->
+      <div class="hk1-sheet">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold">Phần 1.1 · 10 câu Trắc nghiệm trọng tâm Chương 2 (Bài 6–7–8)</h2>
+          <span class="text-sm khtn-muted">Bấm chọn phương án để chấm và đọc giải thích ngay</span>
+        </div>
+        <div id="geoMcqContainer" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 2. 2 Câu Đúng/Sai Địa lí -->
+      <div class="hk1-sheet">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold">Phần 1.2 · 2 câu Trắc nghiệm Đúng / Sai phòng bẫy Địa lí</h2>
+          <span class="text-sm khtn-muted">Tỉnh táo trước bẫy "gần Mặt Trời gây mùa nóng"</span>
+        </div>
+        <div id="geoTfContainer" class="p-5 space-y-5"></div>
+      </div>
+
+      <!-- 3. Điền khuyết tương tác Địa lí (Khớp 6 đáp án vở Khải) -->
+      <div class="hk1-sheet">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold">Phần 1.3 · Điền khuyết 6 từ khóa (Khớp 100% vở Khải đã chấm đúng)</h2>
+          <span class="text-sm khtn-muted">Bước 1: Bấm 1 từ trong hộp → Bước 2: Bấm vào ô trống (a)–(f)</span>
+        </div>
+        <div class="p-5 space-y-4">
+          <div id="geoWordBank" class="flex flex-wrap gap-2"></div>
+          <div id="geoClozeText" class="p-4 sm:p-5 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] text-base leading-[2.05]"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkCloze('geo')" class="hk1-btn hk1-btn-primary">✅ Chấm bài Điền khuyết Địa</button>
+            <button type="button" onclick="resetCloze('geo')" class="hk1-btn">🔄 Xóa điền lại</button>
+            <span id="geoClozeFeedback" class="text-base font-bold"></span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== CHẶNG 6: TỰ LUẬN ĂN TRỌN 40% ĐIỂM (#tu-luan) ==================== -->
+    <section id="sec-tu-luan" class="hk1-stage hidden space-y-6 hk1-stage-enter">
+
+      <div class="khtn-masthead hk1-accent-mix space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em]">
+            ✍️ Tự luận Ăn Trọn 40% Điểm (4 câu Sử + 4 câu Địa)
+          </h1>
+          <span id="essayDoneCounter" class="khtn-star-pill khtn-nums">✅ Đã tự nói trôi chảy: 0/8 câu</span>
+        </div>
+        <p class="text-base khtn-muted leading-[1.65]">
+          Bí kíp đạt điểm tuyệt đối của Khải: nhìn khung <strong>Từ khóa ăn điểm</strong>, tự nhẩm câu trả lời thành tiếng trước, sau đó mới bấm <strong>Hiện dàn ý chuẩn</strong> để đối chiếu và gạch đầu dòng rõ ràng khi làm bài thi!
+        </p>
+        <div class="hk1-segmented" role="tablist" aria-label="Lọc câu Tự luận theo phân môn">
+          <button type="button" id="essFilterAll" onclick="setEssayFilter('all')" class="hk1-seg-item is-active">Tất cả (8 câu)</button>
+          <button type="button" id="essFilterSu" onclick="setEssayFilter('su')" class="hk1-seg-item">🏺 Lịch sử (4 câu đề trường)</button>
+          <button type="button" id="essFilterDia" onclick="setEssayFilter('dia')" class="hk1-seg-item">🌍 Địa lí (3 câu vở + 1 mở rộng)</button>
+        </div>
+      </div>
+
+      <div id="essayListContainer" class="space-y-4"></div>
+
+    </section>
+
+    <!-- ==================== CHẶNG 7: PHÒNG THI THỬ TỔNG HỢP 20 CÂU (#thi-thu) ==================== -->
+    <section id="sec-thi-thu" class="hk1-stage hidden space-y-6 hk1-stage-enter">
+
+      <div class="khtn-masthead hk1-accent-mix space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em]">
+              🏆 Phòng Thi Thử Tổng Hợp HK1 (20 câu · Thang điểm 10)
+            </h1>
+            <p class="text-base khtn-muted">
+              10 câu Lịch sử + 10 câu Địa lí tổng hợp đầy đủ bẫy đề. Làm xong có nút <strong>Chỉ làm lại câu sai</strong> để vá lỗ hổng ngay lập tức!
+            </p>
+          </div>
+          <span id="mockBestPill" class="khtn-star-pill khtn-nums">🏆 Kỉ lục: chưa thi</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+          <div class="hk1-segmented" role="tablist" aria-label="Chế độ xem đề thi thử">
+            <button type="button" id="modeOneBtn" onclick="setMockMode('one')" class="hk1-seg-item is-active">🎯 1 câu / màn hình</button>
+            <button type="button" id="modeAllBtn" onclick="setMockMode('all')" class="hk1-seg-item">📋 Xem cả đề</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="mockProgressText" class="text-sm font-bold khtn-muted khtn-nums">Đã chọn: 0/20</span>
+            <button type="button" onclick="resetMockExam(false)" class="hk1-btn">🔄 Thi lại từ đầu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khung kết quả sau khi nộp bài -->
+      <div id="mockResultBox" class="hidden hk1-sheet p-5 sm:p-6 space-y-4"></div>
+
+      <!-- Khung hiển thị câu hỏi thi thử -->
+      <div id="mockQuestionsArea" class="space-y-4"></div>
+
+      <!-- Thanh nộp bài -->
+      <div id="mockSubmitBar" class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
+        <span id="mockSubmitHint" class="text-base khtn-muted">Hoàn thành các câu hỏi rồi bấm Nộp bài để chấm điểm thang 10 nhé Khải!</span>
+        <button type="button" onclick="submitMockExam()" class="hk1-btn hk1-btn-primary">
+          ✅ Nộp bài &amp; Chấm điểm thang 10
+        </button>
+      </div>
+
+      <!-- Checklist 5 phút sáng mai trước khi vào phòng thi -->
+      <div class="hk1-sheet p-5 space-y-3">
+        <h2 class="text-lg font-extrabold">🎒 Checklist 5 phút trước khi Khải bước vào phòng thi ngày mai</h2>
+        <div id="examChecklist" class="space-y-2"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[var(--border)] bg-[var(--surface)] py-4 text-center text-sm khtn-muted">
+    Chuyên đề Ôn thi Học kì I (2026–2027) · Khải lớp 6A03 · Trường Ngôi Sao Hoàng Mai · Chuẩn Atlas v3.1
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+       * 1. ATLAS v3.1 SINGLE-TREE ROUTE CONTROLLER
+       * ========================================================================= */
+      var STAGES = ['tong-quan', 'su-he-thong', 'su-luyen-tap', 'dia-he-thong', 'dia-luyen-tap', 'tu-luan', 'thi-thu'];
+      var currentStage = 'tong-quan';
+
+      function showHk1Stage(stageKey, syncAtlas) {
+        var target = STAGES.indexOf(stageKey) !== -1 ? stageKey : 'tong-quan';
+        currentStage = target;
+        STAGES.forEach(function (k) {
+          var el = document.getElementById('sec-' + k);
+          if (el) el.classList.toggle('hidden', k !== target);
+        });
+        if (syncAtlas && window.SubjectAtlas && window.SubjectAtlas.setRoute) {
+          window.SubjectAtlas.setRoute('#' + target, { scrollTop: true });
+        }
+      }
+
+      window.goHk1Stage = function (stageKey) {
+        showHk1Stage(stageKey, true);
+      };
+
+      window.onAtlasRoute = function (hash) {
+        var key = (hash || '#tong-quan').replace('#', '');
+        showHk1Stage(key, false);
+      };
+
+      /* =========================================================================
+       * 2. CHẶNG 1: 4 NGUYÊN LÝ GỐC + SƠ ĐỒ 4 VĂN MINH + KIỂM CHỨNG HIỂU LÕI
+       * ========================================================================= */
+      var PRINCIPLES = [
+        {
+          id: 'hk1-p1',
+          sub: 'su',
+          title: 'Nguyên lý Sử 1 · Sông lớn sinh Phương Đông, Biển cả sinh Phương Tây',
+          core: 'Ai Cập (sông Nin), Lưỡng Hà (Ti-gơ-rơ & Ơ-phơ-rát), Ấn Độ (Ấn & Hằng), Trung Quốc (Hoàng Hà & Trường Giang) làm nông nghiệp nên có vua chuyên chế; Hy Lạp & La Mã nhiều cảng biển nên phát triển thương mại biển.',
+          tip: 'Hễ đề hỏi 4 nước phương Đông → nhớ ngay cặp sông gắn liền; hỏi Hy Lạp – La Mã → nhớ Địa Trung Hải & cảng biển.'
+        },
+        {
+          id: 'hk1-p2',
+          sub: 'su',
+          title: 'Nguyên lý Sử 2 · Tự nhiên là điều kiện, Con người mới quyết định',
+          core: 'Sông lớn vừa cho phù sa vừa gây lũ lụt. Nền văn minh rực rỡ chỉ xuất hiện khi con người biết trị thủy, đắp đê, làm nông nghiệp và sáng tạo chữ viết, khoa học.',
+          tip: 'Mẹo phá bẫy Đúng/Sai: mọi câu nói "hoàn toàn phụ thuộc tự nhiên, không do con người" đều là SAI!'
+        },
+        {
+          id: 'hk1-p3',
+          sub: 'dia',
+          title: 'Nguyên lý Địa 1 · Tự quay 24 giờ sinh 3 hệ quả',
+          core: 'Trái Đất tự quay từ Tây sang Đông quanh trục nghiêng 66°33′ hết 23 giờ 56 phút 4 giây (≈ 24 giờ) → sinh Ngày đêm luân phiên, 24 khu vực giờ (Việt Nam GMT+7) và lệch hướng Cô-ri-ô-lít (Bắc phải, Nam trái).',
+          tip: 'Nhớ mẹo 4 chữ: "Bắc Phải – Nam Trái" và "Đông Cộng – Tây Trừ" khi tính giờ!'
+        },
+        {
+          id: 'hk1-p4',
+          sub: 'dia',
+          title: 'Nguyên lý Địa 2 · Quay quanh Mặt Trời 365 ngày 6 giờ sinh 2 hệ quả',
+          core: 'Quỹ đạo elip gần tròn, trục luôn nghiêng 66°33′ và KHÔNG đổi hướng → hai bán cầu luân phiên ngả về Mặt Trời → Mùa trái ngược và Ngày đêm dài ngắn theo mùa (không phải do gần hay xa Mặt Trời).',
+          tip: 'Ngày 22/6: Bắc bán cầu ngả vào → mùa hạ, ngày dài đêm ngắn. Ngày 22/12: đảo ngược hoàn toàn!'
+        }
+      ];
+
+      function renderPrinciples() {
+        var grid = document.getElementById('principlesGrid');
+        if (!grid) return;
+        var prog = window.SubjectProgress ? window.SubjectProgress.getAll() : { hk1Principles: {} };
+        var doneMap = prog.hk1Principles || {};
+        grid.innerHTML = PRINCIPLES.map(function (p) {
+          var isDone = !!doneMap[p.id];
+          var borderTop = p.sub === 'su' ? 'border-t-[2.5px] border-t-[var(--sub-lich-su)]' : 'border-t-[2.5px] border-t-[var(--sub-dia-li)]';
+          return (
+            '<div class="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] ' + borderTop + ' flex flex-col justify-between gap-3">' +
+              '<div class="space-y-2">' +
+                '<h3 class="text-base font-extrabold text-[var(--ink)]">' + p.title + '</h3>' +
+                '<p class="text-base text-[var(--ink)] leading-[1.65]">' + p.core + '</p>' +
+                '<div class="p-3 rounded-xl bg-[var(--surface-soft)] text-sm font-semibold khtn-muted">💡 ' + p.tip + '</div>' +
+              '</div>' +
+              '<div class="pt-2 border-t border-[var(--border)] flex justify-end">' +
+                '<button type="button" onclick="toggleHk1Principle(\'' + p.id + '\')" class="hk1-btn ' + (isDone ? 'hk1-btn-primary' : '') + '">' +
+                  (isDone ? '✅ Khải đã thông nguyên lý này' : '☐ Đánh dấu đã hiểu gốc') +
+                '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        updateHeaderStats();
+      }
+
+      window.toggleHk1Principle = function (id) {
+        if (window.SubjectProgress) {
+          window.SubjectProgress.togglePrinciple(id);
+          if (window.SubjectAtlas) window.SubjectAtlas.refresh();
+        }
+        renderPrinciples();
+      };
+
+      var CIV_OVERVIEW = [
+        {
+          title: '1. Ai Cập & Lưỡng Hà cổ đại (SGK Bài 7 · tr. 29–33)',
+          html: '<strong>Dòng sông:</strong> Ai Cập gắn với <strong>sông Nin</strong>; Lưỡng Hà gắn với <strong>sông Ti-gơ-rơ và Ơ-phơ-rát</strong>. <strong>Lưu ý đề cương:</strong> Câu 1 và Câu 2 phần Đúng/Sai trích tư liệu về hai vùng này! Nhớ thành tựu: chữ tượng hình (Ai Cập), chữ hình nêm (Lưỡng Hà), Kim tự tháp Kê-ốp, Vườn treo Ba-bi-lon.'
+        },
+        {
+          title: '2. Ấn Độ cổ đại (SGK Bài 8 · tr. 34–38)',
+          html: '<strong>Dòng sông:</strong> Lưu vực <strong>sông Ấn và sông Hằng</strong>. <strong>Xã hội:</strong> Chế độ đẳng cấp <strong>Vác-na</strong> (chia thành các đẳng cấp có địa vị khác nhau). <strong>Thành tựu vàng hay thi:</strong> Chữ Phạn, sử thi <em>Ma-ha-bha-ra-ta</em> &amp; <em>Ra-ma-y-a-na</em>, Hin-du giáo &amp; Phật giáo, <strong>hệ chữ số có số 0</strong>, cột đá A-sô-ca, đại bảo tháp San-chi.'
+        },
+        {
+          title: '3. Trung Quốc cổ đại (SGK Bài 9 · tr. 39–43)',
+          html: '<strong>Dòng sông:</strong> <strong>Hoàng Hà và Trường Giang</strong>. <strong>Trình tự triều đại đầu tiên:</strong> <strong>Hạ → Thương → Chu</strong>. <strong>Thành tựu vàng hay thi:</strong> Chữ giáp cốt, <em>Kinh Thi</em> &amp; <em>Sở Từ</em>, Nho giáo (Khổng Tử) &amp; Đạo giáo (Lão Tử), 4 phát minh lớn (<strong>giấy, kĩ thuật in, la bàn, thuốc súng</strong>), đồ đồng tinh xảo.'
+        },
+        {
+          title: '4. Hy Lạp và La Mã cổ đại (SGK Bài 10 · tr. 44–49)',
+          html: '<strong>Tự nhiên:</strong> Giáp <strong>biển Địa Trung Hải</strong>, nhiều vũng vịnh lập cảng biển. <strong>Thành tựu vàng hay thi:</strong> Hệ chữ cái <strong>La-tinh (A, B, C...)</strong> &amp; <strong>chữ số La Mã</strong>; sử thi <em>I-li-át, Ô-đi-xê</em>, kịch <em>Ơ-đíp làm vua</em>; các nhà khoa học Ta-lét, Pi-ta-go, Ơ-clít, Ác-si-mét; sử học Hê-rô-đốt; đền Pác-tê-nông, đấu trường Cô-li-dê, tượng Thần Vệ nữ Mi-lô, Lực sĩ ném đĩa.'
+        }
+      ];
+
+      window.selectCivOverview = function (idx) {
+        for (var i = 0; i < 4; i++) {
+          var box = document.getElementById('civBox-' + i);
+          if (!box) continue;
+          var activeStroke = i === 3 ? 'var(--sub-dia-li)' : 'var(--sub-lich-su)';
+          box.setAttribute('stroke', i === idx ? activeStroke : 'var(--border)');
+          box.setAttribute('stroke-width', i === idx ? '2.5' : '1.6');
+        }
+        var out = document.getElementById('civOverviewDetail');
+        if (out) {
+          out.innerHTML = '<div class="font-extrabold text-[var(--ink)] mb-1">' + CIV_OVERVIEW[idx].title + '</div><div>' + CIV_OVERVIEW[idx].html + '</div>';
+        }
+      };
+
+      var TRANSFER_CHECKS = [
+        {
+          id: 'tc-su',
+          tag: '🏺 Kiểm chứng Lịch sử',
+          q: 'Giả sử một vùng đất cổ đại có hai con sông lớn bồi đắp phù sa nhưng năm nào cũng lũ lụt dữ dội. Nhận định: "Văn minh nơi đó hoàn toàn do tự nhiên quyết định" là Đúng hay Sai?',
+          opts: [
+            'Đúng, vì chỉ cần có phù sa là tự khắc có nhà nước và chữ viết.',
+            'Sai, vì tự nhiên chỉ là điều kiện; con người phải biết trị thủy, đắp đê, thích ứng mới dựng nên văn minh.'
+          ],
+          ans: 1,
+          exp: 'Chuẩn 10 điểm! Đây chính là bẫy ở ý (c) của cả Câu 1 và Câu 2 phần Đúng/Sai trong đề cương trường.'
+        },
+        {
+          id: 'tc-dia',
+          tag: '🌍 Kiểm chứng Địa lí',
+          q: 'Nghỉ hè tháng 6, Khải bay từ Hà Nội sang Melbourne (Úc, ở bán cầu Nam). Vì sao bố lại dặn Khải mang áo khoác ấm và chuẩn bị tinh thần thấy trời tối sớm hơn ở nhà?',
+          opts: [
+            'Vì tháng 6 Trái Đất chạy ra xa Mặt Trời nên cả thế giới đều lạnh.',
+            'Vì ngày 22/6 bán cầu Bắc (Việt Nam) ngả về Mặt Trời là mùa hạ, còn bán cầu Nam (Úc) chếch xa Mặt Trời nên là mùa đông và ngày ngắn đêm dài.'
+          ],
+          ans: 1,
+          exp: 'Xuất sắc! Nhờ hiểu nguyên lý trục nghiêng không đổi hướng, Khải giải thích gọn mọi câu vận dụng về mùa và độ dài ngày đêm.'
+        }
+      ];
+      var tcState = {};
+
+      function renderTransferChecks() {
+        var box = document.getElementById('transferCheckContainer');
+        if (!box) return;
+        box.innerHTML = TRANSFER_CHECKS.map(function (item, idx) {
+          var picked = tcState[idx];
+          var answered = picked !== undefined;
+          return (
+            '<div class="p-4 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] flex flex-col justify-between gap-3">' +
+              '<div class="space-y-3">' +
+                '<div class="text-sm font-extrabold text-[var(--accent)]">' + item.tag + '</div>' +
+                '<p class="text-base font-bold leading-[1.6]">' + item.q + '</p>' +
+                '<div class="space-y-2">' +
+                  item.opts.map(function (opt, oIdx) {
+                    var cls = '';
+                    if (answered) {
+                      if (oIdx === item.ans) cls = 'is-right';
+                      else if (oIdx === picked) cls = 'is-wrong';
+                    }
+                    return (
+                      '<button type="button" onclick="pickTransfer(' + idx + ',' + oIdx + ')" class="hk1-opt ' + cls + '">' +
+                        '<span>' + opt + '</span>' +
+                        (answered && oIdx === item.ans ? '<span>✅</span>' : (answered && oIdx === picked ? '<span>❌</span>' : '')) +
+                      '</button>'
+                    );
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+              (answered ? '<div class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-base leading-[1.6]"><strong>💡 Chốt ý:</strong> ' + item.exp + '</div>' : '') +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      window.pickTransfer = function (qIdx, oIdx) {
+        tcState[qIdx] = oIdx;
+        renderTransferChecks();
+      };
+
+      /* =========================================================================
+       * 3. CHẶNG 2: MA TRẬN 4 VĂN MINH (CHE Ô TỰ ÔN) + THÁP VÁC-NA
+       * ========================================================================= */
+      var MATRIX_ROWS = [
+        {
+          label: 'Vị trí & Sông / Biển',
+          vals: [
+            'Ai Cập: sông Nin · Lưỡng Hà: Ti-gơ-rơ & Ơ-phơ-rát',
+            'Lưu vực sông Ấn và sông Hằng (Nam Á)',
+            'Lưu vực sông Hoàng Hà và Trường Giang',
+            'Bán đảo Ban-căng & I-ta-li-a bên Địa Trung Hải'
+          ]
+        },
+        {
+          label: 'Xã hội / Nhà nước',
+          vals: [
+            'Quân chủ chuyên chế (Pha-ra-ông / En-xi)',
+            'Chế độ đẳng cấp Vác-na (4 đẳng cấp khác địa vị)',
+            'Trình tự 3 triều đại đầu: Hạ → Thương → Chu',
+            'Hy Lạp: Thành bang dân chủ A-ten · La Mã: Đế chế'
+          ]
+        },
+        {
+          label: 'Chữ viết & Văn học',
+          vals: [
+            'Chữ tượng hình (giấy pa-pi-rút) & chữ hình nêm',
+            'Chữ Phạn · Sử thi Ma-ha-bha-ra-ta & Ra-ma-y-a-na',
+            'Chữ giáp cốt · Thơ Kinh Thi & Sở Từ',
+            'Chữ cái La-tinh & số La Mã · I-li-át, Ô-đi-xê, Ơ-đíp làm vua'
+          ]
+        },
+        {
+          label: 'Tôn giáo / Tư tưởng',
+          vals: [
+            'Thờ đa thần, thần Mặt Trời Ra, tin linh hồn bất tử',
+            'Quê hương của Hin-du giáo (Ấn Độ giáo) & Phật giáo',
+            'Nho giáo (Khổng Tử: đạo đức, trật tự) & Đạo giáo (Lão Tử: thuận tự nhiên)',
+            'Thần thoại Hy Lạp – La Mã; triết học cổ đại'
+          ]
+        },
+        {
+          label: 'Khoa học & Phát minh',
+          vals: [
+            'Hệ đếm 10 & hệ 60, cái cày, bánh xe, ướp xác, lịch',
+            'Sáng tạo hệ 10 chữ số, đặc biệt có chữ số 0',
+            'Giấy, kĩ thuật in, la bàn, thuốc súng; y học, lịch âm dương',
+            'Toán–Lí (Ta-lét, Pi-ta-go, Ơ-clít, Ác-si-mét), Sử học (Hê-rô-đốt), dương lịch'
+          ]
+        },
+        {
+          label: 'Kiến trúc & Điêu khắc',
+          vals: [
+            'Kim tự tháp Kê-ốp, tượng Nhân sư, Vườn treo Ba-bi-lon',
+            'Cột đá A-sô-ca, Đại bảo tháp San-chi',
+            'Lăng mộ, thành quách nhà Thương – Chu, đồ đồng tinh xảo',
+            'Đền Pác-tê-nông, đấu trường Cô-li-dê; tượng Vệ nữ Mi-lô, Lực sĩ ném đĩa, Nữ thần A-tê-na'
+          ]
+        }
+      ];
+
+      var matrixMasked = false;
+      var matrixRevealed = {};
+
+      function renderCivMatrix() {
+        var tbody = document.getElementById('civMatrixBody');
+        if (!tbody) return;
+        tbody.innerHTML = MATRIX_ROWS.map(function (row, rIdx) {
+          return (
+            '<tr>' +
+              '<td class="p-3.5 font-extrabold bg-[var(--surface-soft)] align-top">' + row.label + '</td>' +
+              row.vals.map(function (v, cIdx) {
+                var key = rIdx + '-' + cIdx;
+                var hidden = matrixMasked && !matrixRevealed[key];
+                return (
+                  '<td class="p-2.5 align-top">' +
+                    '<div onclick="revealMatrixCell(\'' + key + '\')" class="hk1-cell-mask leading-[1.6] ' + (hidden ? 'is-hidden-val' : '') + '">' +
+                      (hidden ? '👀 Tự nhẩm rồi bấm lật' : v) +
+                    '</div>' +
+                  '</td>'
+                );
+              }).join('') +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      window.toggleMatrixMask = function () {
+        matrixMasked = !matrixMasked;
+        matrixRevealed = {};
+        var btn = document.getElementById('toggleMaskBtn');
+        if (btn) btn.textContent = matrixMasked ? '👁️ Mở hiện lại toàn bộ bảng' : '🙈 Bật chế độ Che ô tự kiểm tra';
+        renderCivMatrix();
+      };
+
+      window.revealMatrixCell = function (key) {
+        if (!matrixMasked) return;
+        matrixRevealed[key] = !matrixRevealed[key];
+        renderCivMatrix();
+      };
+
+      var VARNA_INFO = [
+        '<strong>Tầng 1 · Bra-man (Tăng lữ):</strong> Địa vị cao nhất trong xã hội Ấn Độ cổ đại, phụ trách tôn giáo, lễ nghi và giảng dạy.',
+        '<strong>Tầng 2 · Ksa-tri-a (Vương công – Quý tộc):</strong> Nắm quyền cai trị, chỉ huy quân đội và bảo vệ nhà nước.',
+        '<strong>Tầng 3 · Vai-si-a (Người bình dân):</strong> Gồm nông dân, thợ thủ công, thương nhân — lực lượng sản xuất và đóng thuế chính.',
+        '<strong>Tầng 4 · Su-đra (Địa vị thấp kém):</strong> Bị phân biệt đối xử nặng nề (nguồn gốc chủ yếu từ người bản địa Đra-vi-đa). <em>Chú ý bẫy thi: Đẳng cấp do sinh ra đã định sẵn, không được tự do lựa chọn!</em>'
+      ];
+
+      window.selectVarna = function (idx) {
+        var out = document.getElementById('varnaDetail');
+        if (out) out.innerHTML = VARNA_INFO[idx];
+      };
+
+      /* =========================================================================
+       * 4. CHẶNG 3: LUYỆN ĐỀ CƯƠNG LỊCH SỬ (10 TN + 2 Đ/S + 6 ĐIỀN KHUYẾT)
+       * ========================================================================= */
+      var HIS_MCQ = [
+        {
+          q: 'Câu 1. Nền văn minh Ấn Độ cổ đại hình thành chủ yếu ở khu vực nào sau đây? (Đề gốc thiếu ý D, đã bổ sung phương án nhiễu cho đủ 4 lựa chọn)',
+          opts: ['Lưu vực sông Ấn và sông Hằng.', 'Lưu vực sông Ơ-phơ-rát và sông Ti-gơ-rơ.', 'Lưu vực sông Hoàng Hà và Trường Giang.', 'Lưu vực sông Nin.'],
+          ans: 0,
+          exp: 'Ấn Độ cổ đại hình thành trên đồng bằng lưu vực sông Ấn và sông Hằng ở Nam Á.'
+        },
+        {
+          q: 'Câu 2. Nền văn minh Ai Cập cổ đại được hình thành chủ yếu ở khu vực nào sau đây? (Đề gốc quên bôi đậm đáp án — đã hiệu đính chuẩn SGK)',
+          opts: ['Lưu vực sông Ấn và sông Hằng.', 'Lưu vực sông Ơ-phơ-rát và sông Ti-gơ-rơ.', 'Lưu vực sông Hoàng Hà và Trường Giang.', 'Lưu vực sông Nin.'],
+          ans: 3,
+          exp: 'Sử gia Hê-rô-đốt gọi Ai Cập là "tặng phẩm của sông Nin" (SGK Bài 7, tr. 30).'
+        },
+        {
+          q: 'Câu 3. Đâu là đặc điểm nổi bật của chế độ xã hội Ấn Độ cổ đại?',
+          opts: ['Mọi người trong xã hội đều có địa vị xã hội bình đẳng.', 'Người dân được tự do lựa chọn đẳng cấp.', 'Xã hội được chia thành các tầng lớp dựa trên nghề nghiệp.', 'Xã hội được chia thành các đẳng cấp có địa vị khác nhau.'],
+          ans: 3,
+          exp: 'Xã hội Ấn Độ cổ đại phân chia khắt khe theo chế độ 4 đẳng cấp Vác-na dựa trên chủng tộc và màu da.'
+        },
+        {
+          q: 'Câu 4. Hai con sông lớn gắn liền với sự hình thành nền văn minh Trung Quốc cổ đại là',
+          opts: ['sông Ấn và sông Hằng.', 'sông Hoàng Hà và Trường Giang.', 'sông Nin và sông Ấn.', 'sông Ti-gơ-rơ và sông Ơ-phơ-rát.'],
+          ans: 1,
+          exp: 'Văn minh Trung Quốc khởi nguồn ở lưu vực Hoàng Hà rồi mở rộng xuống Trường Giang (Dương Tử).'
+        },
+        {
+          q: 'Câu 5. Đâu là ý nghĩa nổi bật của việc phát minh ra giấy và kĩ thuật in của người Trung Quốc?',
+          opts: ['Góp phần lưu giữ và truyền bá tri thức rộng rãi hơn.', 'Thay thế mọi hình thức giao tiếp bằng lời nói.', 'Chỉ phục vụ cho việc giao thương buôn bán trên biển.', 'Làm chấm dứt hoàn toàn các cuộc chiến tranh.'],
+          ans: 0,
+          exp: 'Giấy và kĩ thuật in giúp sách vở rẻ hơn, lưu giữ và lan tỏa tri thức nhanh rộng khắp thế giới.'
+        },
+        {
+          q: 'Câu 6. Trình tự xuất hiện của các triều đại đầu tiên trong lịch sử Trung Quốc là',
+          opts: ['Hạ – Thương – Chu.', 'Thương – Hạ – Chu.', 'Chu – Thương – Hạ.', 'Hạ – Chu – Thương.'],
+          ans: 0,
+          exp: 'Theo SGK Bài 9: Nhà Hạ (TK XXI–XVI TCN) → Nhà Thương (TK XVI–XI TCN) → Nhà Chu (TK XI–III TCN).'
+        },
+        {
+          q: 'Câu 7. Việc Nho giáo từ Trung Quốc cổ đại được truyền bá và có ảnh hưởng ở Việt Nam, Triều Tiên, Nhật Bản phản ánh điều gì?',
+          opts: ['Sự giao lưu và tiếp biến văn hóa giữa Trung Quốc với các quốc gia trong khu vực.', 'Sự đồng nhất hoàn toàn về phong tục và tập quán giữa các quốc gia châu Á.', 'Sự phụ thuộc toàn diện của các quốc gia láng giềng vào Trung Quốc.', 'Sự thay thế hoàn toàn văn hóa bản địa bằng văn hóa Trung Quốc.'],
+          ans: 0,
+          exp: 'Các nước tiếp thu có chọn lọc Nho giáo trên nền văn hóa bản địa — gọi là giao lưu và tiếp biến văn hóa.'
+        },
+        {
+          q: 'Câu 8. Vì sao chữ viết Trung Quốc cổ đại vẫn có giá trị đối với việc nghiên cứu lịch sử và văn hóa nhân loại ngày nay?',
+          opts: ['Giúp con người lưu giữ và tìm hiểu những thông tin về quá khứ.', 'Giúp thay thế hoàn toàn các hệ thống chữ viết khác trên thế giới.', 'Giúp tất cả các quốc gia sử dụng chung một ngôn ngữ.', 'Giúp xóa bỏ sự khác biệt về văn hóa giữa các dân tộc.'],
+          ans: 0,
+          exp: 'Chữ giáp cốt khắc trên xương thú, mai rùa là tư liệu chữ viết quý giá giúp phục dựng quá khứ.'
+        },
+        {
+          q: 'Câu 9. Đóng góp nào của cư dân Ấn Độ cổ đại có ảnh hưởng sâu rộng đến sự phát triển của toán học thế giới?',
+          opts: ['Sáng tạo hệ chữ La-tinh.', 'Phát minh ra kĩ thuật làm giấy.', 'Sáng tạo hệ chữ số có số 0.', 'Sáng tạo chữ tượng hình.'],
+          ans: 2,
+          exp: 'Người Ấn Độ sáng tạo hệ 10 chữ số, đặc biệt là chữ số 0 — nền tảng của toàn bộ toán học hiện đại.'
+        },
+        {
+          q: 'Câu 10. Tư tưởng Nho giáo có ảnh hưởng lâu dài ở nhiều nước châu Á chủ yếu vì',
+          opts: ['Đề cao việc chinh phục, bành trướng và mở rộng lãnh thổ.', 'Khuyến khích mọi việc thuận theo tự nhiên, không nên làm trái lẽ trời.', 'Bàn về các phương pháp sản xuất nông nghiệp và thủ công nghiệp.', 'Đưa ra các quan niệm về đạo đức, trật tự và quan hệ xã hội.'],
+          ans: 3,
+          exp: 'Nho giáo (Khổng Tử) tập trung vào đạo đức, lễ nghĩa, trật tự và quan hệ xã hội; ý B là của Đạo giáo.'
+        }
+      ];
+
+      var HIS_TF = [
+        {
+          title: 'Câu 1 (Tư liệu Sông Nin · Ai Cập)',
+          quote: '“Sông Nin có chiều dài gần 6500 km, không chỉ tạo nên vùng thung lũng một dải đất màu mỡ, có nơi dày tới 10 m, mà hằng năm còn mang nước tưới cho cây cối, hoa màu tốt tươi, biến Ai Cập từ ‘một đồng cát bụi’ thành ‘một vườn hoa’ [...]. Sông Nin còn là đường giao thông huyết mạch của đất nước.” — Lương Ninh (Chủ biên), 2005, tr. 34.',
+          items: [
+            { text: 'a) Ai Cập được hình thành trên lưu vực sông Nin.', ans: true, exp: 'Đúng! Ai Cập nằm dọc lưu vực sông Nin ở Đông Bắc châu Phi.' },
+            { text: 'b) Phù sa do sông Nin bồi đắp góp phần tạo nên những vùng đất thuận lợi cho sản xuất nông nghiệp.', ans: true, exp: 'Đúng! Lớp phù sa dày tới 10 m giúp trồng trọt phát triển sớm.' },
+            { text: 'c) Sự phát triển của văn minh Ai Cập hoàn toàn phụ thuộc vào tự nhiên, không do con người quyết định.', ans: false, exp: 'Sai! Tự nhiên tạo thuận lợi nhưng trí tuệ trị thủy, lao động sáng tạo của con người mới quyết định.' }
+          ]
+        },
+        {
+          title: 'Câu 2 (Tư liệu Sông Ti-gơ-rơ và Ơ-phơ-rát · Lưỡng Hà)',
+          quote: '“Hằng năm, vào mùa xuân, băng tuyết ở vùng núi rừng Ác-mê-ni tan ra, lũ đổ về xuôi, làm mực nước hai con sông ấy dâng cao, gây nên những trận lũ lụt khủng khiếp ở lưu vực Lưỡng Hà. Nước rút đi, còn lại lớp phù sa màu mỡ, dày đặc thích hợp cho việc gieo trồng lúa mạch, lúa mì. Ti-gơ-rơ và Ơ-phơ-rát còn tạo ra những con đường thương mại...” — Lương Ninh (Chủ biên), 2005, tr. 34.',
+          items: [
+            { text: 'a) Lưỡng Hà được hình thành trên lưu vực sông Ti-gơ-rơ và Ơ-phơ-rát.', ans: true, exp: 'Đúng! Lưỡng Hà nghĩa là vùng đất nằm giữa hai con sông.' },
+            { text: 'b) Lũ lụt hằng năm tuy gây ngập úng nhưng đồng thời bồi đắp phù sa, tạo điều kiện thuận lợi cho sản xuất nông nghiệp ở Lưỡng Hà.', ans: true, exp: 'Đúng! Sau khi nước rút còn lớp phù sa dày đặc thích hợp trồng lúa mì, lúa mạch.' },
+            { text: 'c) Sự phát triển của các quốc gia Lưỡng Hà là kết quả tất yếu từ những thuận lợi tự nhiên, không phụ thuộc vào khả năng thích ứng của con người.', ans: false, exp: 'Sai! Nếu con người không biết đắp đê, làm thủy lợi, thích ứng với lũ dữ thì không thể dựng nên văn minh.' }
+          ]
+        }
+      ];
+
+      var HIS_CLOZE = {
+        bank: ['Nho giáo', 'Hin-du giáo', 'Kinh thi', 'Ma-ha-bha-ra-ta', 'chữ Phạn', 'văn học', 'la bàn', 'toán học'],
+        answers: ['Hin-du giáo', 'Ma-ha-bha-ra-ta', 'văn học', 'Kinh thi', 'Nho giáo', 'la bàn'],
+        segments: [
+          'Văn minh Ấn Độ và Trung Quốc cổ đại đã để lại nhiều thành tựu có giá trị đối với nhân loại. Ở Ấn Độ, bên cạnh sự ra đời của Phật giáo và (a) ',
+          ', người dân còn sáng tạo ra bộ sử thi nổi tiếng (b) ',
+          ' và Ra-ma-y-a-na, phản ánh đời sống xã hội và thế giới quan của cư dân thời cổ đại, ảnh hưởng lớn đến (c) ',
+          ' của Đông Nam Á. Trong khi đó, Trung Quốc cổ đại đạt được nhiều thành tựu quan trọng trên các lĩnh vực. Về văn học, tác phẩm (d) ',
+          ' và Sở Từ được xem là tập hợp những bài thơ cổ tiêu biểu. Về tư tưởng, (e) ',
+          ' do Khổng Tử sáng lập nói về tam cương và ngũ thường của người quân tử. Ngoài ra, người Trung Quốc còn phát minh ra (f) ',
+          ' và thuốc súng, góp phần quan trọng vào sự phát triển của hàng hải và quân sự.'
+        ]
+      };
+
+      /* =========================================================================
+       * 5. CHẶNG 4 & 5: ĐỊA LÍ MÔ PHỎNG + LUYỆN ĐỀ CƯƠNG CHƯƠNG 2
+       * ========================================================================= */
+      window.setCoriolisHemi = function (hemi) {
+        var isN = hemi === 'N';
+        document.getElementById('corBtnN').classList.toggle('is-active', isN);
+        document.getElementById('corBtnS').classList.toggle('is-active', !isN);
+        document.getElementById('corNorthGroup').setAttribute('opacity', isN ? '1' : '0.18');
+        document.getElementById('corSouthGroup').setAttribute('opacity', isN ? '0.18' : '1');
+      };
+
+      window.updateHk1Gmt = function () {
+        var vn = parseInt(document.getElementById('hk1VnHour').value, 10) || 0;
+        document.getElementById('hk1VnLabel').textContent = String(vn).padStart(2, '0') + ':00';
+        var cities = [
+          { name: 'Luân Đôn (0)', tz: 0 },
+          { name: 'Mát-xcơ-va (+3)', tz: 3 },
+          { name: 'Ma-ni-la (+8)', tz: 8 },
+          { name: 'Xơ-un (+9)', tz: 9 }
+        ];
+        var row = document.getElementById('hk1GmtRow');
+        row.innerHTML = cities.map(function (c) {
+          var h = vn + (c.tz - 7);
+          var note = '';
+          if (h < 0) { h += 24; note = ' (hôm trước)'; }
+          else if (h >= 24) { h -= 24; note = ' (hôm sau)'; }
+          return (
+            '<div class="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--border)]">' +
+              '<div class="font-semibold khtn-muted">' + c.name + '</div>' +
+              '<div class="text-base font-extrabold text-[var(--ink)]">' + String(h).padStart(2, '0') + ':00' + note + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      };
+
+      window.setSolstice = function (key) {
+        var isJun = key === 'jun';
+        document.getElementById('solBtnJun').classList.toggle('is-active', isJun);
+        document.getElementById('solBtnDec').classList.toggle('is-active', !isJun);
+        var axis = document.getElementById('earthAxisGroup');
+        if (axis) axis.setAttribute('transform', isJun ? 'rotate(-23.5)' : 'rotate(23.5)');
+        var detail = document.getElementById('solsticeDetail');
+        if (detail) {
+          if (isJun) {
+            detail.innerHTML =
+              '<strong>☀️ Ngày 22 tháng 6 (Hạ chí):</strong> Bán cầu Bắc ngả về phía Mặt Trời (chiếu thẳng góc Chí tuyến Bắc 23°27′B) → <strong>Bán cầu Bắc: mùa nóng (hạ), ngày dài đêm ngắn</strong> · <strong>Bán cầu Nam: mùa lạnh (đông), ngày ngắn đêm dài</strong>.';
+          } else {
+            detail.innerHTML =
+              '<strong>❄️ Ngày 22 tháng 12 (Đông chí):</strong> Bán cầu Nam ngả về phía Mặt Trời (chiếu thẳng góc Chí tuyến Nam 23°27′N) → <strong>Bán cầu Bắc: mùa lạnh (đông), ngày ngắn đêm dài</strong> · <strong>Bán cầu Nam: mùa nóng (hạ), ngày dài đêm ngắn</strong>.';
+          }
+        }
+      };
+
+      var GEO_MCQ = [
+        {
+          q: 'Câu 1. Theo thứ tự xa dần Mặt Trời, Trái Đất nằm ở vị trí thứ mấy và có hình dạng như thế nào?',
+          opts: ['Thứ 2, dạng mặt phẳng.', 'Thứ 4, dạng hình trụ.', 'Thứ 3, dạng hình cầu.', 'Thứ 5, dạng hình cầu.'],
+          ans: 2,
+          exp: 'Trái Đất đứng thứ 3 xa dần Mặt Trời (Thuỷ – Kim – Trái – Hoả...) và có dạng hình cầu.'
+        },
+        {
+          q: 'Câu 2. Trái Đất tự quay quanh trục theo hướng nào?',
+          opts: ['Từ Đông sang Tây.', 'Từ Bắc xuống Nam.', 'Từ Tây sang Đông.', 'Từ Nam lên Bắc.'],
+          ans: 2,
+          exp: 'Trái Đất tự quay quanh trục theo hướng từ Tây sang Đông (khiến ta thấy Mặt Trời mọc ở Đông, lặn ở Tây).'
+        },
+        {
+          q: 'Câu 3. Khi tự quay quanh trục, trục tưởng tượng của Trái Đất nghiêng với mặt phẳng quỹ đạo một góc bao nhiêu?',
+          opts: ['23°27′.', '45°00′.', '66°33′.', '90°00′.'],
+          ans: 2,
+          exp: 'Trục Trái Đất luôn nghiêng góc 66°33′ trên mặt phẳng quỹ đạo (chính là ý đã chấm đúng trong vở Khải).'
+        },
+        {
+          q: 'Câu 4. Thời gian thực tế để Trái Đất tự quay hết một vòng quanh trục là bao lâu?',
+          opts: ['12 giờ.', '365 ngày 6 giờ.', '23 giờ 56 phút 4 giây (quy ước 24 giờ).', '30 ngày.'],
+          ans: 2,
+          exp: 'Một vòng tự quay mất 23 giờ 56 phút 4 giây, quy ước làm tròn là 24 giờ (1 ngày đêm).'
+        },
+        {
+          q: 'Câu 5. Bề mặt Trái Đất được chia thành bao nhiêu khu vực giờ và Việt Nam sử dụng múi giờ nào?',
+          opts: ['12 khu vực giờ; Việt Nam dùng GMT+5.', '24 khu vực giờ; Việt Nam thống nhất dùng GMT+7.', '24 khu vực giờ; Việt Nam dùng GMT+0.', '36 khu vực giờ; Việt Nam dùng GMT+8.'],
+          ans: 1,
+          exp: 'Trái Đất chia 24 khu vực giờ, hai khu vực liền kề chênh nhau 1 giờ; Việt Nam dùng múi giờ số 7 (GMT+7).'
+        },
+        {
+          q: 'Câu 6. Lúc 20 giờ tại Việt Nam (GMT+7), ở Xơ-un (Hàn Quốc, GMT+9) và Mát-xcơ-va (Nga, GMT+3) lần lượt là mấy giờ?',
+          opts: ['18 giờ và 24 giờ.', '22 giờ và 16 giờ.', '21 giờ và 17 giờ.', '19 giờ và 23 giờ.'],
+          ans: 1,
+          exp: 'Đi sang Đông cộng: Xơ-un = 20 + (9 − 7) = 22 giờ. Đi sang Tây trừ: Mát-xcơ-va = 20 − (7 − 3) = 16 giờ.'
+        },
+        {
+          q: 'Câu 7. Do tác động của lực Cô-ri-ô-lít, vật thể chuyển động theo chiều kinh tuyến sẽ bị lệch về phía nào?',
+          opts: ['Bên phải ở bán cầu Bắc và bên trái ở bán cầu Nam.', 'Bên trái ở bán cầu Bắc và bên phải ở bán cầu Nam.', 'Luôn lệch sang bên phải ở cả hai bán cầu.', 'Không bị lệch hướng ở bất kì bán cầu nào.'],
+          ans: 0,
+          exp: 'Mẹo nhớ 4 chữ vàng: "Bắc Phải – Nam Trái" (nhìn xuôi theo hướng chuyển động).'
+        },
+        {
+          q: 'Câu 8. Quỹ đạo và thời gian Trái Đất chuyển động hết một vòng quanh Mặt Trời là',
+          opts: ['hình tròn tuyệt đối; 360 ngày.', 'hình vuông; 24 giờ.', 'hình elip gần tròn; 365 ngày 6 giờ (năm nhuận 366 ngày).', 'hình elip dẹt; 180 ngày.'],
+          ans: 2,
+          exp: 'Cứ 4 năm dư 4 × 6 giờ = 24 giờ (1 ngày) nên có 1 năm nhuận 366 ngày (tháng 2 có 29 ngày).'
+        },
+        {
+          q: 'Câu 9. Vào ngày 22 tháng 6, hiện tượng mùa và độ dài ngày đêm ở bán cầu Bắc diễn ra như thế nào?',
+          opts: ['Mùa nóng (hạ), ngày dài hơn đêm.', 'Mùa lạnh (đông), ngày ngắn hơn đêm.', 'Mùa nóng (hạ), ngày ngắn hơn đêm.', 'Ngày và đêm dài bằng nhau 12 giờ ở mọi vĩ độ.'],
+          ans: 0,
+          exp: 'Ngày 22/6 bán cầu Bắc ngả về phía Mặt Trời nên nhận góc chiếu lớn → mùa hạ và ngày dài đêm ngắn.'
+        },
+        {
+          q: 'Câu 10. Nơi nào trên Trái Đất quanh năm luôn có độ dài ban ngày và ban đêm bằng nhau (12 giờ)?',
+          opts: ['Hai cực Bắc và Nam.', 'Xích đạo.', 'Chí tuyến Bắc.', 'Vòng cực Nam.'],
+          ans: 1,
+          exp: 'Tại Xích đạo quanh năm ngày đêm bằng nhau; còn ở hai cực có 6 tháng ngày và 6 tháng đêm.'
+        }
+      ];
+
+      var GEO_TF = [
+        {
+          title: 'Câu 1 (Tự quay quanh trục & Hệ thống 24 khu vực giờ)',
+          quote: 'Trái Đất luôn tự quay quanh một trục tưởng tượng nghiêng 66°33′ theo hướng từ Tây sang Đông. Để thuận tiện cho sinh hoạt và giao dịch quốc tế, người ta chia bề mặt Trái Đất thành 24 khu vực giờ lấy kinh tuyến 0° qua Luân Đôn làm giờ gốc GMT.',
+          items: [
+            { text: 'a) Khi Luân Đôn (GMT 0) là 10 giờ 30 thì Hà Nội (GMT+7) là 17 giờ 30 cùng ngày.', ans: true, exp: 'Đúng! Hà Nội ở phía Đông múi 0 nên cộng 7 giờ: 10 giờ 30 + 7 = 17 giờ 30.' },
+            { text: 'b) Hai khu vực giờ liền kề nhau trên Trái Đất chênh lệch nhau đúng 1 giờ.', ans: true, exp: 'Đúng! 24 giờ chia đều cho 24 khu vực giờ nên mỗi khu vực kế tiếp chênh 1 giờ.' },
+            { text: 'c) Ranh giới giữa các khu vực giờ luôn là những đường kinh tuyến thẳng tắp, không bao giờ uốn lượn.', ans: false, exp: 'Sai! Ranh giới múi giờ uốn lượn phức tạp để điều chỉnh theo biên giới quốc gia và vùng lãnh thổ.' }
+          ]
+        },
+        {
+          title: 'Câu 2 (Chuyển động quanh Mặt Trời & Hiện tượng mùa)',
+          quote: 'Trong suốt quá trình chuyển động quanh Mặt Trời theo quỹ đạo hình elip gần tròn, trục Trái Đất luôn nghiêng một góc 66°33′ và không đổi hướng, làm cho bán cầu Bắc và bán cầu Nam luân phiên ngả về phía Mặt Trời.',
+          items: [
+            { text: 'a) Thời gian diễn ra các mùa ở bán cầu Bắc và bán cầu Nam luôn trái ngược nhau.', ans: true, exp: 'Đúng! Khi Bắc bán cầu là mùa nóng thì Nam bán cầu là mùa lạnh và ngược lại.' },
+            { text: 'b) Vào ngày 22 tháng 12, bán cầu Nam ngả về phía Mặt Trời nên có ngày dài hơn đêm.', ans: true, exp: 'Đúng! Ngày 22/12 bán cầu Nam là mùa hạ, ngày dài đêm ngắn; bán cầu Bắc là mùa đông, ngày ngắn đêm dài.' },
+            { text: 'c) Nguyên nhân sinh ra mùa nóng là do khi đó Trái Đất di chuyển lại gần Mặt Trời hơn.', ans: false, exp: 'Sai! Bẫy kinh điển: nguyên nhân sinh ra mùa là do trục Trái Đất nghiêng và không đổi hướng khi quay quanh Mặt Trời.' }
+          ]
+        }
+      ];
+
+      var GEO_CLOZE = {
+        bank: ['Ngày và đêm luân phiên', '24 khu vực giờ', 'từ Tây sang Đông', 'bên phải', 'bên trái', 'mùa hạ', 'từ Đông sang Tây', 'mùa đông'],
+        answers: ['Ngày và đêm luân phiên', '24 khu vực giờ', 'từ Tây sang Đông', 'bên phải', 'bên trái', 'mùa hạ'],
+        segments: [
+          'Chuyển động tự quay quanh trục của Trái Đất tạo ra hiện tượng (a) ',
+          ' khắp mọi nơi. Bề mặt Trái Đất được chia thành (b) ',
+          ' để thuận tiện tính giờ. Do Trái Đất tự quay theo hướng (c) ',
+          ' nên dưới tác động của lực Cô-ri-ô-lít, vật thể chuyển động theo chiều kinh tuyến bị lệch về (d) ',
+          ' ở bán cầu Bắc và lệch về (e) ',
+          ' ở bán cầu Nam. Khi quay quanh Mặt Trời, vào ngày 22 tháng 6 bán cầu Bắc ngả về phía Mặt Trời nên đang là (f) ',
+          '.'
+        ]
+      };
+
+      /* =========================================================================
+       * SHARED PRACTICE RENDERERS (MCQ, T/F, CLOZE)
+       * ========================================================================= */
+      var pracState = {
+        his: { mcq: {}, tf: {}, cloze: ['', '', '', '', '', ''], selectedWord: null, clozeChecked: false },
+        geo: { mcq: {}, tf: {}, cloze: ['', '', '', '', '', ''], selectedWord: null, clozeChecked: false }
+      };
+
+      function updatePracticeScore(sub) {
+        var st = pracState[sub];
+        var mcqList = sub === 'his' ? HIS_MCQ : GEO_MCQ;
+        var tfList = sub === 'his' ? HIS_TF : GEO_TF;
+        var cl = sub === 'his' ? HIS_CLOZE : GEO_CLOZE;
+        var score = 0;
+        mcqList.forEach(function (item, idx) { if (st.mcq[idx] === item.ans) score++; });
+        tfList.forEach(function (q, qIdx) {
+          q.items.forEach(function (it, iIdx) {
+            if (st.tf[qIdx + '-' + iIdx] === it.ans) score++;
+          });
+        });
+        if (st.clozeChecked) {
+          cl.answers.forEach(function (a, i) { if (st.cloze[i] === a) score++; });
+        }
+        var el = document.getElementById(sub + 'PracticeScore');
+        if (el) el.textContent = 'Điểm luyện ' + (sub === 'his' ? 'Sử' : 'Địa') + ': ' + score + '/22 ý';
+        if (score >= 16 && window.SubjectProgress) {
+          var stars = Math.min(5, Math.max(1, Math.ceil((score / 22) * 5)));
+          window.SubjectProgress.saveLessonStars('hk1-' + sub, stars, 5);
+          if (window.SubjectAtlas) window.SubjectAtlas.refresh();
+        }
+      }
+
+      function renderPracticeMcq(sub) {
+        var box = document.getElementById(sub + 'McqContainer');
+        if (!box) return;
+        var list = sub === 'his' ? HIS_MCQ : GEO_MCQ;
+        var st = pracState[sub].mcq;
+        box.innerHTML = list.map(function (item, idx) {
+          var picked = st[idx];
+          var answered = picked !== undefined;
+          return (
+            '<div class="p-4 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] flex flex-col justify-between gap-3">' +
+              '<div class="space-y-2.5">' +
+                '<div class="text-base font-extrabold leading-[1.5]">' + item.q + '</div>' +
+                '<div class="space-y-2">' +
+                  item.opts.map(function (opt, oIdx) {
+                    var cls = '';
+                    if (answered) {
+                      if (oIdx === item.ans) cls = 'is-right';
+                      else if (oIdx === picked) cls = 'is-wrong';
+                    }
+                    return (
+                      '<button type="button" onclick="pickPracticeMcq(\'' + sub + '\',' + idx + ',' + oIdx + ')" class="hk1-opt ' + cls + '">' +
+                        '<span><strong>' + String.fromCharCode(65 + oIdx) + '.</strong> ' + opt + '</span>' +
+                        (answered && oIdx === item.ans ? '<span>✅</span>' : (answered && oIdx === picked ? '<span>❌</span>' : '')) +
+                      '</button>'
+                    );
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+              (answered ? '<div class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-base leading-[1.6]"><strong>💡 Giải thích:</strong> ' + item.exp + '</div>' : '') +
+            '</div>'
+          );
+        }).join('');
+        updatePracticeScore(sub);
+      }
+
+      window.pickPracticeMcq = function (sub, qIdx, oIdx) {
+        pracState[sub].mcq[qIdx] = oIdx;
+        renderPracticeMcq(sub);
+      };
+
+      function renderPracticeTf(sub) {
+        var box = document.getElementById(sub + 'TfContainer');
+        if (!box) return;
+        var list = sub === 'his' ? HIS_TF : GEO_TF;
+        var st = pracState[sub].tf;
+        box.innerHTML = list.map(function (q, qIdx) {
+          return (
+            '<div class="p-4 sm:p-5 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] space-y-4">' +
+              '<h3 class="text-base font-extrabold">' + q.title + '</h3>' +
+              '<blockquote class="p-3.5 rounded-xl bg-[var(--surface)] border-l-[3px] border-l-[var(--accent)] text-base italic leading-[1.65] khtn-muted">' + q.quote + '</blockquote>' +
+              '<div class="space-y-3">' +
+                q.items.map(function (it, iIdx) {
+                  var key = qIdx + '-' + iIdx;
+                  var val = st[key];
+                  var answered = val !== undefined;
+                  var trueCls = answered ? (it.ans === true ? 'is-right' : (val === true ? 'is-wrong' : '')) : '';
+                  var falseCls = answered ? (it.ans === false ? 'is-right' : (val === false ? 'is-wrong' : '')) : '';
+                  return (
+                    '<div class="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-2.5">' +
+                      '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+                        '<p class="text-base font-semibold leading-[1.6]">' + it.text + '</p>' +
+                        '<div class="flex items-center gap-2 shrink-0">' +
+                          '<button type="button" onclick="pickPracticeTf(\'' + sub + '\',\'' + key + '\',true)" class="hk1-opt !w-auto !px-4 !py-2 ' + trueCls + '">Đúng</button>' +
+                          '<button type="button" onclick="pickPracticeTf(\'' + sub + '\',\'' + key + '\',false)" class="hk1-opt !w-auto !px-4 !py-2 ' + falseCls + '">Sai</button>' +
+                        '</div>' +
+                      '</div>' +
+                      (answered ? '<div class="text-base khtn-muted pt-1 border-t border-[var(--border)]"><strong>' + (val === it.ans ? '✅ Chính xác!' : '❌ Chưa đúng!') + '</strong> ' + it.exp + '</div>' : '') +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        updatePracticeScore(sub);
+      }
+
+      window.pickPracticeTf = function (sub, key, val) {
+        pracState[sub].tf[key] = val;
+        renderPracticeTf(sub);
+      };
+
+      function renderCloze(sub) {
+        var cl = sub === 'his' ? HIS_CLOZE : GEO_CLOZE;
+        var st = pracState[sub];
+        var bankEl = document.getElementById(sub + 'WordBank');
+        var textEl = document.getElementById(sub + 'ClozeText');
+        if (!bankEl || !textEl) return;
+
+        bankEl.innerHTML = cl.bank.map(function (word, wIdx) {
+          var isUsed = st.cloze.indexOf(word) !== -1;
+          var isSel = st.selectedWord === word;
+          return (
+            '<button type="button" onclick="selectClozeWord(\'' + sub + '\',' + wIdx + ')" class="hk1-word-chip ' + (isSel ? 'is-selected' : '') + ' ' + (isUsed ? 'is-used' : '') + '">' +
+              word +
+            '</button>'
+          );
+        }).join('');
+
+        var html = '';
+        for (var i = 0; i < cl.answers.length; i++) {
+          html += cl.segments[i];
+          var val = st.cloze[i];
+          var cls = '';
+          if (st.clozeChecked) {
+            cls = val === cl.answers[i] ? 'is-correct' : 'is-wrong';
+          }
+          var letter = String.fromCharCode(97 + i);
+          html += '<button type="button" onclick="fillClozeSlot(\'' + sub + '\',' + i + ')" class="hk1-blank-slot ' + cls + '" title="Bấm để điền hoặc xóa ô (' + letter + ')">' + (val || ('ô (' + letter + ')')) + '</button>';
+        }
+        html += cl.segments[cl.answers.length];
+        textEl.innerHTML = html;
+        updatePracticeScore(sub);
+      }
+
+      window.selectClozeWord = function (sub, wIdx) {
+        var cl = sub === 'his' ? HIS_CLOZE : GEO_CLOZE;
+        var word = cl.bank[wIdx];
+        pracState[sub].selectedWord = pracState[sub].selectedWord === word ? null : word;
+        renderCloze(sub);
+      };
+
+      window.fillClozeSlot = function (sub, slotIdx) {
+        var st = pracState[sub];
+        st.clozeChecked = false;
+        if (st.selectedWord) {
+          var oldPos = st.cloze.indexOf(st.selectedWord);
+          if (oldPos !== -1) st.cloze[oldPos] = '';
+          st.cloze[slotIdx] = st.selectedWord;
+          st.selectedWord = null;
+        } else if (st.cloze[slotIdx]) {
+          st.cloze[slotIdx] = '';
+        }
+        var fb = document.getElementById(sub + 'ClozeFeedback');
+        if (fb) fb.textContent = '';
+        renderCloze(sub);
+      };
+
+      window.checkCloze = function (sub) {
+        var cl = sub === 'his' ? HIS_CLOZE : GEO_CLOZE;
+        var st = pracState[sub];
+        st.clozeChecked = true;
+        var right = 0;
+        cl.answers.forEach(function (a, i) { if (st.cloze[i] === a) right++; });
+        var fb = document.getElementById(sub + 'ClozeFeedback');
+        if (fb) {
+          fb.textContent = right === cl.answers.length
+            ? '🎉 Xuất sắc! Khải điền đúng cả 6/6 chỗ trống!'
+            : ('Đúng ' + right + '/6 ô. Ô màu đỏ bấm vào để chọn lại từ đúng nhé! (Đáp án: ' + cl.answers.map(function (a, i) { return '(' + String.fromCharCode(97 + i) + ') ' + a; }).join(' · ') + ')');
+        }
+        renderCloze(sub);
+      };
+
+      window.resetCloze = function (sub) {
+        pracState[sub].cloze = ['', '', '', '', '', ''];
+        pracState[sub].selectedWord = null;
+        pracState[sub].clozeChecked = false;
+        var fb = document.getElementById(sub + 'ClozeFeedback');
+        if (fb) fb.textContent = '';
+        renderCloze(sub);
+      };
+
+      window.resetHisPractice = function () {
+        pracState.his.mcq = {};
+        pracState.his.tf = {};
+        resetCloze('his');
+        renderPracticeMcq('his');
+        renderPracticeTf('his');
+      };
+
+      window.resetGeoPractice = function () {
+        pracState.geo.mcq = {};
+        pracState.geo.tf = {};
+        resetCloze('geo');
+        renderPracticeMcq('geo');
+        renderPracticeTf('geo');
+      };
+
+      /* =========================================================================
+       * 6. CHẶNG 6: 8 CÂU TỰ LUẬN ĂN TRỌN 40% ĐIỂM (4 SỬ + 4 ĐỊA)
+       * ========================================================================= */
+      var ESSAYS = [
+        {
+          id: 'ess-su-1',
+          sub: 'su',
+          label: '🏺 Lịch sử · Câu 1 (Đề cương NSHM)',
+          q: 'Trình bày những thành tựu tiêu biểu về chữ viết, khoa học và kiến trúc, điêu khắc của văn minh Hy Lạp và La Mã cổ đại.',
+          keywords: ['Chữ cái La-tinh & số La Mã', 'I-li-át, Ô-đi-xê, Ơ-đíp làm vua', 'Ta-lét, Pi-ta-go, Ơ-clít, Ác-si-mét · Hê-rô-đốt', 'Đền Pác-tê-nông, Cô-li-dê · Vệ nữ Mi-lô, Lực sĩ ném đĩa'],
+          bullets: [
+            '<strong>Chữ viết:</strong> Sáng tạo hệ chữ cái La-tinh (A, B, C...) và chữ số La Mã ngày nay.',
+            '<strong>Văn học (nên nêu thêm theo gợi ý trường):</strong> Thần thoại, kịch, thơ với tác phẩm tiêu biểu: <em>I-li-át, Ô-đi-xê</em> (Hô-me), <em>Ơ-đíp làm vua</em> (Xô-phốc).',
+            '<strong>Khoa học:</strong> Toán học, vật lí, thiên văn học (Ta-lét, Pi-ta-go, Ơ-clít, Ác-si-mét); sử học (Hê-rô-đốt, Tuy-xi-dít, Pô-li-bi-út); biết làm dương lịch.',
+            '<strong>Kiến trúc, điêu khắc:</strong> Đền Pác-tê-nông, đấu trường Cô-li-dê; tượng Thần Vệ nữ Mi-lô, Lực sĩ ném đĩa, Nữ thần A-tê-na.'
+          ],
+          tts: 'Câu 1 tự luận Lịch sử: Thành tựu Hy Lạp và La Mã cổ đại. Chữ viết: hệ chữ cái La-tinh và chữ số La Mã. Văn học: I-li-át, Ô-đi-xê, Ơ-đíp làm vua. Khoa học: Ta-lét, Pi-ta-go, Ơ-clít, Ác-si-mét, sử gia Hê-rô-đốt, Tuy-xi-dít, Pô-li-bi-út và làm dương lịch. Kiến trúc, điêu khắc: đền Pác-tê-nông, đấu trường Cô-li-dê, tượng Thần Vệ nữ Mi-lô, Lực sĩ ném đĩa, Nữ thần A-tê-na.'
+        },
+        {
+          id: 'ess-su-2',
+          sub: 'su',
+          label: '🏺 Lịch sử · Câu 2 (Đề cương NSHM)',
+          q: 'Trình bày những thành tựu tiêu biểu về chữ viết, văn học, tôn giáo, khoa học và kiến trúc, điêu khắc của văn minh Ấn Độ cổ đại.',
+          keywords: ['Chữ Phạn', 'Ma-ha-bha-ra-ta & Ra-ma-y-a-na', 'Hin-du giáo & Phật giáo', 'Hệ chữ số có số 0', 'Cột đá A-sô-ca & Đại bảo tháp San-chi'],
+          bullets: [
+            '<strong>Chữ viết:</strong> Sáng tạo chữ Phạn.',
+            '<strong>Văn học:</strong> Hai bộ sử thi nổi tiếng <em>Ma-ha-bha-ra-ta</em> và <em>Ra-ma-y-a-na</em>.',
+            '<strong>Tôn giáo:</strong> Là quê hương của Hin-du giáo (Ấn Độ giáo) và Phật giáo.',
+            '<strong>Khoa học:</strong> Nhiều thành tựu về toán học, tiêu biểu là sáng tạo hệ 10 chữ số, trong đó có <strong>số 0</strong>.',
+            '<strong>Kiến trúc, điêu khắc:</strong> Cột đá A-sô-ca, đại bảo tháp San-chi.'
+          ],
+          tts: 'Câu 2 tự luận Lịch sử: Thành tựu Ấn Độ cổ đại. Chữ viết: chữ Phạn. Văn học: sử thi Ma-ha-bha-ra-ta và Ra-ma-y-a-na. Tôn giáo: quê hương Hin-du giáo và Phật giáo. Khoa học: sáng tạo hệ chữ số có số 0. Kiến trúc, điêu khắc: cột đá A-sô-ca và đại bảo tháp San-chi.'
+        },
+        {
+          id: 'ess-su-3',
+          sub: 'su',
+          label: '🏺 Lịch sử · Câu 3 (Đề cương NSHM)',
+          q: 'Trình bày những thành tựu tiêu biểu về chữ viết, văn học, tư tưởng, khoa học và kiến trúc, điêu khắc của văn minh Trung Quốc cổ đại.',
+          keywords: ['Chữ giáp cốt', 'Kinh Thi & Sở Từ', 'Nho giáo (Khổng Tử) & Đạo giáo (Lão Tử)', 'Giấy, kĩ thuật in, la bàn, thuốc súng', 'Lăng mộ, thành quách Thương – Chu & đồ đồng'],
+          bullets: [
+            '<strong>Chữ viết:</strong> Sáng tạo chữ giáp cốt (khắc trên mai rùa, xương thú).',
+            '<strong>Văn học:</strong> Các tác phẩm nổi tiếng như <em>Kinh Thi</em> và <em>Sở Từ</em>.',
+            '<strong>Tư tưởng:</strong> Nho giáo (Khổng Tử sáng lập, đề cao đạo đức, trật tự xã hội) và Đạo giáo (Lão Tử sáng tạo, khuyên sống thuận tự nhiên).',
+            '<strong>Khoa học:</strong> Toán học, y học, thiên văn học; phát minh ra <strong>giấy, kĩ thuật in, la bàn và thuốc súng</strong>.',
+            '<strong>Kiến trúc, điêu khắc:</strong> Lăng mộ, thành quách nhà Thương, Chu; đồ đồng tinh xảo.'
+          ],
+          tts: 'Câu 3 tự luận Lịch sử: Thành tựu Trung Quốc cổ đại. Chữ viết: chữ giáp cốt. Văn học: Kinh Thi, Sở Từ. Tư tưởng: Nho giáo do Khổng Tử sáng lập và Đạo giáo do Lão Tử sáng tạo. Khoa học: toán học, y học, thiên văn học và 4 phát minh giấy, kĩ thuật in, la bàn, thuốc súng. Kiến trúc, điêu khắc: lăng mộ, thành quách nhà Thương, Chu và đồ đồng tinh xảo.'
+        },
+        {
+          id: 'ess-su-4',
+          sub: 'su',
+          label: '🏺 Lịch sử · Câu 4 (Vận dụng · 1,0 điểm)',
+          q: 'Kể tên một số thành tựu của các nền văn minh cổ đại còn được lưu giữ hoặc có ảnh hưởng đến ngày nay. Đề xuất 2 giải pháp để bảo tồn và phát huy giá trị của những di sản đó.',
+          keywords: ['Kim tự tháp · Số 0 · Giấy/in/la bàn · Chữ La-tinh · Pác-tê-nông/Cô-li-dê', 'Giải pháp 1: Bảo vệ, tu bổ, ngăn xâm hại', 'Giải pháp 2: Tuyên truyền, giáo dục, quảng bá tham quan'],
+          bullets: [
+            '<strong>Một số thành tựu còn lưu giữ / ảnh hưởng đến nay:</strong> Kim tự tháp Ai Cập; hệ chữ số có số 0 của Ấn Độ; giấy, kĩ thuật in, la bàn của Trung Quốc; chữ La-tinh; đền Pác-tê-nông, đấu trường Cô-li-dê.',
+            '<strong>Giải pháp 1 (Bảo vệ trực tiếp):</strong> Bảo vệ, tu bổ và phục dựng các di tích lịch sử, công trình kiến trúc cổ; ngăn chặn hành vi phá hoại, xâm hại di sản.',
+            '<strong>Giải pháp 2 (Lan tỏa ý thức):</strong> Tuyên truyền, giáo dục về giá trị di sản; tổ chức tham quan, tìm hiểu và quảng bá di sản để nâng cao ý thức bảo tồn trong cộng đồng.'
+          ],
+          tts: 'Câu 4 tự luận Lịch sử: Kể tên thành tựu còn ảnh hưởng ngày nay như Kim tự tháp Ai Cập, chữ số có số 0 của Ấn Độ, giấy, kĩ thuật in, la bàn của Trung Quốc, chữ La-tinh, đền Pác-tê-nông, đấu trường Cô-li-dê. Hai giải pháp bảo tồn: Một là bảo vệ, tu bổ, phục dựng di tích và ngăn chặn phá hoại. Hai là tuyên truyền, giáo dục, tổ chức tham quan và quảng bá di sản.'
+        },
+        {
+          id: 'ess-dia-1',
+          sub: 'dia',
+          label: '🌍 Địa lí · Câu 1 (Vở Khải đã chấm Đúng)',
+          q: 'Mô tả chuyển động tự quay quanh trục của Trái Đất.',
+          keywords: ['Hướng Tây sang Đông', 'Trục nghiêng 66°33′ trên mặt phẳng quỹ đạo', '23 giờ 56 phút 4 giây ≈ 24 giờ'],
+          bullets: [
+            '<strong>Hướng quay:</strong> Từ Tây sang Đông.',
+            '<strong>Độ nghiêng của trục:</strong> Trục tưởng tượng của Trái Đất nghiêng một góc <strong>66°33′</strong> trên mặt phẳng quỹ đạo.',
+            '<strong>Thời gian quay một vòng:</strong> <strong>23 giờ 56 phút 4 giây ≈ 24 giờ</strong>.'
+          ],
+          tts: 'Câu 1 tự luận Địa lí: Mô tả chuyển động tự quay quanh trục của Trái Đất. Gồm 3 ý: Hướng quay từ Tây sang Đông. Độ nghiêng của trục là 66 độ 33 phút trên mặt phẳng quỹ đạo. Thời gian quay một vòng là 23 giờ 56 phút 4 giây, xấp xỉ 24 giờ.'
+        },
+        {
+          id: 'ess-dia-2',
+          sub: 'dia',
+          label: '🌍 Địa lí · Câu 2 (Vở Khải đã chấm Đúng)',
+          q: 'Mô tả chuyển động của Trái Đất quay quanh Mặt Trời.',
+          keywords: ['Quỹ đạo elip gần tròn', 'Tây sang Đông (ngược kim đồng hồ nhìn từ cực Bắc)', 'Trục nghiêng & không đổi hướng', '365 ngày 6 giờ · Năm nhuận 366 ngày'],
+          bullets: [
+            '<strong>Quỹ đạo:</strong> Có dạng hình <strong>elip gần tròn</strong>.',
+            '<strong>Chiều chuyển động:</strong> Từ Tây sang Đông (ngược chiều kim đồng hồ nếu nhìn từ phía cực Bắc).',
+            '<strong>Đặc điểm của trục:</strong> Trục Trái Đất khi quay quanh Mặt Trời luôn <strong>nghiêng và không đổi hướng</strong> trong suốt quá trình chuyển động, dẫn đến bán cầu Bắc và bán cầu Nam lần lượt ngả về phía Mặt Trời.',
+            '<strong>Thời gian quay hết 1 vòng:</strong> <strong>365 ngày 6 giờ</strong> (cứ 4 năm có 1 năm nhuận <strong>366 ngày</strong>).'
+          ],
+          tts: 'Câu 2 tự luận Địa lí: Mô tả chuyển động của Trái Đất quay quanh Mặt Trời. Gồm 4 ý: Quỹ đạo hình elip gần tròn. Chiều chuyển động từ Tây sang Đông, ngược chiều kim đồng hồ nhìn từ cực Bắc. Trục luôn nghiêng và không đổi hướng nên bán cầu Bắc và Nam lần lượt ngả về phía Mặt Trời. Thời gian quay là 365 ngày 6 giờ, năm nhuận có 366 ngày.'
+        },
+        {
+          id: 'ess-dia-3',
+          sub: 'dia',
+          label: '🌍 Địa lí · Câu 3 (Vở Khải đã chấm Đúng)',
+          q: 'Giải thích vì sao trên bề mặt Trái Đất luôn diễn ra hiện tượng ngày và đêm luân phiên nhau.',
+          keywords: ['Ý 1: Hình cầu → luôn chiếu sáng 1 nửa (ngày), 1 nửa bóng tối (đêm)', 'Ý 2: Tự quay Tây → Đông → mọi nơi lần lượt qua vùng sáng & vùng tối'],
+          bullets: [
+            '<strong>Nguyên nhân 1 (Hình dạng):</strong> Trái Đất có dạng <strong>hình cầu</strong> nên lúc nào cũng chỉ được Mặt Trời chiếu sáng một nửa; nửa được chiếu sáng là <strong>ngày</strong>, nửa nằm trong bóng tối là <strong>đêm</strong>.',
+            '<strong>Nguyên nhân 2 (Chuyển động):</strong> Đồng thời, do sự chuyển động <strong>tự quay quanh trục từ Tây sang Đông</strong> khiến khắp mọi nơi trên bề mặt Trái Đất lần lượt đi qua vùng được chiếu sáng và vùng chìm trong bóng tối, tạo nên hiện tượng <strong>ngày và đêm luân phiên nhau</strong>.'
+          ],
+          tts: 'Câu 3 tự luận Địa lí: Giải thích ngày và đêm luân phiên nhau. Phải đủ 2 ý: Thứ nhất, Trái Đất hình cầu nên luôn chỉ có một nửa được chiếu sáng là ngày, một nửa trong bóng tối là đêm. Thứ hai, nhờ tự quay quanh trục từ Tây sang Đông nên mọi nơi lần lượt đi qua vùng sáng và vùng tối, tạo thành ngày và đêm luân phiên.'
+        },
+        {
+          id: 'ess-dia-4',
+          sub: 'dia',
+          label: '🌍 Địa lí · Câu 4 (Mở rộng chống tủ lệch · SGK Bài 7–8)',
+          q: 'Vận dụng thực tế: (a) Khi Hà Nội (GMT+7) là 20 giờ, ở Xơ-un (GMT+9) và Mát-xcơ-va (GMT+3) là mấy giờ? (b) Vì sao nghỉ hè tháng 6 đi Ô-xtrây-li-a cần mang quần áo ấm?',
+          keywords: ['Đông Cộng (+), Tây Trừ (−)', 'Xơ-un 22 giờ · Mát-xcơ-va 16 giờ', 'Tháng 6: Nam bán cầu chếch xa Mặt Trời → mùa đông lạnh'],
+          bullets: [
+            '<strong>(a) Tính giờ:</strong> Xơ-un (GMT+9) ở phía Đông Việt Nam (chênh +2 múi) → 20 + 2 = <strong>22 giờ</strong>. Mát-xcơ-va (GMT+3) ở phía Tây Việt Nam (chênh −4 múi) → 20 − 4 = <strong>16 giờ</strong>.',
+            '<strong>(b) Giải thích mùa:</strong> Vào tháng 6, bán cầu Bắc (có Việt Nam) ngả về phía Mặt Trời nên là mùa nóng (hạ), còn Ô-xtrây-li-a nằm ở bán cầu Nam chếch xa Mặt Trời, nhận góc chiếu nhỏ, ít nhiệt nên đang là <strong>mùa lạnh (mùa đông)</strong>, vì vậy cần mang đồ ấm.'
+          ],
+          tts: 'Câu 4 mở rộng Địa lí: Tính giờ theo nguyên tắc sang Đông cộng, sang Tây trừ. Việt Nam 20 giờ thì Xơ-un múi cộng 9 là 22 giờ, Mát-xcơ-va múi cộng 3 là 16 giờ. Tháng 6 đi Ô-xtrây-li-a cần mang áo ấm vì nước Úc ở bán cầu Nam đang chếch xa Mặt Trời nên là mùa đông lạnh.'
+        }
+      ];
+
+      var essayFilter = 'all';
+      var essayOpen = {};
+
+      window.setEssayFilter = function (f) {
+        essayFilter = f;
+        document.getElementById('essFilterAll').classList.toggle('is-active', f === 'all');
+        document.getElementById('essFilterSu').classList.toggle('is-active', f === 'su');
+        document.getElementById('essFilterDia').classList.toggle('is-active', f === 'dia');
+        renderEssays();
+      };
+
+      function renderEssays() {
+        var box = document.getElementById('essayListContainer');
+        if (!box) return;
+        var prog = window.SubjectProgress ? window.SubjectProgress.getAll() : { hk1Tasks: {} };
+        var tasks = prog.hk1Tasks || {};
+        var doneCount = ESSAYS.filter(function (e) { return !!tasks[e.id]; }).length;
+        var counter = document.getElementById('essayDoneCounter');
+        if (counter) counter.textContent = '✅ Đã tự nói trôi chảy: ' + doneCount + '/' + ESSAYS.length + ' câu';
+
+        var visible = ESSAYS.filter(function (e) { return essayFilter === 'all' || e.sub === essayFilter; });
+        box.innerHTML = visible.map(function (e) {
+          var isDone = !!tasks[e.id];
+          var isOpen = !!essayOpen[e.id];
+          var accentCls = e.sub === 'su' ? 'hk1-accent-su' : 'hk1-accent-dia';
+          return (
+            '<article class="hk1-sheet ' + accentCls + ' p-5 space-y-4">' +
+              '<div class="flex flex-wrap items-start justify-between gap-2">' +
+                '<div class="space-y-1">' +
+                  '<div class="text-sm font-extrabold ' + (e.sub === 'su' ? 'text-[var(--sub-lich-su)]' : 'text-[var(--sub-dia-li)]') + '">' + e.label + '</div>' +
+                  '<h2 class="text-lg font-extrabold leading-snug">' + e.q + '</h2>' +
+                '</div>' +
+              '</div>' +
+              '<div class="p-3.5 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)]">' +
+                '<div class="text-sm font-extrabold khtn-muted mb-1.5">🔑 Từ khóa ăn điểm bắt buộc có khi viết bài:</div>' +
+                '<div class="text-base font-bold text-[var(--ink)] leading-[1.6]">' + e.keywords.join(' · ') + '</div>' +
+              '</div>' +
+              (isOpen ? (
+                '<ul class="list-disc pl-5 space-y-2 text-base leading-[1.65] pt-1">' +
+                  e.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') +
+                '</ul>'
+              ) : '') +
+              '<div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex flex-wrap gap-2">' +
+                  '<button type="button" onclick="toggleEssayOpen(\'' + e.id + '\')" class="hk1-btn">' + (isOpen ? '🙈 Ẩn dàn ý để tự nhẩm' : '👁️ Hiện dàn ý chuẩn 10 điểm') + '</button>' +
+                  '<button type="button" onclick="speakEssay(\'' + e.id + '\')" data-tts-id="' + e.id + '" class="tts-btn hk1-btn">🔊 Nghe đọc thuộc</button>' +
+                '</div>' +
+                '<button type="button" onclick="toggleEssayDone(\'' + e.id + '\')" class="hk1-btn ' + (isDone ? 'hk1-btn-primary' : '') + '">' +
+                  (isDone ? '✅ Khải đã thuộc trôi chảy' : '☐ Đánh dấu đã tự nói lại được') +
+                '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+        updateHeaderStats();
+      }
+
+      window.toggleEssayOpen = function (id) {
+        essayOpen[id] = !essayOpen[id];
+        renderEssays();
+      };
+
+      window.toggleEssayDone = function (id) {
+        if (window.SubjectProgress) {
+          var cur = !!(window.SubjectProgress.getAll().hk1Tasks || {})[id];
+          window.SubjectProgress.markTaskDone(id, !cur);
+          if (window.SubjectAtlas) window.SubjectAtlas.refresh();
+        }
+        renderEssays();
+      };
+
+      window.speakEssay = function (id) {
+        var found = ESSAYS.filter(function (e) { return e.id === id; })[0];
+        if (found) startTTS(id, found.label, found.tts);
+      };
+
+      /* =========================================================================
+       * 7. CHẶNG 7: PHÒNG THI THỬ TỔNG HỢP 20 CÂU (10 SỬ + 10 ĐỊA)
+       * ========================================================================= */
+      var MOCK_EXAM = [
+        // 10 câu Lịch sử
+        { sub: 'su', q: 'Câu 1 (Sử). Nền văn minh Ai Cập cổ đại hình thành chủ yếu trên lưu vực con sông nào?', opts: ['Sông Ấn', 'Sông Nin', 'Sông Hoàng Hà', 'Sông Ti-gơ-rơ'], ans: 1, exp: 'Ai Cập hình thành dọc lưu vực sông Nin ở Đông Bắc châu Phi.' },
+        { sub: 'su', q: 'Câu 2 (Sử). Hai con sông nào gắn liền với vùng đất Lưỡng Hà cổ đại?', opts: ['Ti-gơ-rơ và Ơ-phơ-rát', 'Sông Ấn và sông Hằng', 'Hoàng Hà và Trường Giang', 'Sông Nin và sông Ấn'], ans: 0, exp: 'Lưỡng Hà nghĩa là vùng đất giữa hai sông Ti-gơ-rơ và Ơ-phơ-rát.' },
+        { sub: 'su', q: 'Câu 3 (Sử). Đặc điểm nổi bật của chế độ xã hội Ấn Độ cổ đại là gì?', opts: ['Mọi người hoàn toàn bình đẳng', 'Tự do đổi đẳng cấp theo ý muốn', 'Chia thành các đẳng cấp Vác-na có địa vị khác nhau', 'Chia giai cấp chỉ theo tuổi tác'], ans: 2, exp: 'Chế độ đẳng cấp Vác-na phân chia 4 đẳng cấp dựa trên chủng tộc và màu da.' },
+        { sub: 'su', q: 'Câu 4 (Sử). Đóng góp quan trọng nhất của cư dân Ấn Độ cổ đại cho toán học thế giới là', opts: ['Chữ số La Mã', 'Hệ chữ số có số 0', 'Kĩ thuật làm giấy', 'Dương lịch'], ans: 1, exp: 'Người Ấn Độ sáng tạo hệ 10 chữ số, đặc biệt là chữ số 0.' },
+        { sub: 'su', q: 'Câu 5 (Sử). Trình tự xuất hiện đúng của 3 triều đại đầu tiên ở Trung Quốc cổ đại là', opts: ['Thương – Hạ – Chu', 'Chu – Hạ – Thương', 'Hạ – Thương – Chu', 'Hạ – Chu – Thương'], ans: 2, exp: 'Ba triều đại đầu tiên lần lượt là Hạ → Thương → Chu.' },
+        { sub: 'su', q: 'Câu 6 (Sử). Bộ sử thi nổi tiếng Ma-ha-bha-ra-ta và Ra-ma-y-a-na thuộc nền văn minh nào?', opts: ['Trung Quốc cổ đại', 'Ấn Độ cổ đại', 'Hy Lạp cổ đại', 'Ai Cập cổ đại'], ans: 1, exp: 'Hai bộ sử thi đồ sộ của Ấn Độ, ảnh hưởng sâu rộng đến văn học Đông Nam Á.' },
+        { sub: 'su', q: 'Câu 7 (Sử). Tác phẩm Kinh Thi và Sở Từ, cùng tư tưởng Nho giáo (Khổng Tử) là thành tựu của', opts: ['Trung Quốc cổ đại', 'Ấn Độ cổ đại', 'Lưỡng Hà cổ đại', 'La Mã cổ đại'], ans: 0, exp: 'Đây đều là thành tựu văn học và tư tưởng tiêu biểu của Trung Quốc cổ đại.' },
+        { sub: 'su', q: 'Câu 8 (Sử). Phát minh giấy và kĩ thuật in của Trung Quốc có ý nghĩa nổi bật là', opts: ['Chấm dứt mọi chiến tranh', 'Lưu giữ và truyền bá tri thức rộng rãi hơn', 'Thay thế hoàn toàn ngôn ngữ nói', 'Chỉ dùng cho đi biển'], ans: 1, exp: 'Giấy và kĩ thuật in tạo bước ngoặt lớn cho việc phổ biến tri thức nhân loại.' },
+        { sub: 'su', q: 'Câu 9 (Sử). Hệ chữ cái La-tinh, đền Pác-tê-nông và đấu trường Cô-li-dê là thành tựu của', opts: ['Ai Cập và Lưỡng Hà', 'Ấn Độ cổ đại', 'Trung Quốc cổ đại', 'Hy Lạp và La Mã cổ đại'], ans: 3, exp: 'Đây là những di sản tiêu biểu bậc nhất của Hy Lạp và La Mã cổ đại.' },
+        { sub: 'su', q: 'Câu 10 (Sử). Nhận định nào sau đây là SAI khi nói về vai trò của sông lớn với văn minh phương Đông cổ đại?', opts: ['Phù sa sông bồi đắp đất đai màu mỡ cho nông nghiệp', 'Các dòng sông là tuyến giao thông huyết mạch', 'Văn minh phát triển hoàn toàn phụ thuộc tự nhiên, không cần khả năng thích ứng của con người', 'Lũ lụt vừa gây khó khăn vừa bồi đắp phù sa'], ans: 2, exp: 'Bẫy Đúng/Sai kinh điển: con người biết trị thủy và sáng tạo mới quyết định sự hình thành văn minh!' },
+        // 10 câu Địa lí
+        { sub: 'dia', q: 'Câu 11 (Địa). Trái Đất đứng thứ mấy theo thứ tự xa dần Mặt Trời?', opts: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5'], ans: 1, exp: 'Thuỷ tinh (1) → Kim tinh (2) → Trái Đất (3) → Hoả tinh (4).' },
+        { sub: 'dia', q: 'Câu 12 (Địa). Khi tự quay quanh trục, trục Trái Đất nghiêng với mặt phẳng quỹ đạo một góc bao nhiêu?', opts: ['23°27′', '45°00′', '66°33′', '90°00′'], ans: 2, exp: 'Trục Trái Đất luôn nghiêng góc 66°33′ trên mặt phẳng quỹ đạo.' },
+        { sub: 'dia', q: 'Câu 13 (Địa). Thời gian thực tế để Trái Đất tự quay hết một vòng quanh trục là', opts: ['23 giờ 56 phút 4 giây', '24 giờ 56 phút', '365 ngày 6 giờ', '12 giờ'], ans: 0, exp: 'Thực tế là 23 giờ 56 phút 4 giây, quy ước làm tròn 24 giờ.' },
+        { sub: 'dia', q: 'Câu 14 (Địa). Hiện tượng ngày và đêm luân phiên xảy ra do sự kết hợp của hai yếu tố nào?', opts: ['Trái Đất hình phẳng và đứng yên', 'Trái Đất hình cầu và tự quay quanh trục từ Tây sang Đông', 'Trái Đất quay quanh Mặt Trời và có năm nhuận', 'Lực Cô-ri-ô-lít và 24 múi giờ'], ans: 1, exp: 'Hình cầu giúp luôn có 1 nửa sáng và 1 nửa tối; tự quay Tây → Đông làm ngày đêm luân phiên khắp nơi.' },
+        { sub: 'dia', q: 'Câu 15 (Địa). Khi Luân Đôn (GMT 0) đang là 10 giờ 30 sáng, Hà Nội (GMT+7) là mấy giờ?', opts: ['03 giờ 30 sáng', '16 giờ 30 chiều', '17 giờ 30 chiều', '20 giờ 30 tối'], ans: 2, exp: 'Hà Nội ở múi +7 (phía Đông Luân Đôn): 10 giờ 30 + 7 = 17 giờ 30.' },
+        { sub: 'dia', q: 'Câu 16 (Địa). Dưới tác động của lực Cô-ri-ô-lít, vật chuyển động theo chiều kinh tuyến ở bán cầu Bắc và bán cầu Nam lần lượt lệch về', opts: ['bên phải và bên trái', 'bên trái và bên phải', 'cùng lệch sang phải', 'cùng lệch sang trái'], ans: 0, exp: 'Nhớ mẹo: "Bắc Phải – Nam Trái"!' },
+        { sub: 'dia', q: 'Câu 17 (Địa). Quỹ đạo và chu kì Trái Đất chuyển động quanh Mặt Trời là', opts: ['Hình tròn; 24 giờ', 'Hình elip gần tròn; 365 ngày 6 giờ', 'Hình elip; 360 ngày', 'Đường thẳng; 366 ngày'], ans: 1, exp: 'Trái Đất quay quanh Mặt Trời theo quỹ đạo elip gần tròn mất 365 ngày 6 giờ.' },
+        { sub: 'dia', q: 'Câu 18 (Địa). Vì sao cứ 4 năm lại có một năm nhuận 366 ngày?', opts: ['Do Mặt Trăng quay chậm lại', 'Do mỗi vòng quay quanh Mặt Trời dư 6 giờ, sau 4 năm gộp thành 24 giờ (1 ngày)', 'Do trục Trái Đất đổi góc nghiêng', 'Do con người tự thêm cho tròn tháng'], ans: 1, exp: '4 × 6 giờ = 24 giờ = 1 ngày, cộng vào ngày 29 tháng 2 của năm nhuận.' },
+        { sub: 'dia', q: 'Câu 19 (Địa). Vào ngày 22 tháng 6, bán cầu Bắc đang là mùa nào và có độ dài ngày đêm ra sao?', opts: ['Mùa đông, ngày ngắn đêm dài', 'Mùa hạ, ngày dài đêm ngắn', 'Mùa hạ, ngày ngắn đêm dài', 'Mùa thu, ngày đêm bằng nhau'], ans: 1, exp: 'Ngày 22/6 bán cầu Bắc ngả về phía Mặt Trời nên là mùa nóng (hạ) và ngày dài hơn đêm.' },
+        { sub: 'dia', q: 'Câu 20 (Địa). Câu nào giải thích ĐÚNG nguyên nhân sinh ra các mùa trên Trái Đất?', opts: ['Do Trái Đất tiến lại gần Mặt Trời thì nóng, ra xa thì lạnh', 'Do trục Trái Đất nghiêng và không đổi hướng khi quay quanh Mặt Trời làm hai bán cầu luân phiên ngả về Mặt Trời', 'Do Trái Đất tự quay quanh trục mất 24 giờ', 'Do bề mặt chia thành 24 khu vực giờ'], ans: 1, exp: 'Trục nghiêng 66°33′ không đổi hướng là chìa khóa tạo nên mùa trái ngược giữa hai bán cầu!' }
+      ];
+
+      var mockMode = 'one';
+      var mockIndices = MOCK_EXAM.map(function (_, i) { return i; });
+      var mockCursor = 0;
+      var mockAnswers = {};
+      var mockSubmitted = false;
+
+      window.setMockMode = function (m) {
+        mockMode = m;
+        document.getElementById('modeOneBtn').classList.toggle('is-active', m === 'one');
+        document.getElementById('modeAllBtn').classList.toggle('is-active', m === 'all');
+        renderMockExam();
+      };
+
+      function renderMockCard(realIdx, displayNum, totalLen) {
+        var item = MOCK_EXAM[realIdx];
+        var picked = mockAnswers[realIdx];
+        return (
+          '<div class="hk1-sheet ' + (item.sub === 'su' ? 'hk1-accent-su' : 'hk1-accent-dia') + ' p-5 space-y-3.5">' +
+            '<div class="flex items-center justify-between gap-2 text-sm font-extrabold khtn-nums">' +
+              '<span class="' + (item.sub === 'su' ? 'text-[var(--sub-lich-su)]' : 'text-[var(--sub-dia-li)]') + '">' + (item.sub === 'su' ? '🏺 Lịch sử' : '🌍 Địa lí') + ' · Câu ' + displayNum + '/' + totalLen + '</span>' +
+              (mockSubmitted ? '<span class="' + (picked === item.ans ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300') + '">' + (picked === item.ans ? '✅ Đúng (+0,5đ)' : '❌ Sai') + '</span>' : '') +
+            '</div>' +
+            '<p class="text-base font-extrabold leading-[1.6]">' + item.q + '</p>' +
+            '<div class="space-y-2">' +
+              item.opts.map(function (opt, oIdx) {
+                var cls = '';
+                if (mockSubmitted) {
+                  if (oIdx === item.ans) cls = 'is-right';
+                  else if (oIdx === picked) cls = 'is-wrong';
+                } else if (oIdx === picked) {
+                  cls = 'is-picked';
+                }
+                return (
+                  '<button type="button" onclick="pickMockAnswer(' + realIdx + ',' + oIdx + ')" class="hk1-opt ' + cls + '">' +
+                    '<span><strong>' + String.fromCharCode(65 + oIdx) + '.</strong> ' + opt + '</span>' +
+                    (mockSubmitted && oIdx === item.ans ? '<span>✅</span>' : (mockSubmitted && oIdx === picked ? '<span>❌</span>' : '')) +
+                  '</button>'
+                );
+              }).join('') +
+            '</div>' +
+            (mockSubmitted ? '<div class="p-3 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] text-base leading-[1.6]"><strong>💡 Giải thích:</strong> ' + item.exp + '</div>' : '') +
+          '</div>'
+        );
+      }
+
+      function renderMockExam() {
+        var area = document.getElementById('mockQuestionsArea');
+        if (!area) return;
+        var total = mockIndices.length;
+        var answeredCount = mockIndices.filter(function (idx) { return mockAnswers[idx] !== undefined; }).length;
+        var progEl = document.getElementById('mockProgressText');
+        if (progEl) progEl.textContent = 'Đã chọn: ' + answeredCount + '/' + total;
+
+        if (mockMode === 'one' && !mockSubmitted) {
+          if (mockCursor >= total) mockCursor = total - 1;
+          if (mockCursor < 0) mockCursor = 0;
+          var realIdx = mockIndices[mockCursor];
+          area.innerHTML =
+            renderMockCard(realIdx, mockCursor + 1, total) +
+            '<div class="flex items-center justify-between gap-3 pt-1">' +
+              '<button type="button" onclick="stepMock(-1)" class="hk1-btn" ' + (mockCursor === 0 ? 'disabled style="opacity:0.45"' : '') + '>← Câu trước</button>' +
+              '<span class="text-sm font-bold khtn-muted khtn-nums">Câu ' + (mockCursor + 1) + ' / ' + total + '</span>' +
+              '<button type="button" onclick="stepMock(1)" class="hk1-btn" ' + (mockCursor === total - 1 ? 'disabled style="opacity:0.45"' : '') + '>Câu tiếp theo →</button>' +
+            '</div>';
+        } else {
+          area.innerHTML = mockIndices.map(function (rIdx, pos) {
+            return renderMockCard(rIdx, pos + 1, total);
+          }).join('');
+        }
+      }
+
+      window.pickMockAnswer = function (realIdx, oIdx) {
+        if (mockSubmitted) return;
+        mockAnswers[realIdx] = oIdx;
+        renderMockExam();
+      };
+
+      window.stepMock = function (delta) {
+        mockCursor = Math.max(0, Math.min(mockIndices.length - 1, mockCursor + delta));
+        renderMockExam();
+      };
+
+      window.submitMockExam = function () {
+        mockSubmitted = true;
+        var total = mockIndices.length;
+        var right = 0, suRight = 0, suTotal = 0, diaRight = 0, diaTotal = 0;
+        var wrongList = [];
+        mockIndices.forEach(function (rIdx) {
+          var it = MOCK_EXAM[rIdx];
+          var ok = mockAnswers[rIdx] === it.ans;
+          if (it.sub === 'su') { suTotal++; if (ok) suRight++; }
+          else { diaTotal++; if (ok) diaRight++; }
+          if (ok) right++;
+          else wrongList.push(rIdx);
+        });
+        var score10 = Math.round((right / total) * 100) / 10;
+        if (total === MOCK_EXAM.length && window.SubjectProgress) {
+          window.SubjectProgress.saveExamScore('hk1', score10);
+          if (window.SubjectAtlas) window.SubjectAtlas.refresh();
+        }
+        var resBox = document.getElementById('mockResultBox');
+        if (resBox) {
+          resBox.classList.remove('hidden');
+          var praise = score10 >= 9
+            ? '🌟 Phong độ 10 điểm! Khải đã sẵn sàng bước vào phòng thi ngày mai!'
+            : (score10 >= 7.5 ? '👍 Rất vững rồi Khải ơi! Làm lại vài câu sai dưới đây là chạm mốc 10 điểm ngay!' : '💪 Cố lên Khải! Bấm "Chỉ làm lại câu sai" để vá sạch lỗ hổng trước khi ngủ nhé!');
+          resBox.innerHTML =
+            '<div class="flex flex-wrap items-center justify-between gap-3">' +
+              '<div>' +
+                '<div class="text-2xl font-extrabold text-[var(--accent)] khtn-nums">Kết quả của Khải: ' + score10 + ' / 10 điểm (' + right + '/' + total + ' câu đúng)</div>' +
+                '<p class="text-base mt-1 font-semibold">' + praise + '</p>' +
+              '</div>' +
+              '<div class="flex flex-wrap gap-2">' +
+                (wrongList.length ? '<button type="button" onclick="retryWrongMock()" class="hk1-btn hk1-btn-su">🔁 Chỉ làm lại ' + wrongList.length + ' câu sai</button>' : '') +
+                '<button type="button" onclick="resetMockExam(false)" class="hk1-btn hk1-btn-primary">🔄 Thi lại đủ 20 câu</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pt-3 border-t border-[var(--border)] flex flex-wrap gap-5 text-base font-bold khtn-nums">' +
+              (suTotal ? '<span class="text-[var(--sub-lich-su)]">🏺 Lịch sử: ' + suRight + '/' + suTotal + ' câu đúng</span>' : '') +
+              (diaTotal ? '<span class="text-[var(--sub-dia-li)]">🌍 Địa lí: ' + diaRight + '/' + diaTotal + ' câu đúng</span>' : '') +
+            '</div>';
+          resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        window._lastWrongMock = wrongList;
+        updateHeaderStats();
+        renderMockExam();
+      };
+
+      window.retryWrongMock = function () {
+        var wrongs = window._lastWrongMock || [];
+        if (!wrongs.length) return;
+        mockIndices = wrongs.slice();
+        mockAnswers = {};
+        mockSubmitted = false;
+        mockCursor = 0;
+        var resBox = document.getElementById('mockResultBox');
+        if (resBox) resBox.classList.add('hidden');
+        renderMockExam();
+      };
+
+      window.resetMockExam = function () {
+        mockIndices = MOCK_EXAM.map(function (_, i) { return i; });
+        mockAnswers = {};
+        mockSubmitted = false;
+        mockCursor = 0;
+        var resBox = document.getElementById('mockResultBox');
+        if (resBox) resBox.classList.add('hidden');
+        renderMockExam();
+      };
+
+      /* =========================================================================
+       * 8. CHECKLIST TRƯỚC GIỜ THI (LƯU LOCALSTORAGE) + STATS + TTS
+       * ========================================================================= */
+      var CHECKLIST_ITEMS = [
+        'Nhẩm lại 4 cặp sông Phương Đông (Nin · Ti-gơ-rơ & Ơ-phơ-rát · Ấn & Hằng · Hoàng Hà & Trường Giang) và Hạ → Thương → Chu.',
+        'Nhẩm 3 ý Tự quay (Tây→Đông · 66°33′ · 23h56p4s ≈ 24h) và 4 ý Quanh Mặt Trời (elip gần tròn · Tây→Đông · trục nghiêng không đổi hướng · 365 ngày 6h / năm nhuận 366 ngày).',
+        'Đọc kỹ câu Đúng/Sai ý (c): hễ thấy "hoàn toàn phụ thuộc tự nhiên" hay "gần Mặt Trời gây mùa nóng" là chọn SAI.',
+        'Viết Tự luận sạch đẹp theo gạch đầu dòng từng mục (Chữ viết, Văn học, Tôn giáo/Tư tưởng, Khoa học, Kiến trúc) để không sót ý nào.',
+        'Kiểm tra đủ bút mực, thước kẻ, soát lại 1 lượt toàn bộ bài trước khi nộp 3 phút và ngủ sớm đủ giấc!'
+      ];
+
+      function renderChecklist() {
+        var box = document.getElementById('examChecklist');
+        if (!box) return;
+        var prog = window.SubjectProgress ? window.SubjectProgress.getAll() : { hk1Tasks: {} };
+        var tasks = prog.hk1Tasks || {};
+        box.innerHTML = CHECKLIST_ITEMS.map(function (txt, idx) {
+          var id = 'hk1-chk-' + idx;
+          var done = !!tasks[id];
+          return (
+            '<label class="flex items-start gap-3 p-3 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] cursor-pointer">' +
+              '<input type="checkbox" ' + (done ? 'checked' : '') + ' onchange="toggleHk1Check(\'' + id + '\', this.checked)" class="mt-1 w-5 h-5 accent-sky-700 shrink-0" />' +
+              '<span class="text-base leading-[1.6] ' + (done ? 'line-through khtn-muted' : '') + '">' + txt + '</span>' +
+            '</label>'
+          );
+        }).join('');
+      }
+
+      window.toggleHk1Check = function (id, checked) {
+        if (window.SubjectProgress) {
+          window.SubjectProgress.markTaskDone(id, checked);
+        }
+        renderChecklist();
+      };
+
+      function updateHeaderStats() {
+        if (!window.SubjectProgress) return;
+        var all = window.SubjectProgress.getAll();
+        var pCount = PRINCIPLES.filter(function (p) { return !!(all.hk1Principles || {})[p.id]; }).length;
+        var eCount = ESSAYS.filter(function (e) { return !!(all.hk1Tasks || {})[e.id]; }).length;
+        var ex = window.SubjectProgress.getBestScore('hk1');
+
+        var pEl = document.getElementById('hk1StatPrinciples');
+        var eEl = document.getElementById('hk1StatEssays');
+        var exEl = document.getElementById('hk1StatExam');
+        var bestPill = document.getElementById('mockBestPill');
+
+        if (pEl) pEl.textContent = '🔑 Nguyên lý gốc: ' + pCount + '/4';
+        if (eEl) eEl.textContent = '✍️ Tự luận đã thuộc: ' + eCount + '/' + ESSAYS.length;
+        if (exEl) exEl.textContent = ex ? ('🏆 Thi thử: ' + ex.best + '/10đ') : '🏆 Thi thử: chưa nộp bài';
+        if (bestPill) bestPill.textContent = ex ? ('🏆 Kỉ lục: ' + ex.best + '/10đ') : '🏆 Kỉ lục: chưa thi';
+      }
+
+      window.speakHk1Overview = function () {
+        startTTS('hk1-overview', '🔊 Chiến lược ôn thi Học kì 1 cho Khải', 'Chào Khải lớp 6A03! Đề thi học kì 1 môn Lịch sử và Địa lí gồm 60 phần trăm trắc nghiệm và 40 phần trăm tự luận. Về Lịch sử, mình tập trung trọn Chương 3 gồm 4 nền văn minh cổ đại: Ai Cập và Lưỡng Hà, Ấn Độ, Trung Quốc, Hy Lạp và La Mã. Về Địa lí, mình nắm thật chắc 2 chuyển động của Trái Đất: tự quay quanh trục 24 giờ và quay quanh Mặt Trời 365 ngày 6 giờ. Khải đi lần lượt 7 chặng trên Cây Tri Thức bên trái, chốt xong phòng thi thử 20 câu là ngày mai tự tin đạt điểm 10 nhé!');
+      };
+
+      window.speakHistorySummary = function () {
+        startTTS('hk1-his-sum', '🔊 Tóm tắt nhanh Lịch sử HK1', 'Tóm tắt 4 nền văn minh cổ đại. Một là Ai Cập gắn với sông Nin, Lưỡng Hà gắn với sông Ti-gơ-rơ và Ơ-phơ-rát. Hai là Ấn Độ gắn với sông Ấn và sông Hằng, xã hội chia đẳng cấp Vác-na, có chữ Phạn, sử thi Ma-ha-bha-ra-ta, Ra-ma-y-a-na, Hin-du giáo, Phật giáo và đặc biệt sáng tạo hệ chữ số có số 0. Ba là Trung Quốc gắn với Hoàng Hà và Trường Giang, ba triều đại đầu là Hạ, Thương, Chu; chữ giáp cốt, Kinh Thi, Sở Từ, Nho giáo của Khổng Tử, Đạo giáo của Lão Tử và 4 phát minh giấy, kĩ thuật in, la bàn, thuốc súng. Bốn là Hy Lạp và La Mã bên Địa Trung Hải với chữ cái La-tinh, số La Mã, đền Pác-tê-nông và đấu trường Cô-li-dê.');
+      };
+
+      window.speakGeoSummary = function () {
+        startTTS('hk1-geo-sum', '🔊 Tóm tắt nhanh Địa lí HK1', 'Tóm tắt hai chuyển động của Trái Đất. Thứ nhất, tự quay quanh trục từ Tây sang Đông, trục nghiêng 66 độ 33 phút trên mặt phẳng quỹ đạo, hết 23 giờ 56 phút 4 giây, xấp xỉ 24 giờ. Ba hệ quả là ngày và đêm luân phiên, 24 khu vực giờ với Việt Nam múi cộng 7, và lực Cô-ri-ô-lít làm lệch bên phải ở bán cầu Bắc, bên trái ở bán cầu Nam. Thứ hai, quay quanh Mặt Trời theo quỹ đạo hình elip gần tròn từ Tây sang Đông hết 365 ngày 6 giờ, năm nhuận 366 ngày, trục luôn nghiêng và không đổi hướng, tạo ra mùa trái ngược giữa hai bán cầu và ngày đêm dài ngắn theo mùa.');
+      };
+
+      /* =========================================================================
+       * INIT
+       * ========================================================================= */
+      renderPrinciples();
+      selectCivOverview(0);
+      renderTransferChecks();
+      renderCivMatrix();
+      selectVarna(0);
+      renderPracticeMcq('his');
+      renderPracticeTf('his');
+      renderCloze('his');
+      setCoriolisHemi('N');
+      updateHk1Gmt();
+      setSolstice('jun');
+      renderPracticeMcq('geo');
+      renderPracticeTf('geo');
+      renderCloze('geo');
+      renderEssays();
+      renderMockExam();
+      renderChecklist();
+      updateHeaderStats();
+
+      var initHash = (window.location.hash || '#tong-quan').replace('#', '');
+      showHk1Stage(initHash, false);
+    })();
+  </script>
+</body>
+</html>

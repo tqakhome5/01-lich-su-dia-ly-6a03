@@ -12,6 +12,7 @@
 1. **Tra cứu Sản phẩm Đầu ra (HTML/Bản đồ/Chuyên đề) & Bản đồ tọa độ dòng (Code Map):** Xem ngay bảng **DANH MỤC SẢN PHẨM ĐẦU RA & CODE MAP** bên dưới để biết bài nào đã làm và vị trí từng vùng code trong file lớn.
 2. **Tra nội dung chữ SGK (Đầu vào):** Mở file `.md` tương ứng theo bảng Mục lục SGK bên dưới (không đọc file PDF gốc).
 3. **Tra lại đúng trang gốc & hình ảnh/bản đồ/lược đồ:** Mỗi file `.md` có gắn mốc `<!-- page: PDF XXX | SGK YY | img: ... -->` ở đầu mỗi trang và link trực tiếp tới ảnh `pages/page-XXX.jpg` (`Trang PDF = Trang SGK + 2`).
+4. **Tra kho Đề cương ôn tập đa đợt cục bộ (không đẩy Public):** Mở `04-on-tap-de-cuong/README.md` (chặn trong `.gitignore`).
 
 ---
 
@@ -34,6 +35,7 @@
 | 5 | [on-tap-chuong-2-trai-dat-vu-tru.html](on-tap-chuong-2-trai-dat-vu-tru.html) | Bài ôn tập trực quan Atlas v3.0 (`804 dòng` · 100% SVG) | **Địa lí — Chương 2** (Bài 6 → Bài 9, tr. 115–127) | Điều hướng từng bài `#b6..#b9`, `#quiz`, `#all` qua Cây Tri Thức dọc + Bottom Pager (0 sticky nav ngang) + 8 hành tinh, giờ GMT, Cô-ri-ô-lít, la bàn 360° + Quiz 10 câu nối `SubjectProgress`. | Cầu nối sang [giai-ma-bon-mua-gan-xa-mat-troi.html](giai-ma-bon-mua-gan-xa-mat-troi.html) |
 | 6 | [giai-ma-kinh-vi-do-mui-gio-3d.html](giai-ma-kinh-vi-do-mui-gio-3d.html) | Bài giảng 3D tương tác (`1.833 dòng` · `128.7 KB`) | **Địa lí — Chương 1** (Bài 1–5) &amp; **Chương 2** (Bài 7 — 24 Múi giờ) | Nguyên lý gốc 1 câu + **2 Quả Địa Cầu 3D** (6 chế độ khái niệm + 17 thành phố giờ thật) + Thước 24 Múi giờ GMT + Google Maps + **Quiz 17 câu** nối `SubjectProgress` + Sidebar tự thu gọn nhường sân khấu 3D. | Cầu nối 2 chiều với [on-tap-chuong-1-ban-do.html](on-tap-chuong-1-ban-do.html) |
 | 7 | [ban-do-lich-su-lop-6.html](ban-do-lich-su-lop-6.html) | Dashboard tổng hợp Atlas v3.0 (`1.244 dòng` · Terracotta) | Toàn bộ **Phần Lịch sử** (5 Chương, 20 Bài, SGK tr. 7–94) | Điều hướng 100% qua Cây Tri Thức dọc (`#tong-quan`, `#ch-1..#ch-5` full-width kèm bài học TTS, `#quy-luat`, `#so-sanh`, `#bay-thi`, `#quiz`, `#tra-cuu-20-bai`), 0 thanh tab ngang + Trục 12 mốc vàng + Quiz 15 câu nối `SubjectProgress`. | Cầu nối Sử ↔ Địa với [ban-do-dia-li-lop-6.html](ban-do-dia-li-lop-6.html) |
+| 8 | [on-tap-hk1.html](on-tap-hk1.html) | Chuyên đề Ôn thi Học kì I Atlas v3.1 (7 chặng) | **Lịch sử Ch.3** (Bài 7–10) &amp; **Địa lí Ch.2** (Bài 6–8) | Lộ trình 7 chặng Single-Tree (`#tong-quan`, `#su-he-thong`, `#su-luyen-tap`, `#dia-he-thong`, `#dia-luyen-tap`, `#tu-luan`, `#thi-thu`): 4 Nguyên lý gốc, Ma trận 4 văn minh che ô Active Recall, Mô phỏng SVG Cô-ri-ô-lít/GMT &amp; 22/6–22/12, trọn bộ Trắc nghiệm/Đúng–Sai/Điền khuyết tương tác, 8 câu Tự luận có TTS &amp; Phòng Thi Thử 20 câu chấm thang 10 + làm lại câu sai nối `SubjectProgress`. | Nhánh `core` đầu Cây Tri Thức (`assets/atlas-data.js`) &amp; nổi bật trên [index.html](index.html) |
 
 ### Bản đồ Tọa độ Vùng (Code Map) — `ban-do-dia-li-lop-6.html` (`1.860 dòng` · Atlas v3.0 · 100% SVG, 0 Base64)
 *(Dùng để nhảy thẳng tới đúng dòng bằng `read_file(StartLine, EndLine)` mà không cần đọc toàn bộ file)*

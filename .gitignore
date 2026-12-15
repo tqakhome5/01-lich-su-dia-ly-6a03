@@ -8,6 +8,9 @@ pages/
 02-dia-ly/
 03-phu-luc/
 
+# Không đẩy kho đề cương trường & bài viết tay cá nhân lên kho Public
+04-on-tap-de-cuong/
+
 # File tạm của hệ điều hành / công cụ
 .DS_Store
 Thumbs.db
