@@ -448,9 +448,10 @@
   }
 
   /* =========================================================================
-   * 4. LƯU TIẾN ĐỘ XUYÊN TRANG (SubjectProgress — sgk-to-web v2.2)
+   * 4. LƯU TIẾN ĐỘ XUYÊN TRANG (SubjectProgress — sgk-to-web v3.1)
+   *    Lưu bền vững: sao ⭐, điểm thi, dấu ✓ từng lá Cây Tri Thức & vị trí Học tiếp.
    * ========================================================================= */
-  var PROG_KEY = 'lsdl6_progress_v1';
+  var PROG_KEY = window.SUBJECT_PROGRESS_KEY || 'lsdl6_progress_v1';
 
   function readProgress() {
     try {
@@ -462,11 +463,13 @@
           parsed.hk1Principles = parsed.hk1Principles || {};
           parsed.hk1Tasks = parsed.hk1Tasks || {};
           parsed.exams = parsed.exams || {};
+          parsed.visitedNodes = parsed.visitedNodes || {};
+          parsed.lastVisited = parsed.lastVisited || null;
           return parsed;
         }
       }
     } catch (e) {}
-    return { lessons: {}, hk1Principles: {}, hk1Tasks: {}, exams: {} };
+    return { lessons: {}, hk1Principles: {}, hk1Tasks: {}, exams: {}, visitedNodes: {}, lastVisited: null };
   }
 
   function writeProgress(data) {
@@ -508,6 +511,31 @@
       else data.hk1Tasks[taskId] = true;
       return writeProgress(data);
     },
+    markNodeVisited: function (nodeKey) {
+      if (!nodeKey) return null;
+      var data = readProgress();
+      data.visitedNodes[nodeKey] = true;
+      return writeProgress(data);
+    },
+    getVisitedNodes: function () {
+      var data = readProgress();
+      return data.visitedNodes || {};
+    },
+    saveLastVisited: function (entry) {
+      if (!entry || !entry.href) return null;
+      var data = readProgress();
+      data.lastVisited = {
+        href: entry.href,
+        title: entry.title || '',
+        path: entry.path || '',
+        ts: Date.now()
+      };
+      return writeProgress(data);
+    },
+    getLastVisited: function () {
+      var data = readProgress();
+      return data.lastVisited || null;
+    },
     saveExamScore: function (examId, score10) {
       var data = readProgress();
       var val = Math.round(Math.max(0, Math.min(10, Number(score10) || 0)) * 10) / 10;
@@ -534,12 +562,14 @@
       return {
         totalStars: totalStars,
         lessonsDone: Object.keys(data.lessons).length,
+        visitedCount: Object.keys(data.visitedNodes || {}).length,
         hk1Principles: Object.keys(data.hk1Principles).length,
         hk1Tasks: Object.keys(data.hk1Tasks).length,
         examsDone: examKeys.length,
         bestExamScore: bestOverall,
         lichsuBest: data.exams.lichsu ? data.exams.lichsu.best : null,
-        diacau3dBest: data.exams.diacau3d ? data.exams.diacau3d.best : null
+        diacau3dBest: data.exams.diacau3d ? data.exams.diacau3d.best : null,
+        lastVisited: data.lastVisited || null
       };
     }
   };

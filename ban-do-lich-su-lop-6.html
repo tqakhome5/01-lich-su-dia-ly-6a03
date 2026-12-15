@@ -745,6 +745,10 @@
 
     // ==================== ATLAS v3.0 UNIFIED ROUTING ====================
     const visitedHistoryChapters = new Set();
+    if (window.SubjectProgress && window.SubjectProgress.getVisitedNodes) {
+      const savedNodes = window.SubjectProgress.getVisitedNodes();
+      [1, 2, 3, 4, 5].forEach(n => { if (savedNodes['his-ch-' + n]) visitedHistoryChapters.add(n); });
+    }
 
     function applyHistoryRoute(rawHash) {
       const h = (rawHash || '#tong-quan').trim();
@@ -1239,6 +1243,7 @@
     }
     applyHistoryRoute(window.location.hash || '#tong-quan');
   </script>
+  <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
 </body>
 </html>

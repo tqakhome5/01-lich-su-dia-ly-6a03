@@ -1,4 +1,4 @@
-# QUY TẮC TỐI ƯU TRA CỨU, SƯ PHẠM 9 LUẬT THÉP & ATLAS v3.0 — DỰ ÁN LỊCH SỬ & ĐỊA LÍ 6
+# QUY TẮC TỐI ƯU TRA CỨU, SƯ PHẠM 9 LUẬT THÉP & ATLAS v3.1 — DỰ ÁN LỊCH SỬ & ĐỊA LÍ 6
 
 Tài liệu này được nạp tự động cho mọi Model. Mọi yêu cầu trong workspace này **BẮT BUỘC** tuân thủ Hiến Pháp Toàn Cục `hoc-lieu-6a03`, Global Skill `sgk-to-web` và quy trình tra cứu nhanh (Fast-Path) dưới đây.
 
@@ -8,10 +8,11 @@ Tài liệu này được nạp tự động cho mọi Model. Mọi yêu cầu t
 
 - **Sổ cái trung tâm (Đầu vào & Đầu ra):** [INDEX.md](INDEX.md)
   - Chứa toàn bộ **Mục lục SGK** (ánh xạ từng Chương/Bài sang file `.md`, số trang SGK, số trang PDF) **VÀ** **Danh mục Sản phẩm Đầu ra + Bản đồ tọa độ code (Code Map)**.
-- **Hạ tầng Web chuẩn Atlas v3.0 (Warm Interactive Lab + Cây Tri Thức Hợp Nhất Một Trục):**
-  - `assets/theme-warm-lab.css` — Hệ giao diện *Warm Interactive Lab* (Light `#F6F8F9` / Dark `#0E1318`, Sidebar `#F3F5F7` / `#11171F`) + 2 màu phân môn điềm đạm chuẩn WCAG AA (**🏺 Lịch sử Terracotta** `#9A3412` / `#FB923C`; **🌍 Địa lí Deep Ocean** `#0369A1` / `#38BDF8`) + style Cây đệ quy 4 tầng, Bottom Pager, Mobile Node Bar & Smart Search v3.0.
-  - `assets/common.js` — Dark Mode (`dialy6_theme`), TTS Tiếng Việt phân đoạn (`startTTS` + `#ttsBar`), `copyShareLink()` và **`window.SubjectProgress`** lưu sao ⭐ / điểm thi xuyên trang.
-  - `assets/atlas-nav.js` — Động cơ **Atlas v3.0** (*Single-Tree Vertical Navigation `100vh`, Cây đệ quy 4 tầng tới từng Chương/Bài, Breadcrumb 4 tầng sống, Bottom Pager ← Trước / Tiếp theo → chống Pogo-Sticking, Mobile Node Bar, Smart Search `Ctrl K` lập chỉ mục đủ 40+ nút Cây & 51 bài SGK, Cầu nối liên môn & Ngăn chuyển nhanh 5 Môn lớp 6A03*).
+- **Hạ tầng Web chuẩn Atlas v3.1 (Docusaurus Data-Driven + Khan Academy Mastery):**
+  - `assets/theme-warm-lab.css` — Hệ giao diện *Warm Interactive Lab* + Typography `16px` / sàn `≥ 14px` + 2 màu phân môn chuẩn WCAG AA (**🏺 Terracotta** · **🌍 Deep Ocean**).
+  - `assets/common.js` — Dark Mode (`dialy6_theme`), TTS Tiếng Việt phân đoạn, `copyShareLink()`, và **`window.SubjectProgress`** v3.1 (sao ⭐, điểm thi, **dấu `✓` bền vững qua F5 (`markNodeVisited`) & nút Học tiếp (`saveLastVisited`)**).
+  - `assets/atlas-data.js` — Dữ liệu Cây Tri Thức 4 tầng & chỉ mục 51 bài SGK (chuẩn `sidebars.js` Docusaurus).
+  - `assets/atlas-nav.js` — Động cơ **Atlas v3.1 dùng chung 5 môn 6A03** (*Single-Tree `100vh`, Accordion `autoCollapseCategories`, Breadcrumb 4 tầng sống, Bottom Pager, Mobile Node Bar, Trí nhớ `✓` bền vững, Smart Search `Ctrl K` & Ngăn 5 Môn lớp 6A03*).
 - **Dữ liệu Đầu vào (SGK đã chuẩn hóa 100% sang Markdown — tuyệt đối KHÔNG đẩy lên Public):**
   - `00-mo-dau/00-loi-noi-dau-huong-dan.md` (Trang SGK 1–6 | PDF 3–8)
   - `01-lich-su/chuong-1..5/` (20 bài học + 5 trang mở chương | Trang SGK 7–94 | PDF 9–96)

@@ -246,10 +246,19 @@
           <span class="lsdl-metric-sep hidden sm:inline-block" aria-hidden="true"></span>
           <span class="font-medium khtn-muted" id="homeDia3dBest">Quiz 3D Địa lí: chưa thi</span>
         </div>
-        <a id="homeNextStep" href="ban-do-lich-su-lop-6.html#tab-5" class="text-sm font-bold text-[var(--accent)] hover:underline">
+        <a id="homeNextStep" href="ban-do-lich-su-lop-6.html#quiz" class="text-sm font-bold text-[var(--accent)] hover:underline">
           Gợi ý bước tới: Thử sức 15 câu Quiz Lịch sử <span class="lsdl-arrow">→</span>
         </a>
       </div>
+
+      <!-- THẺ HỌC TIẾP TỪ CHỖ ĐANG DỪNG (Atlas v3.1 Persistent Mastery — chỉ hiện khi đã học >= 1 lá) -->
+      <a id="resumeStudyBanner" href="ban-do-dia-li-lop-6.html#tong-quan" class="hidden flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[var(--border)] border-l-[3px] border-l-[var(--accent)] bg-[var(--accent-soft)] hover:bg-[var(--surface-soft)] transition-colors no-underline">
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-[var(--accent)]" id="resumeStudyPath">▶️ Học tiếp từ chỗ đang dừng</div>
+          <div class="text-base font-extrabold text-[var(--ink)] truncate" id="resumeStudyTitle">Tiếp tục bài học gần nhất</div>
+        </div>
+        <span class="text-sm font-bold text-[var(--accent)] shrink-0">Mở học tiếp <span class="lsdl-arrow">→</span></span>
+      </a>
     </section>
 
     <!-- BẢN ĐỒ TỔNG MINDMAP SVG SỬ ↔ ĐỊA (DESKTOP NGANG + MOBILE DỌC) -->
@@ -541,6 +550,7 @@
   </footer>
 
   <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
   <script>
     (function renderHomeProgress() {
@@ -550,6 +560,16 @@
       var lsEl = document.getElementById('homeLichSuBest');
       var d3El = document.getElementById('homeDia3dBest');
       var nextEl = document.getElementById('homeNextStep');
+      var resumeEl = document.getElementById('resumeStudyBanner');
+      var resumePath = document.getElementById('resumeStudyPath');
+      var resumeTitle = document.getElementById('resumeStudyTitle');
+
+      if (resumeEl && s.lastVisited && s.lastVisited.href && s.lastVisited.href !== 'index.html') {
+        resumeEl.href = s.lastVisited.href;
+        if (resumePath) resumePath.textContent = '▶️ Học tiếp' + (s.lastVisited.path ? (' · ' + s.lastVisited.path) : ' từ chỗ đang dừng');
+        if (resumeTitle) resumeTitle.textContent = s.lastVisited.title || 'Tiếp tục bài học gần nhất';
+        resumeEl.classList.remove('hidden');
+      }
 
       if (starsEl) starsEl.textContent = '⭐ ' + (s.totalStars || 0) + ' sao';
       if (lsEl) lsEl.textContent = s.lichsuBest !== null ? ('Quiz Lịch sử: ' + s.lichsuBest + '/10đ') : 'Quiz Lịch sử: chưa thi';
@@ -575,7 +595,7 @@
 
       if (nextEl) {
         if (s.lichsuBest === null) {
-          nextEl.href = 'ban-do-lich-su-lop-6.html#tab-5';
+          nextEl.href = 'ban-do-lich-su-lop-6.html#quiz';
           nextEl.innerHTML = 'Gợi ý bước tới: Thử sức 15 câu Quiz Lịch sử <span class="lsdl-arrow">→</span>';
         } else if (s.diacau3dBest === null) {
           nextEl.href = 'giai-ma-kinh-vi-do-mui-gio-3d.html';

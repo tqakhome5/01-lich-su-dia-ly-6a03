@@ -754,6 +754,7 @@
 
   <script src="assets/geo-svg-library.js"></script>
   <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
   <script>
     // ==================== EMBEDDED TEXTBOOK IMAGES (BASE64) ====================
@@ -1606,8 +1607,17 @@
 
     // ==================== SEARCH LISTENER & PROGRESS ====================
     const visitedGeoChapters = new Set();
+    if (window.SubjectProgress && window.SubjectProgress.getVisitedNodes) {
+      const savedNodes = window.SubjectProgress.getVisitedNodes();
+      [1, 2, 3, 4, 5, 6, 7].forEach(n => { if (savedNodes['geo-ch-' + n]) visitedGeoChapters.add(n); });
+    }
     function trackGeoProgress(chId) {
-      if (chId) visitedGeoChapters.add(chId);
+      if (chId) {
+        visitedGeoChapters.add(chId);
+        if (window.SubjectProgress && window.SubjectProgress.markNodeVisited) {
+          window.SubjectProgress.markNodeVisited('geo-ch-' + chId);
+        }
+      }
       const stars = Math.min(5, Math.ceil((visitedGeoChapters.size / 7) * 5));
       if (window.SubjectProgress && visitedGeoChapters.size > 0) {
         window.SubjectProgress.saveLessonStars('diali-tong', stars, 5);
@@ -1848,10 +1858,12 @@
     updateFilterPills();
     renderLessonsTable();
     applyGeoRoute(window.location.hash || '#tong-quan');
-    if (window.SubjectProgress) {
+    if (visitedGeoChapters.size > 0) {
+      trackGeoProgress(null);
+    } else if (window.SubjectProgress) {
       const rec = window.SubjectProgress.getLessonStars('diali-tong');
       const tag = document.getElementById('dialiProgressTag');
-      if (rec && rec.stars > 0 && tag && visitedGeoChapters.size === 0) {
+      if (rec && rec.stars > 0 && tag) {
         tag.textContent = `⭐ Kỉ lục khám phá: ${rec.stars}/5 sao`;
       }
     }
