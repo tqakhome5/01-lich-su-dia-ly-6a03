@@ -18,7 +18,7 @@ Tài liệu này được nạp tự động cho mọi Model. Mọi yêu cầu t
   - `01-lich-su/chuong-1..5/` (20 bài học + 5 trang mở chương | Trang SGK 7–94 | PDF 9–96)
   - `02-dia-ly/bai-00-mo-dau.md` & `02-dia-ly/chuong-1..7/` (30 bài học + 7 trang mở chương | Trang SGK 95–189 | PDF 97–191)
   - `03-phu-luc/bang-tra-cuu-thuat-ngu.md` & `bang-phien-am.md` (Trang SGK 190–199 | PDF 192–201)
-- **Kho Đề cương & Tài liệu ôn tập đa đợt (cục bộ — tuyệt đối KHÔNG đẩy lên Public):** `04-on-tap-de-cuong/README.md` (`<nam-hoc>/<ky-thi>/{raw/, text/, TONG-HOP-*.md}`).
+- **Kho Đề cương & Tài liệu ôn tập đa đợt (cục bộ — tuyệt đối KHÔNG đẩy lên Public):** `04-on-tap-de-cuong/README.md` (`<nam-hoc>/<ky-thi>/{raw/, text/, TONG-HOP-*.md}`, đặt tên 1–1 `dot-XX-<phan-mon>-<loai>.<ext>`, đã nhập Đợt 1 HK1 2026–2027 cho cả Lịch sử & Địa lí và xuất bản web tại `on-tap-hk1.html`).
 - **Kho ảnh trang gốc SGK:** `pages/page-001.jpg` → `pages/page-203.jpg` (`Trang PDF = Trang SGK + 2`).
 - **File PDF gốc:** `06-sgk-lich-su-va-dia-li-6.pdf` *(Chỉ lưu trữ, KHÔNG dùng để đọc khi xử lý tác vụ)*.
 
@@ -27,7 +27,7 @@ Tài liệu này được nạp tự động cho mọi Model. Mọi yêu cầu t
 ## 2. Hiến Chương 9 Luật Thép Nghiệm Thu & Sư Phạm Lớp 6 (Bắt buộc 100%)
 
 - **Đối tượng phục vụ duy nhất:** Học sinh lớp 6 (**Khải · sinh năm 2015 · 11 tuổi · Lớp 6A03 · Trường Ngôi Sao Hoàng Mai**) và bạn bè cùng lớp. Giọng văn đồng hành gần gũi (*"Khải thử..." / "mình / các bạn"*), cấm giọng *"Cẩm nang Phụ huynh"*, *"nhà bác học"* hay xưng *"Anh"*.
-- **Luật #0 (Atlas v2.2):** Mọi trang HTML bắt buộc dùng `<body class="khtn-page" data-subject="lich-su|dia-li|tong-quan">`, `<header class="khtn-header">` 1 dòng gọn gàng (`.khtn-header-inner` + `.khtn-header-actions`), và nhúng `assets/theme-warm-lab.css` + `assets/common.js` + `assets/atlas-nav.js`.
+- **Luật #0 (Atlas v3.1):** Mọi trang HTML bắt buộc dùng `<body class="khtn-page" data-subject="lich-su|dia-li|tong-quan">`, `<header class="khtn-header">` 1 dòng gọn gàng (`.khtn-header-inner` + `.khtn-header-actions`), và nhúng `assets/theme-warm-lab.css` + `assets/common.js` + `assets/atlas-data.js` + `assets/atlas-nav.js`.
 - **Luật #1 (Nguyên lý gốc đi đầu):** Mọi bài giảng / chuyên đề phải có hộp **🔑 Nguyên lý gốc 1 câu** ngay đầu trang + ví dụ đời thường dễ suy luận.
 - **Luật #2 (Typography Đẳng Cấp Thế Giới tuổi 11):** Nội dung đọc chính (`<p>`, `<li>`, `<td>`, Quiz, mẹo nhớ, bẫy đề) bắt buộc **`16px` (`1rem`, `text-base`, `line-height: 1.65–1.7`)**, nhãn phụ / nút bấm sàn tuyệt đối **`≥ 14px` (`text-sm`)**, nút chạm `≥ 44px`. **CẤM** chữ `< 13.5px` (`text-xs`, `text-[8px..13px]`) ở **CẢ HTML tĩnh trong `<main>` LẪN HTML render động trong `<script>`** (trừ nhãn bên trong `<svg>`).
 - **Luật #3–#5 (Visual-First + 1 Màn hình = 1 Nhiệm vụ + Transfer Check):** Tối đa `≤ 45 chữ/thẻ`; mọi mô phỏng phải tương tác thật; có câu **Kiểm chứng Hiểu lõi** đổi bối cảnh ngoài SGK.
@@ -44,5 +44,5 @@ Tài liệu này được nạp tự động cho mọi Model. Mọi yêu cầu t
 4. **Cổng 3 (Bảo vệ bản quyền & Xuất bản GitHub Pages):**
    - **Kho GitHub (Public):** `https://github.com/tqakhome5/01-lich-su-dia-ly-6a03`
    - **Link Web GitHub Pages:** `https://tqakhome5.github.io/01-lich-su-dia-ly-6a03/`
-   - Kiểm tra `git status --short` xác nhận tuyệt đối không đẩy `.pdf`, `pages/`, kho `.md` SGK hay `.agent-state/`.
-   - Luôn tạo GitHub Issue → cập nhật `INDEX.md`, `index.html`, `assets/atlas-nav.js` → `git commit -m "... (closes #<số>)"` → `git push` → bình luận link nghiệm thu vào Issue.
+   - Kiểm tra `git status --short` xác nhận tuyệt đối không đẩy `.pdf`, `pages/`, kho `.md` SGK, `04-on-tap-de-cuong/` hay `.agent-state/`.
+   - Luôn tạo GitHub Issue → cập nhật `INDEX.md`, `index.html`, `assets/atlas-data.js` → `git commit -m "... (closes #<số>)"` → `git push` → bình luận link nghiệm thu vào Issue.
