@@ -45,7 +45,7 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
     <!-- MASTHEAD GỌN + NGUYÊN LÝ GỐC CHƯƠNG 1 -->
-    <section class="khtn-masthead space-y-3">
+    <section id="c1Masthead" class="khtn-masthead space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-sm font-extrabold text-[var(--sub-dia-li)]">🗺️ ĐỊA LÍ 6 · CHƯƠNG 1 · BÀI 1 → BÀI 5 (SGK TR. 101–114)</span>
         <span id="c1StarTag" class="khtn-star-pill">⭐ Làm Quiz 10 câu để kiếm sao</span>
@@ -59,19 +59,6 @@
         </p>
       </div>
     </section>
-
-    <!-- STICKY LESSON FILTER / NAVIGATION BAR -->
-    <nav class="sticky top-[52px] z-30 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm">
-      <div class="px-3 py-2 flex items-center gap-1.5 overflow-x-auto custom-scroll">
-        <button onclick="filterSection('all')" id="navBtn-all" class="nav-pill flex-shrink-0 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-extrabold cursor-pointer transition-colors">📚 Xem tất cả</button>
-        <button onclick="filterSection('b1')" id="navBtn-b1" class="nav-pill flex-shrink-0 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-bold cursor-pointer transition-colors">🌐 Bài 1: Kinh–Vĩ tuyến</button>
-        <button onclick="filterSection('b2')" id="navBtn-b2" class="nav-pill flex-shrink-0 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-bold cursor-pointer transition-colors">🧭 Bài 2: Lưới &amp; 8 Hướng</button>
-        <button onclick="filterSection('b3')" id="navBtn-b3" class="nav-pill flex-shrink-0 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-bold cursor-pointer transition-colors">📏 Bài 3: Tỉ lệ bản đồ</button>
-        <button onclick="filterSection('b4')" id="navBtn-b4" class="nav-pill flex-shrink-0 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-bold cursor-pointer transition-colors">🗺️ Bài 4: Kí hiệu</button>
-        <button onclick="filterSection('b5')" id="navBtn-b5" class="nav-pill flex-shrink-0 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-bold cursor-pointer transition-colors">🧠 Bài 5: Lược đồ trí nhớ</button>
-        <button onclick="filterSection('quiz')" id="navBtn-quiz" class="nav-pill flex-shrink-0 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-bold cursor-pointer transition-colors">🏆 Trắc nghiệm (10 câu)</button>
-      </div>
-    </nav>
 
     <!-- ==================== BÀI 1: HỆ THỐNG KINH, VĨ TUYẾN & TOẠ ĐỘ ĐỊA LÍ ==================== -->
     <section id="sec-b1" class="lesson-sec rounded-3xl bg-white dark:bg-slate-900 border-2 border-blue-200 dark:border-blue-800/70 shadow-xl overflow-hidden animate-fade-up">
@@ -751,21 +738,25 @@
     // Gắn toàn bộ sơ đồ vector SVG (0 byte Base64)
     if (window.mountGeoSvgs) window.mountGeoSvgs();
 
-    // ==================== SECTION FILTER ====================
-    function filterSection(sec) {
-      ['all', 'b1', 'b2', 'b3', 'b4', 'b5', 'quiz'].forEach(k => {
-        const btn = document.getElementById(`navBtn-${k}`);
-        if (btn) {
-          btn.className = k === sec
-            ? 'nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl text-base font-extrabold cursor-pointer transition bg-blue-600 text-white shadow'
-            : 'nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl text-base font-bold cursor-pointer transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
-        }
-      });
+    // ==================== ATLAS v3.0 SECTION ROUTING ====================
+    function filterSection(sec, syncAtlas) {
+      const valid = ['all', 'b1', 'b2', 'b3', 'b4', 'b5', 'quiz'];
+      const target = valid.includes(sec) ? sec : 'b1';
       ['b1', 'b2', 'b3', 'b4', 'b5', 'quiz'].forEach(k => {
         const el = document.getElementById(`sec-${k}`);
-        if (el) el.classList.toggle('hidden', sec !== 'all' && sec !== k);
+        if (el) el.classList.toggle('hidden', target !== 'all' && target !== k);
       });
+      const mh = document.getElementById('c1Masthead');
+      if (mh) mh.classList.toggle('hidden', target !== 'b1' && target !== 'all');
+      if (syncAtlas && window.SubjectAtlas && window.SubjectAtlas.setRoute) {
+        window.SubjectAtlas.setRoute('#' + target, { scrollTop: true });
+      }
     }
+
+    window.onAtlasRoute = function (hash) {
+      const key = (hash || '#b1').replace('#', '');
+      filterSection(key, false);
+    };
 
     // ==================== BÀI 1: COORDINATE SIMULATOR ====================
     const COORD_POINTS = {
@@ -1104,7 +1095,8 @@
       if (rec && rec.stars > 0 && tag) tag.textContent = `⭐ Kỉ lục Chương 1: ${rec.stars}/5 sao`;
     }
 
-    filterSection('all');
+    const initSecC1 = (window.location.hash || '#b1').replace('#', '');
+    filterSection(initSecC1, false);
     selectCoordPoint('hn');
     selectFlight('bangkok');
     updateScaleCalc();

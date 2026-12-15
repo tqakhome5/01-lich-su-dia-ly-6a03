@@ -67,8 +67,8 @@
   <!-- MAIN CONTENT -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 w-full space-y-6">
 
-    <!-- MASTHEAD GỌN + NGUYÊN LÝ GỐC -->
-    <section class="khtn-masthead space-y-4">
+    <!-- MASTHEAD GỌN + NGUYÊN LÝ GỐC (Hiện đầy đủ ở #tong-quan) -->
+    <section id="historyMasthead" class="khtn-masthead space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-sm font-extrabold text-[var(--sub-lich-su)]">🏺 PHẦN LỊCH SỬ 6 · 5 CHƯƠNG · 20 BÀI (KNTT)</span>
         <span class="text-sm font-bold khtn-muted" id="lichsuProgressTag">Mục tiêu: Nắm quy luật &amp; Chinh phục 15 câu Quiz</span>
@@ -81,43 +81,32 @@
           🔑 Nguyên lý gốc: Không học vẹt ngày tháng! Mọi sự kiện Lịch sử đều đi theo 1 chuỗi nhân–quả: <strong>Điều kiện Địa lí (sông lớn, biển, đất màu mỡ) → Đời sống &amp; Công cụ → Nhà nước &amp; Văn minh → Đấu tranh giữ độc lập</strong>.
         </p>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button onclick="switchTab(1); selectChapter(1)" type="button" class="khtn-cta-subtle min-h-[44px]">Ch.1: Học sử &amp; Thời gian</button>
-        <button onclick="switchTab(1); selectChapter(2)" type="button" class="khtn-cta-subtle min-h-[44px]">Ch.2: Xã hội nguyên thuỷ</button>
-        <button onclick="switchTab(1); selectChapter(3)" type="button" class="khtn-cta-subtle min-h-[44px]">Ch.3: 4 nền văn minh cổ đại</button>
-        <button onclick="switchTab(1); selectChapter(4)" type="button" class="khtn-cta-subtle min-h-[44px]">Ch.4: Đông Nam Á cổ</button>
-        <button onclick="switchTab(1); selectChapter(5)" type="button" class="khtn-cta-subtle min-h-[44px]">Ch.5: Việt Nam đến 938</button>
-      </div>
     </section>
 
-    <!-- STICKY TAB NAV -->
-    <nav class="sticky top-[52px] z-30 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm">
-      <div class="px-3 py-2 flex items-center gap-2 overflow-x-auto">
-        <button id="tabBtn-1" onclick="switchTab(1)" type="button" class="tab-btn tab-btn-active shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-extrabold cursor-pointer transition-colors">🗺️ 1. Bản đồ 5 Chương &amp; Thời gian</button>
-        <button id="tabBtn-2" onclick="switchTab(2)" type="button" class="tab-btn shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">⚙️ 2. 6 Quy luật &amp; Sự thật</button>
-        <button id="tabBtn-3" onclick="switchTab(3)" type="button" class="tab-btn shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">📊 3. Ma trận So sánh</button>
-        <button id="tabBtn-4" onclick="switchTab(4)" type="button" class="tab-btn shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">🪤 4. Top 10 Bẫy đề thi</button>
-        <button id="tabBtn-5" onclick="switchTab(5)" type="button" class="tab-btn shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">🏆 5. Bí kíp 10đ &amp; Quiz 15 câu</button>
-        <button id="tabBtn-6" onclick="switchTab(6)" type="button" class="tab-btn shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">📚 6. Tra cứu 20 Bài</button>
+    <!-- ==================== CHẾ ĐỘ CHI TIẾT 1 CHƯƠNG LỊCH SỬ (#ch-1..#ch-5) ==================== -->
+    <section id="historyChapterFocusPanel" class="hidden animate-fade-up space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="openHistoryRoute('#tong-quan')" class="khtn-cta-subtle min-h-[44px]">
+          ← Xem lại Sơ đồ 5 Chương &amp; 12 Mốc vàng
+        </button>
+        <span class="khtn-star-pill" id="historyChapterHint">🏺 Chọn từng chương trên Cây Tri Thức để học sâu</span>
       </div>
-    </nav>
+      <div id="chapterDetail" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm"></div>
+    </section>
 
-    <!-- ==================== TAB 1: BẢN ĐỒ 5 CHƯƠNG & THỜI GIAN ==================== -->
+    <!-- ==================== TAB 1: BẢN ĐỒ 5 CHƯƠNG & THỜI GIAN (#tong-quan) ==================== -->
     <section id="tabPanel-1" class="animate-fade-up space-y-8">
       <!-- 5-chapter interactive grid -->
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">🧭 Sơ đồ Dòng chảy 5 Chương Lịch sử 6</h2>
-            <p class="text-base text-slate-500 dark:text-slate-400">Bấm vào từng chương để xem mạch liên kết, kiến thức bắt buộc phải thuộc và chỗ hay nhầm nhất!</p>
+            <p class="text-base text-slate-500 dark:text-slate-400">Chọn bất kỳ chương nào bên Cây Tri Thức hoặc bấm vào thẻ dưới đây để mở trọn trang chi tiết chương đó!</p>
           </div>
           <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 text-sm font-extrabold">5 Chương • 20 Bài • SGK tr. 7–94</span>
         </div>
 
         <div id="chaptersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
-
-        <!-- Selected chapter detail -->
-        <div id="chapterDetail" class="mt-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-5"></div>
       </div>
 
       <!-- Interactive Timeline SVG -->
@@ -754,22 +743,66 @@
       { id: 20, ch: 5, name: 'Vương quốc Phù Nam', page: '91–94', star: '⭐⭐', kw: 'TK I – đầu TK VII (bị Chân Lạp chiếm), Nam Bộ (sông Cửu Long). Văn hoá & cảng thị Óc Eo (tiền vàng La Mã). Giỏi buôn bán biển, nhà sàn gỗ trên nước, tượng thần Vi-snu & Phật Sơn Thọ.' }
     ];
 
-    // ==================== TAB SWITCHING ====================
-    function switchTab(num) {
+    // ==================== ATLAS v3.0 UNIFIED ROUTING ====================
+    const visitedHistoryChapters = new Set();
+
+    function applyHistoryRoute(rawHash) {
+      const h = (rawHash || '#tong-quan').trim();
+      const masthead = document.getElementById('historyMasthead');
+      const chPanel = document.getElementById('historyChapterFocusPanel');
       [1, 2, 3, 4, 5, 6].forEach(i => {
         const panel = document.getElementById('tabPanel-' + i);
-        const btn = document.getElementById('tabBtn-' + i);
-        if (!panel || !btn) return;
-        if (i === num) {
-          panel.classList.remove('hidden');
-          btn.className = 'tab-btn tab-btn-active shrink-0 px-3.5 py-2 rounded-xl text-base font-extrabold cursor-pointer transition';
-        } else {
-          panel.classList.add('hidden');
-          btn.className = 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-base font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition';
-        }
+        if (panel) panel.classList.add('hidden');
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (chPanel) chPanel.classList.add('hidden');
+
+      if (/^#ch-([1-5])$/.test(h)) {
+        activeChapter = parseInt(h.replace('#ch-', ''), 10);
+        visitedHistoryChapters.add(activeChapter);
+        renderChaptersGrid();
+        renderChapterDetail();
+        if (masthead) masthead.classList.add('hidden');
+        if (chPanel) chPanel.classList.remove('hidden');
+        const hint = document.getElementById('historyChapterHint');
+        if (hint) hint.textContent = `🏺 Đã xem ${visitedHistoryChapters.size}/5 chương Lịch sử 6`;
+        if (window.SubjectAtlas && window.SubjectAtlas.setDoneKeys) {
+          window.SubjectAtlas.setDoneKeys(Array.from(visitedHistoryChapters).map(n => 'his-ch-' + n));
+        }
+        return;
+      }
+
+      const tabMap = {
+        '#tong-quan': 1, '#tab-1': 1,
+        '#quy-luat': 2, '#tab-2': 2,
+        '#so-sanh': 3, '#tab-3': 3,
+        '#bay-thi': 4, '#tab-4': 4,
+        '#quiz': 5, '#tab-5': 5,
+        '#tra-cuu-20-bai': 6, '#tab-6': 6
+      };
+      const targetTab = tabMap[h] || 1;
+      if (masthead) masthead.classList.toggle('hidden', targetTab !== 1);
+      const panel = document.getElementById('tabPanel-' + targetTab);
+      if (panel) panel.classList.remove('hidden');
     }
+
+    function openHistoryRoute(hash) {
+      applyHistoryRoute(hash);
+      if (window.SubjectAtlas && window.SubjectAtlas.setRoute) {
+        window.SubjectAtlas.setRoute(hash, { scrollTop: true });
+      } else {
+        window.location.hash = hash;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function switchTab(num) {
+      const map = { 1: '#tong-quan', 2: '#quy-luat', 3: '#so-sanh', 4: '#bay-thi', 5: '#quiz', 6: '#tra-cuu-20-bai' };
+      openHistoryRoute(map[num] || '#tong-quan');
+    }
+
+    window.onAtlasRoute = function (hash) {
+      applyHistoryRoute(hash);
+    };
 
     // ==================== TAB 1: CHAPTERS MAP ====================
     let activeChapter = 1;
@@ -790,50 +823,73 @@
             <span class="text-xl">${c.icon}</span>
           </div>
           <div class="font-extrabold text-base text-slate-900 dark:text-white leading-snug">${c.title}</div>
-          <div class="mt-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">${c.lessons}</div>
+          <div class="mt-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">${c.lessons} →</div>
         </button>
       `).join('');
-      renderChapterDetail();
     }
 
     function selectChapter(id) {
-      activeChapter = id;
-      renderChaptersGrid();
+      openHistoryRoute('#ch-' + id);
     }
 
     function renderChapterDetail() {
       const c = CHAPTERS.find(x => x.id === activeChapter);
       const box = document.getElementById('chapterDetail');
+      const chLessons = LESSONS.filter(l => l.ch === c.id);
+      const lessonsHtml = chLessons.map(l => `
+        <div class="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-extrabold text-amber-700 dark:text-amber-400 text-base">Bài ${l.id}:</span>
+              <span class="font-bold text-slate-900 dark:text-white text-base">${l.name}</span>
+              <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">(tr. ${l.page})</span>
+            </div>
+            <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">${l.kw}</p>
+          </div>
+          <button onclick="speakLesson(${l.id})" data-tts-id="ls-${l.id}" type="button"
+            class="tts-btn shrink-0 px-3 py-1.5 min-h-[40px] rounded-xl bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 text-sm font-bold cursor-pointer">
+            🔊 Nghe
+          </button>
+        </div>
+      `).join('');
+
       box.innerHTML = `
-        <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4 pb-4 border-b border-slate-200 dark:border-slate-800">
           <div>
             <span class="text-sm font-extrabold uppercase text-amber-600 dark:text-amber-400">${c.short} • ${c.lessons}</span>
-            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">${c.icon} ${c.title}</h3>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">${c.icon} ${c.title}</h2>
           </div>
           <button onclick="speakChapter(${c.id})" data-tts-id="ch-${c.id}" type="button"
-            class="tts-btn px-3 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold cursor-pointer transition">
+            class="tts-btn px-4 py-2 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold cursor-pointer transition">
             🔊 Nghe tóm tắt ${c.short}
           </button>
         </div>
-        <p class="text-base font-semibold text-slate-700 dark:text-slate-200 mb-4 leading-relaxed">💡 <strong>Ý cốt lõi 1 câu:</strong> ${c.core}</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-          <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3.5 text-base">
+        <p class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-4 p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 leading-relaxed">💡 <strong>Ý cốt lõi 1 câu:</strong> ${c.core}</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 text-base">
             <div class="font-extrabold text-indigo-600 dark:text-indigo-400 mb-1">🔗 Nối từ trước (Tiên quyết)</div>
-            <p class="text-slate-600 dark:text-slate-300">${c.prereq}</p>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${c.prereq}</p>
           </div>
-          <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3.5 text-base">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 text-base">
             <div class="font-extrabold text-emerald-600 dark:text-emerald-400 mb-1">➡️ Mở ra phía sau (Hệ quả)</div>
-            <p class="text-slate-600 dark:text-slate-300">${c.next}</p>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${c.next}</p>
           </div>
         </div>
-        <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-4 mb-3">
-          <div class="font-extrabold text-sm text-slate-900 dark:text-white mb-2">📌 Kiến thức bắt buộc phải nắm chắc:</div>
-          <ul class="space-y-1.5 text-base text-slate-700 dark:text-slate-300 list-disc pl-5">
-            ${c.mustKnow.map(item => `<li>${item}</li>`).join('')}
-          </ul>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+          <div class="lg:col-span-7 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 sm:p-5">
+            <div class="font-extrabold text-base text-slate-900 dark:text-white mb-2.5">📌 Kiến thức bắt buộc phải nắm chắc:</div>
+            <ul class="space-y-2 text-base text-slate-700 dark:text-slate-300 list-disc pl-5 leading-relaxed">
+              ${c.mustKnow.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="lg:col-span-5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 p-4 sm:p-5 text-base text-rose-900 dark:text-rose-200 leading-relaxed">
+            <div class="font-extrabold text-rose-800 dark:text-rose-300 mb-2">⚠️ Chỗ hay nhầm nhất trong đề thi:</div>
+            <p>${c.trap}</p>
+          </div>
         </div>
-        <div class="rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 p-3.5 text-base text-rose-900 dark:text-rose-200">
-          ⚠️ <strong>Chỗ hay nhầm nhất:</strong> ${c.trap}
+        <div class="space-y-2.5">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">📖 Các bài học trong ${c.short} (${chLessons.length} bài):</h3>
+          <div class="space-y-2.5">${lessonsHtml}</div>
         </div>
       `;
     }
@@ -1168,6 +1224,7 @@
 
     // ==================== INIT ====================
     renderChaptersGrid();
+    renderChapterDetail();
     renderTimeline();
     updateTimeCalc();
     renderRulesAndFacts();
@@ -1180,9 +1237,7 @@
       const tag = document.getElementById('lichsuProgressTag');
       if (bestLs && tag) tag.textContent = `🏆 Kỉ lục Quiz Lịch sử: ${bestLs.best} / 10đ`;
     }
-    if (/^#tab-[1-6]$/.test(window.location.hash)) {
-      switchTab(parseInt(window.location.hash.replace('#tab-', ''), 10));
-    }
+    applyHistoryRoute(window.location.hash || '#tong-quan');
   </script>
   <script src="assets/atlas-nav.js"></script>
 </body>

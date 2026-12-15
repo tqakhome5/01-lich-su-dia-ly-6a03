@@ -88,8 +88,8 @@
   <!-- MAIN CONTAINER -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-    <!-- MASTHEAD GỌN + NGUYÊN LÝ GỐC ĐỊA LÍ 6 -->
-    <section class="khtn-masthead space-y-4">
+    <!-- MASTHEAD GỌN + NGUYÊN LÝ GỐC ĐỊA LÍ 6 (Chỉ hiện đầy đủ ở #tong-quan) -->
+    <section id="geoMasthead" class="khtn-masthead space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-sm font-extrabold text-[var(--sub-dia-li)]">🌍 PHẦN ĐỊA LÍ 6 · 7 CHƯƠNG · 31 BÀI (KNTT)</span>
         <span id="dialiProgressTag" class="khtn-star-pill">⭐ Khám phá 7 chương để nhận sao</span>
@@ -102,89 +102,48 @@
           🔑 Nguyên lý gốc Địa lí 6: Thiên nhiên Trái Đất là 1 dây chuyền nhân–quả nối liền — <strong>Trái Đất nghiêng trục 23°27′</strong> quyết định <strong>Khí hậu &amp; 4 mùa</strong> → Khí hậu tạo ra <strong>Sông ngòi, Đất, Rừng</strong> → Tự nhiên định hình đời sống <strong>Con người</strong>!
         </p>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button onclick="selectChapterAndTab(1)" class="khtn-cta-subtle min-h-[44px]">Ch.1 Bản đồ</button>
-        <button onclick="selectChapterAndTab(2)" class="khtn-cta-subtle min-h-[44px]">Ch.2 Trái Đất</button>
-        <button onclick="selectChapterAndTab(3)" class="khtn-cta-subtle min-h-[44px]">Ch.3 Địa hình</button>
-        <button onclick="selectChapterAndTab(4)" class="khtn-cta-subtle min-h-[44px]">Ch.4 Khí hậu</button>
-        <button onclick="selectChapterAndTab(5)" class="khtn-cta-subtle min-h-[44px]">Ch.5 Nước</button>
-        <button onclick="selectChapterAndTab(6)" class="khtn-cta-subtle min-h-[44px]">Ch.6 Đất &amp; Sinh vật</button>
-        <button onclick="selectChapterAndTab(7)" class="khtn-cta-subtle min-h-[44px]">Ch.7 Con người</button>
-      </div>
     </section>
 
-    <!-- STICKY TAB NAVIGATION -->
-    <nav class="sticky top-[52px] z-30 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm">
-      <div class="px-3 py-2 flex items-center gap-2 overflow-x-auto custom-scroll">
-        <button id="tabBtn-1" onclick="switchTab(1)"
-          class="tab-btn flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-bold cursor-pointer">
-          <span>🗺️</span>
-          <span>1. Sơ đồ 7 Chương</span>
-        </button>
-        <button id="tabBtn-2" onclick="switchTab(2)"
-          class="tab-btn flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-bold cursor-pointer">
-          <span>📊</span>
-          <span>2. Độ khó &amp; 3 Điểm dễ nhầm</span>
-        </button>
-        <button id="tabBtn-3" onclick="switchTab(3)"
-          class="tab-btn flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-bold cursor-pointer">
-          <span>📚</span>
-          <span>3. Danh mục 31 Bài</span>
-        </button>
-        <button id="tabBtn-4" onclick="switchTab(4)"
-          class="tab-btn flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-bold cursor-pointer">
-          <span>🌟</span>
-          <span>4. Chí tuyến &amp; Vòng cực</span>
-        </button>
-        <button id="tabBtn-5" onclick="switchTab(5)"
-          class="tab-btn flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-bold cursor-pointer">
-          <span>🍂</span>
-          <span>5. 4 Mùa &amp; Ngày ngắn đêm dài</span>
-        </button>
-      </div>
-    </nav>
-
-    <!-- ==================== TAB 1 ==================== -->
-    <section id="tabPanel-1" class="animate-fade-up">
+    <!-- ==================== CHẾ ĐỘ 1: SƠ ĐỒ 4 TẦNG TỔNG QUAN (#tong-quan) ==================== -->
+    <section id="overviewPanel" class="animate-fade-up space-y-5">
       <!-- Instruction + Self-Explanatory Relation Legend -->
-      <div class="mb-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-sm text-slate-700 dark:text-slate-200">
-            💡 <strong>Cách dùng nhanh:</strong> Bấm vào bất kỳ thẻ <strong>Chương</strong> nào bên dưới để xem sơ đồ trực quan, chỗ hay nhầm và mẹo tự học ở khung bên phải.
+          <div class="text-base text-slate-700 dark:text-slate-200">
+            💡 <strong>Cách học nhanh:</strong> Chọn bất kỳ <strong>Chương</strong> nào ngay trên <strong>Cây Tri Thức bên trái</strong> hoặc bấm thẳng vào thẻ trong sơ đồ bên dưới để mở trọn trang chi tiết của chương đó!
           </div>
           <button onclick="openGuideModal()" type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-sm font-bold transition cursor-pointer">
-            <span>📖</span> Xem hướng dẫn &amp; giải thích khái niệm
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-sm font-bold transition cursor-pointer">
+            <span>📖</span> Xem hướng dẫn đọc bản đồ
           </button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-base">
           <div class="flex items-start gap-2 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 px-3 py-2 border border-indigo-200/70 dark:border-indigo-800/50">
-            <span class="mt-0.5 w-3 h-3 rounded-full ring-2 ring-indigo-500 bg-indigo-500/25 flex-shrink-0"></span>
+            <span class="mt-1 w-3 h-3 rounded-full ring-2 ring-indigo-500 bg-indigo-500/25 flex-shrink-0"></span>
             <div>
-              <span class="font-extrabold text-indigo-700 dark:text-indigo-300">★ Đang chọn:</span>
-              <span class="text-slate-600 dark:text-slate-300"> Chương đang mở chi tiết ở bảng bên phải.</span>
+              <span class="font-extrabold text-indigo-700 dark:text-indigo-300">★ Chương trọng tâm:</span>
+              <span class="text-slate-600 dark:text-slate-300"> Bấm vào thẻ để mở trang chi tiết 100% độ rộng.</span>
             </div>
           </div>
           <div class="flex items-start gap-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 px-3 py-2 border border-emerald-200/70 dark:border-emerald-800/50">
-            <span class="mt-0.5 w-3 h-3 rounded-full ring-2 ring-emerald-500 bg-emerald-500/25 flex-shrink-0"></span>
+            <span class="mt-1 w-3 h-3 rounded-full ring-2 ring-emerald-500 bg-emerald-500/25 flex-shrink-0"></span>
             <div>
               <span class="font-extrabold text-emerald-700 dark:text-emerald-300">← Nền tảng cần biết:</span>
-              <span class="text-slate-600 dark:text-slate-300"> Kiến thức học <em>trước đó</em> con cần vững để học tốt chương này.</span>
+              <span class="text-slate-600 dark:text-slate-300"> Kiến thức học <em>trước đó</em> cần nắm vững để hiểu nhanh.</span>
             </div>
           </div>
           <div class="flex items-start gap-2 rounded-xl bg-orange-50/70 dark:bg-orange-950/30 px-3 py-2 border border-orange-200/70 dark:border-orange-800/50">
-            <span class="mt-0.5 w-3 h-3 rounded-full ring-2 ring-orange-500 bg-orange-500/25 flex-shrink-0"></span>
+            <span class="mt-1 w-3 h-3 rounded-full ring-2 ring-orange-500 bg-orange-500/25 flex-shrink-0"></span>
             <div>
               <span class="font-extrabold text-orange-700 dark:text-orange-300">→ Chịu ảnh hưởng:</span>
-              <span class="text-slate-600 dark:text-slate-300"> Các chương <em>về sau</em> dùng kiến thức chương này (hổng ở đây dễ kéo theo mất gốc).</span>
+              <span class="text-slate-600 dark:text-slate-300"> Các chương <em>về sau</em> dùng kiến thức gốc của chương này.</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- LEFT: 4-TIER VISUAL DIAGRAM -->
-        <div class="lg:col-span-7 space-y-2">
+      <!-- FULL-WIDTH 4-TIER VISUAL DIAGRAM -->
+      <div class="space-y-2">
 
           <!-- TIER 1-2 -->
           <div class="rounded-3xl bg-gradient-to-br from-blue-50/90 to-indigo-50/90 dark:from-blue-950/30 dark:to-indigo-950/30 border border-blue-200/70 dark:border-indigo-800/50 p-4">
@@ -333,18 +292,23 @@
             <div id="cardSlot-7"></div>
           </div>
 
-        </div>
-
-        <!-- RIGHT: STICKY CHAPTER DETAIL PANEL -->
-        <aside class="lg:col-span-5 lg:sticky lg:top-20">
-          <div id="detailPanel" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
-            <!-- Populated dynamically by JS -->
-          </div>
-        </aside>
       </div>
     </section>
 
-    <!-- ==================== TAB 2 ==================== -->
+    <!-- ==================== CHẾ ĐỘ 2: CHI TIẾT TỪNG CHƯƠNG FULL-WIDTH (#ch-1..#ch-7) ==================== -->
+    <section id="chapterFocusPanel" class="hidden animate-fade-up space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="openGeoRoute('#tong-quan')" class="khtn-cta-subtle min-h-[44px]">
+          ← Xem lại Sơ đồ 4 tầng 7 Chương
+        </button>
+        <span id="chapterProgressHint" class="khtn-star-pill">⭐ Chọn chương bên Cây Tri Thức để khám phá</span>
+      </div>
+      <div id="detailPanel" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== CHẾ ĐỘ 3: ĐỘ KHÓ & 3 ĐIỂM DỄ NHẦM (#do-kho) ==================== -->
     <section id="tabPanel-2" class="hidden animate-fade-up space-y-8">
       <!-- Difficulty Bar Chart Card -->
       <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-lg">
@@ -354,7 +318,7 @@
               📈 Biểu đồ Độ khó cả 7 Chương (Thang 5)
             </h2>
             <p class="text-base text-slate-500 dark:text-slate-400 mt-1">
-              Bấm vào tên bất kỳ chương nào để quay về <strong>Tab 1</strong> xem chi tiết ảnh SGK và cách kèm con.
+              Bấm vào tên bất kỳ chương nào để nhảy thẳng tới trang chi tiết của chương đó trên Cây Tri Thức.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-sm font-semibold">
@@ -395,14 +359,14 @@
                 class="tts-btn inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md cursor-pointer transition">
                 🔊 Nghe đọc phần này
               </button>
-              <button onclick="switchTab(4); window.scrollTo({top: 200, behavior: 'smooth'});" type="button"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-orange-500 hover:bg-orange-600 text-white text-sm font-extrabold shadow-md cursor-pointer transition">
-                🌟 Mở Tab 4: Chí tuyến &amp; Vòng cực →
-              </button>
-              <button onclick="switchTab(5); window.scrollTo({top: 200, behavior: 'smooth'});" type="button"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-sm font-extrabold shadow-md cursor-pointer transition">
-                🍂 Mở Tab 5: 4 Mùa &amp; Ngày ngắn đêm dài →
-              </button>
+              <a href="giai-ma-chi-tuyen-vong-cuc.html"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[44px] rounded-full bg-orange-500 hover:bg-orange-600 text-white text-sm font-extrabold shadow-md transition">
+                🌟 Mở phòng thí nghiệm Chí tuyến &amp; Vòng cực →
+              </a>
+              <a href="giai-ma-bon-mua-gan-xa-mat-troi.html"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[44px] rounded-full bg-rose-500 hover:bg-rose-600 text-white text-sm font-extrabold shadow-md transition">
+                🍂 Mở phòng thí nghiệm 4 Mùa &amp; Ngày ngắn đêm dài →
+              </a>
             </div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
               Vì sao lại có con số 66°33' và 23°27'? (Kéo thanh trượt để con tự thấy!)
@@ -670,603 +634,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ==================== TAB 4: CHÍ TUYẾN (23°27') & VÒNG CỰC (66°33') ==================== -->
-    <section id="tabPanel-4" class="hidden animate-fade-up space-y-8">
-      <!-- Intro Banner -->
-      <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-900 to-sky-800 text-white p-5 sm:p-6 shadow-xl flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/40 text-amber-200 text-sm font-extrabold mb-1.5">
-            🌟 MÔ PHỎNG ĐỘNG 24 GIỜ • CHƯƠNG 2 &amp; CHƯƠNG 4
-          </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold">Nhìn là hiểu ngay: Chí tuyến (23°27') &amp; Vòng cực (66°33')</h2>
-          <p class="text-base text-sky-100 mt-1 max-w-2xl">
-            Quan sát 3 người quay đủ 24 giờ trên Trái Đất để thấy tận mắt vì sao có <strong>Đới nóng</strong>, <strong>ngày dài 24 giờ</strong> và <strong>2 Đới lạnh</strong>!
-          </p>
-        </div>
-        <button onclick="t4_speakFull()" data-tts-id="t4-full" type="button"
-          class="tts-btn px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow cursor-pointer transition">
-          🔊 Nghe giảng toàn bộ Tab 4
-        </button>
-      </div>
-
-      <!-- HÌNH 1: MÔ PHỎNG ĐỘNG 24 GIỜ -->
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-800/70 shadow-xl overflow-hidden">
-        <div class="p-5 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-indigo-50/90 to-sky-50/90 dark:from-indigo-950/50 dark:to-sky-950/40">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-sm font-extrabold mb-1">HÌNH 1 • TRÁI ĐẤT TỰ QUAY 24 GIỜ</span>
-              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Quan sát 3 người đứng trên Trái Đất quay 1 vòng (24 giờ)</h3>
-            </div>
-            <button onclick="t4_speakSim1()" data-tts-id="t4-sim1" type="button"
-              class="tts-btn px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow cursor-pointer transition">
-              🔊 Nghe giải thích Hình 1
-            </button>
-          </div>
-          <div class="mt-3.5 flex flex-wrap items-center gap-2">
-            <span class="text-sm font-bold text-slate-600 dark:text-slate-300">Chọn ngày:</span>
-            <button onclick="t4_setSeason('june')" id="t4_btn-june" type="button" class="px-3.5 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition">☀️ 22/6 (Hạ chí)</button>
-            <button onclick="t4_setSeason('equinox')" id="t4_btn-equinox" type="button" class="px-3.5 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition">🌸 21/3 &amp; 23/9 (Phân)</button>
-            <button onclick="t4_setSeason('dec')" id="t4_btn-dec" type="button" class="px-3.5 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition">❄️ 22/12 (Đông chí)</button>
-            <button onclick="t4_toggleSpin()" id="t4_spinBtn" type="button" class="ml-auto px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold cursor-pointer transition">⏸ Tạm dừng quay 24h</button>
-          </div>
-        </div>
-
-        <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-8 rounded-2xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 p-3 sm:p-4 border border-indigo-500/30 shadow-inner">
-            <svg viewBox="0 0 800 450" class="w-full h-auto select-none">
-              <defs>
-                <radialGradient id="t4_sunBig" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fef08a" />
-                  <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.7" />
-                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-                </radialGradient>
-                <clipPath id="t4_globeClip"><circle cx="460" cy="225" r="155" /></clipPath>
-                <marker id="t4_rayArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0 0, 8 4, 0 8" fill="#facc15" /></marker>
-                <marker id="t4_rayArrowRed" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><polygon points="0 0, 9 4.5, 0 9" fill="#fb923c" /></marker>
-              </defs>
-
-              <rect x="260" y="14" width="195" height="28" rx="14" fill="rgba(250, 204, 21, 0.16)" stroke="rgba(250, 204, 21, 0.45)" />
-              <text x="357" y="33" text-anchor="middle" fill="#fde047" font-size="13" font-weight="800">☀️ NỬA BAN NGÀY (SÁNG)</text>
-              <rect x="466" y="14" width="195" height="28" rx="14" fill="rgba(148, 163, 184, 0.14)" stroke="rgba(148, 163, 184, 0.4)" />
-              <text x="563" y="33" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="800">🌙 NỬA BAN ĐÊM (TỐI)</text>
-
-              <circle cx="52" cy="225" r="68" fill="url(#t4_sunBig)" />
-              <circle cx="52" cy="225" r="32" fill="#fde047" />
-              <text x="52" y="290" text-anchor="middle" fill="#fde047" font-size="13" font-weight="800">MẶT TRỜI</text>
-
-              <g stroke="#fde047" stroke-width="2" stroke-dasharray="6 4" opacity="0.72" marker-end="url(#t4_rayArrow)">
-                <line x1="100" y1="88" x2="345" y2="88" />
-                <line x1="100" y1="138" x2="310" y2="138" />
-                <line x1="100" y1="182" x2="296" y2="182" />
-                <line x1="100" y1="268" x2="296" y2="268" />
-                <line x1="100" y1="312" x2="310" y2="312" />
-                <line x1="100" y1="362" x2="345" y2="362" />
-              </g>
-              <line x1="95" y1="225" x2="298" y2="225" stroke="#fb923c" stroke-width="4" marker-end="url(#t4_rayArrowRed)" />
-              <rect x="116" y="198" width="168" height="22" rx="8" fill="#ea580c" />
-              <text x="200" y="213" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">Tia chiếu VUÔNG GÓC 90°</text>
-
-              <g clip-path="url(#t4_globeClip)">
-                <circle cx="460" cy="225" r="155" fill="#0ea5e9" />
-                <rect x="305" y="70" width="155" height="310" fill="rgba(254, 240, 138, 0.14)" />
-                <path d="M365 130 Q415 110 445 160 Q435 220 380 215 Q340 185 365 130 Z" fill="#22c55e" opacity="0.55" />
-                <path d="M475 165 Q540 145 570 215 Q555 280 490 265 Q455 225 475 165 Z" fill="#22c55e" opacity="0.45" />
-                <g id="t4_earthBandsGroup" transform="rotate(-23.45 460 225)">
-                  <rect x="280" y="60" width="360" height="23" fill="rgba(103, 232, 249, 0.45)" />
-                  <rect x="280" y="367" width="360" height="23" fill="rgba(103, 232, 249, 0.45)" />
-                  <rect x="280" y="163.3" width="360" height="123.4" fill="rgba(251, 146, 60, 0.22)" />
-                  <line x1="300" y1="82.8" x2="620" y2="82.8" stroke="#22d3ee" stroke-width="2.6" stroke-dasharray="6 3" />
-                  <line x1="300" y1="163.3" x2="620" y2="163.3" stroke="#fb923c" stroke-width="2.6" stroke-dasharray="7 3" />
-                  <line x1="300" y1="225" x2="620" y2="225" stroke="#facc15" stroke-width="2.2" />
-                  <line x1="300" y1="286.7" x2="620" y2="286.7" stroke="#fb923c" stroke-width="2.6" stroke-dasharray="7 3" />
-                  <line x1="300" y1="367.2" x2="620" y2="367.2" stroke="#22d3ee" stroke-width="2.6" stroke-dasharray="6 3" />
-                </g>
-                <rect x="460" y="65" width="165" height="320" fill="#020617" opacity="0.68" />
-              </g>
-
-              <line x1="460" y1="48" x2="460" y2="412" stroke="#f8fafc" stroke-width="2.4" stroke-dasharray="6 4" opacity="0.85" />
-              <text x="460" y="432" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Đường phân chia Sáng – Tối</text>
-              <circle cx="460" cy="225" r="155" fill="none" stroke="#7dd3fc" stroke-width="2.5" />
-
-              <g id="t4_earthAxisGroup" transform="rotate(-23.45 460 225)">
-                <line x1="460" y1="46" x2="460" y2="404" stroke="#f43f5e" stroke-width="3.2" />
-                <circle cx="460" cy="70" r="5" fill="#f43f5e" stroke="#fff" stroke-width="1.5" />
-                <circle cx="460" cy="380" r="5" fill="#f43f5e" stroke="#fff" stroke-width="1.5" />
-                <text x="460" y="38" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="800">Cực Bắc (90°B)</text>
-                <text x="460" y="420" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="800">Cực Nam (90°N)</text>
-
-                <text x="530" y="80" fill="#67e8f9" font-size="11" font-weight="800">66°33'B (Vòng cực Bắc)</text>
-                <text x="615" y="160" fill="#fdba74" font-size="11" font-weight="800">23°27'B (Chí tuyến Bắc)</text>
-                <text x="622" y="229" fill="#fde047" font-size="11" font-weight="800">0° (Xích đạo)</text>
-                <text x="615" y="294" fill="#fdba74" font-size="11" font-weight="800">23°27'N (Chí tuyến Nam)</text>
-                <text x="530" y="376" fill="#67e8f9" font-size="11" font-weight="800">66°33'N (Vòng cực Nam)</text>
-
-                <line x1="420" y1="75.3" x2="500" y2="75.3" stroke="#f43f5e" stroke-width="1.5" opacity="0.6" />
-                <circle id="t4_personA" cx="460" cy="75.3" r="7.5" fill="#ef4444" stroke="#ffffff" stroke-width="2" />
-                <circle id="t4_personB" cx="460" cy="163.3" r="7.5" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
-                <line x1="420" y1="374.7" x2="500" y2="374.7" stroke="#38bdf8" stroke-width="1.5" opacity="0.6" />
-                <circle id="t4_personC" cx="460" cy="374.7" r="7.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
-              </g>
-
-              <circle cx="305" cy="225" r="7" fill="#fb923c" stroke="#ffffff" stroke-width="2" />
-              <rect x="291" y="211" width="14" height="14" fill="none" stroke="#fde047" stroke-width="2" />
-            </svg>
-          </div>
-
-          <div class="lg:col-span-4 space-y-3">
-            <div id="t4_seasonHeadline" class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-base font-bold text-indigo-900 dark:text-indigo-200 leading-relaxed"></div>
-            <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60">
-              <div class="flex items-center gap-2 font-extrabold text-sm text-rose-700 dark:text-rose-300">
-                <span class="w-3 h-3 rounded-full bg-red-500 border-2 border-white shadow"></span> Người A (Vùng Cực Bắc, trên 66°33'B)
-              </div>
-              <p id="t4_obsA" class="mt-1 text-base text-slate-700 dark:text-slate-300 leading-relaxed"></p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60">
-              <div class="flex items-center gap-2 font-extrabold text-sm text-amber-800 dark:text-amber-300">
-                <span class="w-3 h-3 rounded-full bg-amber-500 border-2 border-white shadow"></span> Người B (Chí tuyến Bắc, 23°27'B)
-              </div>
-              <p id="t4_obsB" class="mt-1 text-base text-slate-700 dark:text-slate-300 leading-relaxed"></p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-800/60">
-              <div class="flex items-center gap-2 font-extrabold text-sm text-sky-800 dark:text-sky-300">
-                <span class="w-3 h-3 rounded-full bg-sky-500 border-2 border-white shadow"></span> Người C (Vùng Cực Nam, dưới 66°33'N)
-              </div>
-              <p id="t4_obsC" class="mt-1 text-base text-slate-700 dark:text-slate-300 leading-relaxed"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- HÌNH 2A & 2B: CHÍ TUYẾN & VÒNG CỰC -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <article class="rounded-3xl bg-white dark:bg-slate-900 border-2 border-orange-200 dark:border-orange-800/60 shadow-lg overflow-hidden flex flex-col">
-          <div class="bg-gradient-to-r from-orange-600 to-amber-500 p-4 sm:p-5 text-white flex items-start justify-between gap-2">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-sm font-extrabold mb-1">HÌNH 2A • VÌ SAO CÓ ĐỚI NÓNG?</span>
-              <h3 class="text-lg font-extrabold">Chí tuyến (23°27'B &amp; 23°27'N)</h3>
-            </div>
-            <button onclick="t4_speakTropics()" data-tts-id="t4-tropics" type="button" class="tts-btn px-3 py-1 rounded-xl bg-white/20 hover:bg-white/35 text-sm font-bold cursor-pointer">🔊 Nghe</button>
-          </div>
-          <div class="p-5 space-y-4 flex-1">
-            <div class="rounded-2xl bg-slate-900 p-3 border border-orange-500/30">
-              <svg viewBox="0 0 460 205" class="w-full h-auto">
-                <line x1="20" y1="175" x2="440" y2="175" stroke="#94a3b8" stroke-width="2" />
-                <polygon points="80,25 140,25 140,175 80,175" fill="rgba(251, 146, 60, 0.35)" stroke="#fb923c" stroke-width="1.5" />
-                <rect x="80" y="170" width="60" height="8" rx="4" fill="#ef4444" />
-                <line x1="110" y1="15" x2="110" y2="165" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 3" />
-                <rect x="110" y="161" width="12" height="12" fill="none" stroke="#fde047" stroke-width="1.5" />
-                <text x="110" y="195" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="800">Vùng nhỏ → GOM NHIỆT (RẤT NÓNG!)</text>
-                <text x="110" y="45" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">Chiếu vuông góc 90°</text>
-                <polygon points="270,25 330,25 425,175 295,175" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="1.5" />
-                <rect x="295" y="170" width="130" height="8" rx="4" fill="#38bdf8" />
-                <text x="360" y="195" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800">Trải rộng → LOÃNG NHIỆT (LẠNH)</text>
-                <text x="345" y="45" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="800">Chiếu xiên góc nhỏ</text>
-              </svg>
-            </div>
-            <div class="space-y-2.5 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-              <p>
-                <strong>1. Thí nghiệm đèn pin 5 giây:</strong> Bố chiếu đèn pin <strong>thẳng đứng 90°</strong> xuống bàn → vòng sáng nhỏ nhưng <strong>sáng chói &amp; rất nóng</strong>. Bố nghiêng đèn pin <strong>chiếu xiên</strong> → vòng sáng trải rộng ra nên ánh sáng bị loãng và yếu đi hẳn!
-              </p>
-              <p>
-                <strong>2. Tại sao dừng đúng ở 23°27'?</strong> Vì Trái Đất chỉ nghiêng đúng <strong>23°27'</strong>, nên trong suốt 1 năm, điểm có ánh nắng chiếu thẳng đứng 90° chỉ chạy qua chạy lại từ <strong>23°27'B (ngày 22/6)</strong> xuống <strong>23°27'N (ngày 22/12)</strong> rồi quay lại — <em>không bao giờ vượt quá 23°27'</em>.
-              </p>
-              <div class="p-3 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800 font-semibold text-orange-900 dark:text-orange-200">
-                🔥 Kết luận: Dải đất nằm giữa 2 đường Chí tuyến (23°27'B ↔ 23°27'N) nhận ánh sáng thẳng góc quanh năm → tạo thành <strong>Đới nóng (Nhiệt đới)</strong>! (Việt Nam mình nằm trọn trong đới này).
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="rounded-3xl bg-white dark:bg-slate-900 border-2 border-cyan-200 dark:border-cyan-800/60 shadow-lg overflow-hidden flex flex-col">
-          <div class="bg-gradient-to-r from-cyan-600 to-sky-600 p-4 sm:p-5 text-white flex items-start justify-between gap-2">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-sm font-extrabold mb-1">HÌNH 2B • VÌ SAO CÓ NGÀY 24 GIỜ &amp; ĐỚI LẠNH?</span>
-              <h3 class="text-lg font-extrabold">Vòng cực (66°33'B &amp; 66°33'N)</h3>
-            </div>
-            <button onclick="t4_speakPolar()" data-tts-id="t4-polar" type="button" class="tts-btn px-3 py-1 rounded-xl bg-white/20 hover:bg-white/35 text-sm font-bold cursor-pointer">🔊 Nghe</button>
-          </div>
-          <div class="p-5 space-y-4 flex-1">
-            <div class="rounded-2xl bg-slate-900 p-3 border border-cyan-500/30">
-              <svg viewBox="0 0 460 205" class="w-full h-auto">
-                <path d="M 80 195 A 175 175 0 0 1 380 195" fill="#0ea5e9" opacity="0.28" stroke="#7dd3fc" stroke-width="2" />
-                <path d="M 230 20 A 175 175 0 0 1 380 195 L 230 195 Z" fill="#020617" opacity="0.72" />
-                <line x1="230" y1="10" x2="230" y2="195" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 3" />
-                <text x="155" y="24" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">☀️ Vùng SÁNG</text>
-                <text x="315" y="24" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="800">🌙 Vùng TỐI</text>
-                <line x1="160" y1="36" x2="230" y2="195" stroke="#f43f5e" stroke-width="3" />
-                <circle cx="160" cy="36" r="5" fill="#f43f5e" stroke="#fff" stroke-width="1.5" />
-                <line x1="94" y1="88" x2="230" y2="34" stroke="#22d3ee" stroke-width="3" />
-                <circle cx="230" cy="34" r="5" fill="#22d3ee" stroke="#fff" stroke-width="1.5" />
-                <text x="158" y="96" text-anchor="middle" fill="#67e8f9" font-size="11" font-weight="800">Chỏm 66°33'B → 90°B</text>
-                <text x="158" y="112" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">Nằm TRỌN bên vùng SÁNG!</text>
-                <text x="292" y="54" fill="#67e8f9" font-size="11" font-weight="800">Mép 66°33'B (= 90° − 23°27')</text>
-                <line x1="25" y1="34" x2="220" y2="34" stroke="#fde047" stroke-width="2" stroke-dasharray="5 3" />
-              </svg>
-            </div>
-            <div class="space-y-2.5 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-              <p>
-                <strong>1. Tại sao lại có ngày dài 24 giờ (Mặt Trời không lặn)?</strong> Ngày 22/6, Cực Bắc ngả hẳn về phía Mặt Trời một góc <strong>23°27'</strong>, nên cả cái "chỏm mũ" từ <strong>66°33'B lên tới 90°B</strong> nằm trọn bên nửa Sáng. Dù Trái Đất quay đủ 1 vòng 24 tiếng, người đứng ở đó <em>chẳng bao giờ xoay sang nửa Tối</em>!
-              </p>
-              <p>
-                <strong>2. Ngược lại ở Cực Nam (66°33'N → 90°N):</strong> Cả cái "chỏm mũ" phía dưới lại nằm trọn bên nửa Tối → xoay đủ 24 tiếng vẫn tối đen (<strong>Đêm dài 24 giờ</strong>). Sang ngày 22/12 thì hai cực đổi vai cho nhau!
-              </p>
-              <div class="p-3 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800 font-semibold text-cyan-900 dark:text-cyan-200">
-                ❄️ Kết luận: Dù có ngày 24h nhưng nắng ở cực chỉ chiếu <strong>rất xiên</strong> (là là sát mặt đất), còn mùa đông lại tối đen nhiều tháng → băng tuyết quanh năm → tạo nên <strong>2 Đới lạnh (Hàn đới)</strong>!
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- HÌNH 3: 5 ĐỚI KHÍ HẬU -->
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-lg">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">🌍 Tổng kết: 4 đường vĩ tuyến vàng chia Trái Đất thành 5 Đới khí hậu</h3>
-          <button onclick="t4_speak5Zones()" data-tts-id="t4-zones5" type="button" class="tts-btn px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold cursor-pointer">🔊 Nghe tổng kết</button>
-        </div>
-        <div class="space-y-2 text-base">
-          <div class="flex flex-wrap justify-between gap-2 px-4 py-2.5 rounded-xl bg-sky-100 dark:bg-sky-950/60 border border-sky-300 dark:border-sky-800"><strong class="text-sky-900 dark:text-sky-200">❄️ Đới lạnh Bắc</strong><span>66°33'B → 90°B</span><span>Có ngày/đêm 24h • Băng tuyết quanh năm</span></div>
-          <div class="flex flex-wrap justify-between gap-2 px-4 py-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800"><strong class="text-emerald-900 dark:text-emerald-200">🍂 Đới ôn hoà Bắc</strong><span>23°27'B → 66°33'B</span><span>4 mùa Xuân – Hạ – Thu – Đông rõ rệt</span></div>
-          <div class="flex flex-wrap justify-between gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold"><strong>☀️ Đới nóng (Nhiệt đới)</strong><span>23°27'B ↔ 23°27'N (Xích đạo 0° ở giữa)</span><span>Nắng vuông góc quanh năm • Việt Nam ở đới này</span></div>
-          <div class="flex flex-wrap justify-between gap-2 px-4 py-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800"><strong class="text-emerald-900 dark:text-emerald-200">🍂 Đới ôn hoà Nam</strong><span>23°27'N → 66°33'N</span><span>4 mùa ngược với Bắc bán cầu</span></div>
-          <div class="flex flex-wrap justify-between gap-2 px-4 py-2.5 rounded-xl bg-sky-100 dark:bg-sky-950/60 border border-sky-300 dark:border-sky-800"><strong class="text-sky-900 dark:text-sky-200">❄️ Đới lạnh Nam</strong><span>66°33'N → 90°N</span><span>Châu Nam Cực • Lạnh nhất Trái Đất</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 5: 4 MÙA, GẦN/XA MẶT TRỜI & NGÀY NGẮN ĐÊM DÀI ==================== -->
-    <section id="tabPanel-5" class="hidden animate-fade-up space-y-8">
-      <!-- Intro Banner -->
-      <div class="rounded-3xl bg-gradient-to-r from-indigo-900 via-violet-800 to-rose-700 text-white p-5 sm:p-6 shadow-xl flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/40 text-amber-200 text-sm font-extrabold mb-1.5">
-            🍂 GIẢI MÃ 3 CÂU HỎI KINH ĐIỂN • CHƯƠNG 2
-          </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold">Vì sao có 4 Mùa? Mùa đông VN Gần hay Xa Mặt Trời? Vì sao Ngày ngắn hơn Đêm?</h2>
-        </div>
-        <button onclick="t5_speakFull()" data-tts-id="t5-full" type="button"
-          class="tts-btn px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow cursor-pointer transition">
-          🔊 Nghe giảng toàn bộ Tab 5
-        </button>
-      </div>
-
-      <!-- PHẦN 1: 4 MÙA -->
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-800/70 shadow-xl overflow-hidden">
-        <div class="p-5 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-indigo-50 to-violet-50 dark:from-indigo-950/50 dark:to-violet-950/40">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-sm font-extrabold mb-1">PHẦN 1 • CƠ CHẾ TẠO RA 4 MÙA</span>
-              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Trục Trái Đất luôn nghiêng cố định một hướng khi quay quanh Mặt Trời</h3>
-            </div>
-            <button onclick="t5_speakPart1()" data-tts-id="t5-part1" type="button" class="tts-btn px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow cursor-pointer">🔊 Nghe Phần 1</button>
-          </div>
-          <div class="mt-3.5 flex flex-wrap items-center gap-2">
-            <button onclick="t5_selectOrbit(0)" id="t5_orbBtn-0" type="button" class="px-3 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition">🌸 21/3 (Xuân)</button>
-            <button onclick="t5_selectOrbit(1)" id="t5_orbBtn-1" type="button" class="px-3 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition">☀️ 22/6 (Hạ)</button>
-            <button onclick="t5_selectOrbit(2)" id="t5_orbBtn-2" type="button" class="px-3 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition">🍂 23/9 (Thu)</button>
-            <button onclick="t5_selectOrbit(3)" id="t5_orbBtn-3" type="button" class="px-3 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition">❄️ 22/12 (Đông)</button>
-            <button onclick="t5_toggleAutoOrbit()" id="t5_autoBtn" type="button" class="ml-auto px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold cursor-pointer">▶️ Tự động chạy 4 mùa</button>
-          </div>
-        </div>
-
-        <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-7 rounded-2xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 p-3 sm:p-4 border border-indigo-500/30">
-            <svg viewBox="0 0 680 390" class="w-full h-auto select-none">
-              <defs>
-                <radialGradient id="t5_sunOrbit" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fef08a" /><stop offset="55%" stop-color="#f59e0b" stop-opacity="0.75" /><stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <ellipse cx="340" cy="195" rx="235" ry="128" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="7 5" />
-              <text x="340" y="376" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">⭐ Bí mật: Trục đỏ (Bắc – Nam) LUÔN NGHIÊNG VỀ BÊN PHẢI suốt cả năm!</text>
-              <circle cx="340" cy="195" r="56" fill="url(#t5_sunOrbit)" />
-              <circle cx="340" cy="195" r="28" fill="#fde047" />
-              <text x="340" y="200" text-anchor="middle" fill="#7c2d12" font-size="11" font-weight="800">MẶT TRỜI</text>
-
-              <g onclick="t5_selectOrbit(0)" class="cursor-pointer">
-                <circle id="t5_ring-0" cx="340" cy="67" r="36" fill="none" stroke="#ec4899" stroke-width="3" opacity="0" />
-                <circle cx="340" cy="67" r="26" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2" />
-                <g transform="rotate(23.5 340 67)"><line x1="314" y1="67" x2="366" y2="67" stroke="#facc15" stroke-width="1.6" /><line x1="340" y1="32" x2="340" y2="102" stroke="#f43f5e" stroke-width="3" /></g>
-                <text x="340" y="24" text-anchor="middle" fill="#f9a8d4" font-size="12" font-weight="800">🌸 21/3 (Xuân)</text>
-              </g>
-              <g onclick="t5_selectOrbit(1)" class="cursor-pointer">
-                <circle id="t5_ring-1" cx="105" cy="195" r="40" fill="none" stroke="#f59e0b" stroke-width="3.5" opacity="1" />
-                <circle cx="105" cy="195" r="28" fill="#0ea5e9" stroke="#fde047" stroke-width="2" />
-                <line x1="280" y1="195" x2="142" y2="195" stroke="#fde047" stroke-width="2.5" stroke-dasharray="5 3" />
-                <g transform="rotate(23.5 105 195)"><line x1="77" y1="195" x2="133" y2="195" stroke="#facc15" stroke-width="1.8" /><line x1="105" y1="158" x2="105" y2="232" stroke="#f43f5e" stroke-width="3.2" /></g>
-                <text x="105" y="252" text-anchor="middle" fill="#fde047" font-size="12" font-weight="800">☀️ 22/6 (Hạ chí)</text>
-                <text x="105" y="268" text-anchor="middle" fill="#fdba74" font-size="10" font-weight="700">Bắc ngả VÀO nắng</text>
-              </g>
-              <g onclick="t5_selectOrbit(2)" class="cursor-pointer">
-                <circle id="t5_ring-2" cx="340" cy="323" r="36" fill="none" stroke="#fb923c" stroke-width="3" opacity="0" />
-                <circle cx="340" cy="323" r="26" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2" />
-                <g transform="rotate(23.5 340 323)"><line x1="314" y1="323" x2="366" y2="323" stroke="#facc15" stroke-width="1.6" /><line x1="340" y1="288" x2="340" y2="358" stroke="#f43f5e" stroke-width="3" /></g>
-                <text x="340" y="280" text-anchor="middle" fill="#fdba74" font-size="12" font-weight="800">🍂 23/9 (Thu)</text>
-              </g>
-              <g onclick="t5_selectOrbit(3)" class="cursor-pointer">
-                <circle id="t5_ring-3" cx="575" cy="195" r="40" fill="none" stroke="#38bdf8" stroke-width="3.5" opacity="0" />
-                <circle cx="575" cy="195" r="28" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="2" />
-                <line x1="400" y1="195" x2="538" y2="195" stroke="#fde047" stroke-width="2.5" stroke-dasharray="5 3" />
-                <g transform="rotate(23.5 575 195)"><line x1="547" y1="195" x2="603" y2="195" stroke="#facc15" stroke-width="1.8" /><line x1="575" y1="158" x2="575" y2="232" stroke="#f43f5e" stroke-width="3.2" /></g>
-                <text x="575" y="252" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800">❄️ 22/12 (Đông chí)</text>
-                <text x="575" y="268" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="700">Bắc ngả RA XA nắng</text>
-              </g>
-            </svg>
-          </div>
-          <div class="lg:col-span-5 space-y-3">
-            <div id="t5_orbTitle" class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800"></div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60">
-                <div class="text-sm font-extrabold text-rose-700 dark:text-rose-300 mb-1">🇻🇳 Việt Nam (Bắc bán cầu)</div>
-                <div id="t5_vnSeason" class="text-sm font-extrabold text-slate-900 dark:text-white"></div>
-                <p id="t5_vnDesc" class="text-base text-slate-600 dark:text-slate-300 mt-1 leading-relaxed"></p>
-              </div>
-              <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-800/60">
-                <div class="text-sm font-extrabold text-sky-700 dark:text-sky-300 mb-1">🇦🇺 Nước Úc (Nam bán cầu)</div>
-                <div id="t5_auSeason" class="text-sm font-extrabold text-slate-900 dark:text-white"></div>
-                <p id="t5_auDesc" class="text-base text-slate-600 dark:text-slate-300 mt-1 leading-relaxed"></p>
-              </div>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 text-base text-emerald-950 dark:text-emerald-200 leading-relaxed">
-              <strong>💡 Điểm mấu chốt để con nhớ suốt đời:</strong><br/>
-              Trái Đất có 4 mùa là nhờ <strong>2 điều xảy ra cùng lúc</strong>: (1) Trái Đất <em>quay quanh Mặt Trời</em>, và (2) Trục Trái Đất <em>nghiêng 23°27' và KHÔNG đổi hướng</em>. Vì vậy nửa năm Bắc bán cầu "ghé sát mặt" vào Mặt Trời (mùa hạ), nửa năm sau lại "ngả lưng ra" (mùa đông)!
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PHẦN 2: GẦN / XA MẶT TRỜI -->
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border-2 border-rose-200 dark:border-rose-800/70 shadow-xl overflow-hidden">
-        <div class="p-5 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-rose-50 via-amber-50 to-sky-50 dark:from-rose-950/45 dark:via-amber-950/30 dark:to-sky-950/40 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-sm font-extrabold mb-1">PHẦN 2 • SỰ THẬT BẤT NGỜ</span>
-            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Mùa đông Việt Nam KHÔNG HỀ xa Mặt Trời hơn — mà lại GẦN NHẤT (147 triệu km)!</h3>
-          </div>
-          <button onclick="t5_speakPart2()" data-tts-id="t5-part2" type="button" class="tts-btn px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow cursor-pointer">🔊 Nghe Phần 2</button>
-        </div>
-
-        <div class="p-5 space-y-5">
-          <!-- HÌNH 2A: KHOẢNG CÁCH 4 MÙA + CỤ THỂ TỪ VIỆT NAM -->
-          <div class="rounded-2xl bg-slate-900 p-4 sm:p-5 border border-rose-500/30 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-base font-extrabold text-amber-300">
-                🔭 Hình 2A: Khoảng cách thật từ Trái Đất đến Mặt Trời qua đủ 4 mùa (Xuân – Hạ – Thu – Đông)
-              </h4>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/40 text-rose-200 text-sm font-bold">
-                  Chênh lệch chỉ ~3,3% (5 triệu km / 150 triệu km)
-                </span>
-                <button onclick="t5_speak4SeasonDist()" data-tts-id="t5-dist4" type="button"
-                  class="tts-btn px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold cursor-pointer">
-                  🔊 Nghe bảng 4 mùa &amp; Việt Nam
-                </button>
-              </div>
-            </div>
-
-            <svg viewBox="0 0 780 330" class="w-full h-auto select-none">
-              <defs>
-                <radialGradient id="t5_sunFact" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fef08a" /><stop offset="60%" stop-color="#f59e0b" stop-opacity="0.7" /><stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <ellipse cx="390" cy="165" rx="285" ry="110" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4" />
-              <circle cx="425" cy="165" r="46" fill="url(#t5_sunFact)" />
-              <circle cx="425" cy="165" r="24" fill="#fde047" />
-              <text x="425" y="169" text-anchor="middle" fill="#7c2d12" font-size="10" font-weight="800">MẶT TRỜI</text>
-
-              <!-- TOP: MÙA XUÂN -->
-              <line x1="390" y1="78" x2="418" y2="142" stroke="#f472b6" stroke-width="2" stroke-dasharray="4 3" />
-              <rect x="422" y="88" width="136" height="20" rx="7" fill="#be185d" />
-              <text x="490" y="102" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">~149,0 triệu km</text>
-              <circle cx="390" cy="55" r="21" fill="#0ea5e9" stroke="#f9a8d4" stroke-width="2.2" />
-              <g transform="rotate(23.5 390 55)"><line x1="390" y1="28" x2="390" y2="82" stroke="#f43f5e" stroke-width="2.5" /></g>
-              <text x="390" y="21" text-anchor="middle" fill="#f9a8d4" font-size="12" font-weight="800">🌸 MÙA XUÂN (21/3) • Đang đi xa dần</text>
-
-              <!-- LEFT: MÙA HẠ -->
-              <line x1="132" y1="165" x2="396" y2="165" stroke="#fb923c" stroke-width="2.6" stroke-dasharray="5 3" />
-              <rect x="192" y="140" width="152" height="22" rx="8" fill="#ea580c" />
-              <text x="268" y="155" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">XA NHẤT: ~152,1 triệu km</text>
-              <circle cx="105" cy="165" r="25" fill="#0ea5e9" stroke="#fde047" stroke-width="2.5" />
-              <g transform="rotate(23.5 105 165)"><line x1="105" y1="132" x2="105" y2="198" stroke="#f43f5e" stroke-width="3" /></g>
-              <text x="105" y="214" text-anchor="middle" fill="#fde047" font-size="12" font-weight="800">☀️ MÙA HẠ VN (22/6–T7)</text>
-              <text x="105" y="230" text-anchor="middle" fill="#fdba74" font-size="10.5" font-weight="700">Xa nhất nhưng NÓNG vì ngả VÀO nắng!</text>
-
-              <!-- BOTTOM: MÙA THU -->
-              <line x1="390" y1="252" x2="418" y2="188" stroke="#fb923c" stroke-width="2" stroke-dasharray="4 3" />
-              <rect x="422" y="220" width="136" height="20" rx="7" fill="#c2410c" />
-              <text x="490" y="234" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">~150,1 triệu km</text>
-              <circle cx="390" cy="275" r="21" fill="#0ea5e9" stroke="#fdba74" stroke-width="2.2" />
-              <g transform="rotate(23.5 390 275)"><line x1="390" y1="248" x2="390" y2="302" stroke="#f43f5e" stroke-width="2.5" /></g>
-              <text x="390" y="318" text-anchor="middle" fill="#fdba74" font-size="12" font-weight="800">🍂 MÙA THU (23/9) • Đang tiến lại gần dần</text>
-
-              <!-- RIGHT: MÙA ĐÔNG -->
-              <line x1="454" y1="165" x2="646" y2="165" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="5 3" />
-              <rect x="476" y="140" width="152" height="22" rx="8" fill="#0284c7" />
-              <text x="552" y="155" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">GẦN NHẤT: ~147,1 triệu km</text>
-              <circle cx="675" cy="165" r="25" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="2.5" />
-              <g transform="rotate(23.5 675 165)"><line x1="675" y1="132" x2="675" y2="198" stroke="#f43f5e" stroke-width="3" /></g>
-              <text x="675" y="214" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800">❄️ MÙA ĐÔNG VN (22/12–T1)</text>
-              <text x="675" y="230" text-anchor="middle" fill="#bae6fd" font-size="10.5" font-weight="700">Gần nhất nhưng LẠNH vì ngả RA XA nắng!</text>
-            </svg>
-
-            <!-- 4-SEASON DISTANCE DATA CARDS -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-base">
-              <div class="rounded-xl bg-pink-950/50 border border-pink-500/40 p-3 text-pink-100">
-                <div class="font-extrabold text-pink-300 text-sm">🌸 Mùa Xuân (21/3)</div>
-                <div class="mt-1 font-extrabold text-white text-base">~149,0 triệu km</div>
-                <div class="text-sm text-pink-200/90 mt-1">Ánh sáng bay tới VN mất <strong>8 phút 17 giây</strong>. Trời ấm áp, ngày đêm bằng nhau 12h.</div>
-              </div>
-              <div class="rounded-xl bg-orange-950/50 border border-orange-500/40 p-3 text-orange-100">
-                <div class="font-extrabold text-amber-300 text-sm">☀️ Mùa Hạ (22/6 → T7)</div>
-                <div class="mt-1 font-extrabold text-white text-base">~152,0 – 152,1 triệu km</div>
-                <div class="text-sm text-orange-200/90 mt-1"><strong>XA NHẤT</strong> (đầu T7). Ánh sáng bay tới VN mất <strong>8 phút 27 giây</strong> — vẫn rất nóng vì nắng chiếu thẳng góc!</div>
-              </div>
-              <div class="rounded-xl bg-amber-950/50 border border-amber-500/40 p-3 text-amber-100">
-                <div class="font-extrabold text-amber-300 text-sm">🍂 Mùa Thu (23/9)</div>
-                <div class="mt-1 font-extrabold text-white text-base">~150,1 triệu km</div>
-                <div class="text-sm text-amber-200/90 mt-1">Ánh sáng bay tới VN mất <strong>8 phút 20 giây</strong>. Thời tiết dịu mát, ngày đêm bằng nhau 12h.</div>
-              </div>
-              <div class="rounded-xl bg-sky-950/60 border border-sky-500/40 p-3 text-sky-100">
-                <div class="font-extrabold text-sky-300 text-sm">❄️ Mùa Đông (22/12 → T1)</div>
-                <div class="mt-1 font-extrabold text-white text-base">~147,2 – 147,1 triệu km</div>
-                <div class="text-sm text-sky-200/90 mt-1"><strong>GẦN NHẤT</strong> (đầu T1). Ánh sáng bay tới VN mất <strong>8 phút 10 giây</strong> — vẫn lạnh vì nắng chiếu xiên &amp; ngày ngắn!</div>
-              </div>
-            </div>
-
-            <!-- SPECIFICALLY FROM VIETNAM TO THE SUN! -->
-            <div class="rounded-2xl bg-indigo-950/80 border border-indigo-400/40 p-4 text-base text-indigo-100 leading-relaxed space-y-2">
-              <div class="font-extrabold text-amber-300 text-base">
-                🇻🇳 Câu hỏi siêu hay của con: “Thế tính CỤ THỂ từ Việt Nam đến Mặt Trời là bao nhiêu km?”
-              </div>
-              <p>
-                • Khoảng cách trung bình từ tâm Trái Đất đến Mặt Trời là <strong>149.600.000 km</strong> (~150 triệu km). Còn bán kính Trái Đất từ tâm ra tới mặt đất Việt Nam chỉ có <strong>6.371 km</strong> — nhỏ hơn khoảng <strong>23.500 lần</strong>!
-              </p>
-              <p>
-                • <strong>So sánh siêu dễ hình dung:</strong> Nếu Mặt Trời cách Trái Đất bằng chiều dài <strong>1 sân bóng đá (100 mét)</strong>, thì khoảng cách từ <strong>Việt Nam</strong> đến tâm Trái Đất chỉ dày bằng <strong>4 mi-li-mét</strong> (đúng bằng <strong>2 đồng xu xếp chồng lên nhau</strong>)!
-              </p>
-              <p>
-                • Do đó tính cụ thể từ Việt Nam: vào <strong>12 giờ trưa</strong> (khi Việt Nam quay mặt về phía Mặt Trời) sẽ gần hơn tâm Trái Đất khoảng <strong>~6.000 km</strong> (mùa đông còn ~<strong>147.094.000 km</strong>, mùa hè ~<strong>152.094.000 km</strong>); đến <strong>12 giờ đêm</strong> (quay lưng ra sau) sẽ xa hơn ~6.000 km. Chênh lệch trưa – đêm ~12.000 km chỉ chiếm <strong>0,008%</strong> nên coi như gần bằng khoảng cách từ Trái Đất đến Mặt Trời!
-              </p>
-            </div>
-          </div>
-
-          <!-- HÌNH 2B: VÌ SAO MÙA ĐÔNG VIỆT NAM LẠNH & MÙA HÈ NÓNG (INTERACTIVE SKY & SHADOW) -->
-          <div class="pt-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
-                🇻🇳 Hình 2B: Vậy tại sao Mùa Đông Việt Nam lại LẠNH, còn Mùa Hè lại NÓNG?
-              </h4>
-              <div class="flex gap-2">
-                <button onclick="t5_setVnMode('summer')" id="t5_vnBtn-summer" type="button" class="px-3.5 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition">☀️ Mùa Hè Việt Nam</button>
-                <button onclick="t5_setVnMode('winter')" id="t5_vnBtn-winter" type="button" class="px-3.5 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition">❄️ Mùa Đông Việt Nam</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-              <!-- Ground-level Vietnamese sky & shadow SVG -->
-              <div class="lg:col-span-6 rounded-2xl bg-gradient-to-b from-sky-900 to-slate-900 p-4 border border-slate-700">
-                <svg viewBox="0 0 460 225" class="w-full h-auto select-none">
-                  <rect x="0" y="175" width="460" height="50" fill="#15803d" opacity="0.65" />
-                  <line x1="0" y1="175" x2="460" y2="175" stroke="#86efac" stroke-width="2" />
-                  <g id="t5_vnSunGroup">
-                    <circle cx="230" cy="40" r="24" fill="#fde047" />
-                    <circle cx="230" cy="40" r="34" fill="#facc15" opacity="0.25" />
-                  </g>
-                  <polygon id="t5_vnBeam" points="205,40 255,40 265,175 195,175" fill="rgba(250, 204, 21, 0.25)" stroke="#fde047" stroke-width="1.5" stroke-dasharray="5 3" />
-                  <circle cx="230" cy="138" r="7" fill="#ffffff" />
-                  <line x1="230" y1="145" x2="230" y2="165" stroke="#ffffff" stroke-width="3" />
-                  <line x1="230" y1="151" x2="220" y2="159" stroke="#ffffff" stroke-width="2.5" />
-                  <line x1="230" y1="151" x2="240" y2="159" stroke="#ffffff" stroke-width="2.5" />
-                  <line x1="230" y1="165" x2="223" y2="175" stroke="#ffffff" stroke-width="2.5" />
-                  <line x1="230" y1="165" x2="237" y2="175" stroke="#ffffff" stroke-width="2.5" />
-                  <ellipse id="t5_vnShadow" cx="236" cy="177" rx="14" ry="4" fill="#020617" opacity="0.7" />
-                  <text id="t5_vnSvgTitle" x="230" y="205" text-anchor="middle" fill="#fef08a" font-size="12" font-weight="800"></text>
-                </svg>
-              </div>
-              <div class="lg:col-span-6 space-y-3">
-                <div id="t5_vnReason1" class="p-3.5 rounded-2xl border text-base leading-relaxed"></div>
-                <div id="t5_vnReason2" class="p-3.5 rounded-2xl border text-base leading-relaxed"></div>
-                <div id="t5_vnReason3" class="p-3.5 rounded-2xl border text-base leading-relaxed"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-teal-950/40 border-2 border-emerald-300 dark:border-emerald-800 p-5 text-base text-slate-700 dark:text-slate-200 leading-relaxed">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <strong class="text-base text-emerald-800 dark:text-emerald-300">🏆 Câu hỏi "chốt hạ" để bố đố lại con (đảm bảo con nhớ mãi!):</strong>
-              <button onclick="t5_speakQuiz()" data-tts-id="t5-quiz" type="button" class="tts-btn px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold cursor-pointer">🔊 Nghe câu đố</button>
-            </div>
-            Bố hỏi con: <em>"Nếu mùa đông lạnh là do Trái Đất ở xa Mặt Trời, thì tại sao đúng đêm Giáng sinh tháng 12, ở Việt Nam mặc áo phao rét run, còn ở <strong>nước Úc (Nam bán cầu)</strong> người ta lại đang mặc đồ bơi đi tắm biển nóng 35°C?"</em><br/>
-            👉 <strong>Đáp án:</strong> Vì không phải do gần hay xa Mặt Trời! Mà do <strong>trục Trái Đất nghiêng</strong>: tháng 12 nửa cầu Bắc (Việt Nam) ngả ra xa tia nắng → lạnh, còn nửa cầu Nam (Úc) lại ngả thẳng vào tia nắng → nóng rực!
-          </div>
-        </div>
-      </div>
-
-      <!-- PHẦN 3: NGÀY NGẮN HƠN ĐÊM Ở VIỆT NAM MÙA ĐÔNG -->
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border-2 border-sky-200 dark:border-sky-800/70 shadow-xl overflow-hidden">
-        <div class="p-5 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-sky-50 via-indigo-50 to-amber-50 dark:from-sky-950/50 dark:via-indigo-950/40 dark:to-amber-950/30 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-sm font-extrabold mb-1">PHẦN 3 • NGÀY NGẮN – ĐÊM DÀI TẠI VIỆT NAM</span>
-            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Vì sao ở Việt Nam mùa đông mới 5h15 chiều đã tối (Ngày ngắn hơn Đêm)?</h3>
-          </div>
-          <button onclick="t5_speakPart3()" data-tts-id="t5-part3" type="button" class="tts-btn px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow cursor-pointer">🔊 Nghe Phần 3</button>
-        </div>
-
-        <div class="p-5 space-y-5">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- WINTER VN -->
-            <div class="rounded-2xl bg-slate-900 p-4 border-2 border-sky-500/50 space-y-3">
-              <div class="flex items-center justify-between"><span class="px-3 py-0.5 rounded-full bg-sky-500 text-white text-sm font-extrabold">❄️ MÙA ĐÔNG VN (22/12)</span><span class="text-sm font-bold text-sky-300">Ngày NGẮN • Đêm DÀI</span></div>
-              <svg viewBox="0 0 420 260" class="w-full h-auto select-none">
-                <defs><clipPath id="t5_clipWin"><circle cx="215" cy="135" r="95" /></clipPath></defs>
-                <text x="28" y="138" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">☀️ Nắng</text>
-                <g stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.75"><line x1="56" y1="85" x2="122" y2="85" /><line x1="56" y1="135" x2="115" y2="135" /><line x1="56" y1="185" x2="122" y2="185" /></g>
-                <g clip-path="url(#t5_clipWin)"><circle cx="215" cy="135" r="95" fill="#0ea5e9" /><rect x="215" y="35" width="110" height="200" fill="#020617" opacity="0.72" /></g>
-                <circle cx="215" cy="135" r="95" fill="none" stroke="#7dd3fc" stroke-width="2" />
-                <line x1="215" y1="26" x2="215" y2="245" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 3" />
-                <text x="165" y="22" text-anchor="middle" fill="#fde047" font-size="10.5" font-weight="800">SÁNG (Ngày)</text>
-                <text x="268" y="22" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="800">TỐI (Đêm)</text>
-                <g transform="rotate(23.5 215 135)"><line x1="120" y1="135" x2="310" y2="135" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3" /><line x1="215" y1="28" x2="215" y2="242" stroke="#f43f5e" stroke-width="2.5" /></g>
-                <line x1="147.2" y1="68.4" x2="215" y2="97.9" stroke="#facc15" stroke-width="6" stroke-linecap="round" />
-                <line x1="215" y1="97.9" x2="306" y2="137.5" stroke="#6366f1" stroke-width="6" stroke-linecap="round" />
-                <circle cx="182" cy="83.5" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
-                <text x="108" y="54" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">Đoạn SÁNG NGẮN</text>
-                <text x="108" y="68" text-anchor="middle" fill="#fef08a" font-size="10">(~10,8 tiếng)</text>
-                <text x="355" y="128" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="800">Đoạn TỐI DÀI</text>
-                <text x="355" y="142" text-anchor="middle" fill="#c7d2fe" font-size="10">(~13,2 tiếng)</text>
-                <text x="215" y="255" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700">Vĩ tuyến Hà Nội (21°B) bị đẩy sâu sang vùng Tối!</text>
-              </svg>
-              <div>
-                <div class="flex justify-between text-sm font-bold text-slate-300 mb-1"><span class="text-amber-300">☀️ Ngày ~10,8h (6h25 → 17h15)</span><span class="text-indigo-300">🌙 Đêm ~13,2h</span></div>
-                <div class="h-3.5 rounded-full overflow-hidden flex border border-white/15"><div class="bg-amber-400 h-full" style="width:45%"></div><div class="bg-indigo-600 h-full" style="width:55%"></div></div>
-              </div>
-            </div>
-
-            <!-- SUMMER VN -->
-            <div class="rounded-2xl bg-slate-900 p-4 border-2 border-amber-500/50 space-y-3">
-              <div class="flex items-center justify-between"><span class="px-3 py-0.5 rounded-full bg-orange-500 text-white text-sm font-extrabold">☀️ MÙA HÈ VN (22/6)</span><span class="text-sm font-bold text-amber-300">Ngày DÀI • Đêm NGẮN</span></div>
-              <svg viewBox="0 0 420 260" class="w-full h-auto select-none">
-                <defs><clipPath id="t5_clipSum"><circle cx="215" cy="135" r="95" /></clipPath></defs>
-                <text x="28" y="138" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">☀️ Nắng</text>
-                <g stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.75"><line x1="56" y1="85" x2="122" y2="85" /><line x1="56" y1="135" x2="115" y2="135" /><line x1="56" y1="185" x2="122" y2="185" /></g>
-                <g clip-path="url(#t5_clipSum)"><circle cx="215" cy="135" r="95" fill="#0ea5e9" /><rect x="215" y="35" width="110" height="200" fill="#020617" opacity="0.72" /></g>
-                <circle cx="215" cy="135" r="95" fill="none" stroke="#fde047" stroke-width="2" />
-                <line x1="215" y1="26" x2="215" y2="245" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 3" />
-                <text x="165" y="22" text-anchor="middle" fill="#fde047" font-size="10.5" font-weight="800">SÁNG (Ngày)</text>
-                <text x="268" y="22" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="800">TỐI (Đêm)</text>
-                <g transform="rotate(-23.5 215 135)"><line x1="120" y1="135" x2="310" y2="135" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3" /><line x1="215" y1="28" x2="215" y2="242" stroke="#f43f5e" stroke-width="2.5" /></g>
-                <line x1="124" y1="137.5" x2="215" y2="97.9" stroke="#facc15" stroke-width="6" stroke-linecap="round" />
-                <line x1="215" y1="97.9" x2="282.8" y2="68.4" stroke="#6366f1" stroke-width="6" stroke-linecap="round" />
-                <circle cx="170" cy="117.5" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
-                <text x="82" y="112" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">Đoạn SÁNG DÀI</text>
-                <text x="82" y="126" text-anchor="middle" fill="#fef08a" font-size="10">(~13,4 tiếng)</text>
-                <text x="348" y="64" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="800">Đoạn TỐI NGẮN</text>
-                <text x="348" y="78" text-anchor="middle" fill="#c7d2fe" font-size="10">(~10,6 tiếng)</text>
-                <text x="215" y="255" text-anchor="middle" fill="#fde047" font-size="10.5" font-weight="700">Vĩ tuyến Hà Nội (21°B) được đẩy sâu sang vùng Sáng!</text>
-              </svg>
-              <div>
-                <div class="flex justify-between text-sm font-bold text-slate-300 mb-1"><span class="text-amber-300">☀️ Ngày ~13,4h (5h15 → 18h40)</span><span class="text-indigo-300">🌙 Đêm ~10,6h</span></div>
-                <div class="h-3.5 rounded-full overflow-hidden flex border border-white/15"><div class="bg-amber-400 h-full" style="width:56%"></div><div class="bg-indigo-600 h-full" style="width:44%"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 p-4 sm:p-5 text-base text-slate-700 dark:text-slate-200 leading-relaxed space-y-2">
-            <div class="font-extrabold text-sky-800 dark:text-sky-300">💬 Mẹo nhìn 2 hình trên để hiểu ngay trong 20 giây:</div>
-            <p>
-              1. <strong>Mặt Trời lúc nào cũng chỉ chiếu sáng đúng một nửa Trái Đất</strong> (nửa bên trái Sáng, nửa bên phải Tối), chia đôi bằng đường nét đứt thẳng đứng.
-            </p>
-            <p>
-              2. Vào <strong>mùa đông (22/12)</strong>, vì Cực Bắc ngả sang bên <strong>Tối</strong>, nên vòng tròn vĩ tuyến của <strong>Việt Nam (21°B)</strong> bị kéo lệch sâu sang vùng Tối → khi Trái Đất tự quay 1 vòng 24h, Việt Nam đi qua <strong>đoạn Sáng ngắn (~10,8 tiếng)</strong> và <strong>đoạn Tối dài (~13,2 tiếng)</strong>. Thế nên mùa đông mới 5h15 chiều Mặt Trời đã lặn!
-            </p>
-            <p>
-              3. Sang <strong>mùa hè (22/6)</strong>, Cực Bắc ngả sang bên <strong>Sáng</strong> → vĩ tuyến Việt Nam được kéo sâu sang vùng Sáng → <strong>đoạn Sáng dài (~13,4 tiếng)</strong>, gần 7h tối trời vẫn còn sáng trưng!
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- FOOTER -->
@@ -1301,13 +668,13 @@
           </h4>
           <div class="space-y-2">
             <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-800/60">
-              <strong class="text-indigo-700 dark:text-indigo-300">★ Viền đậm (Đang chọn):</strong> Chương bố đang mở xem chi tiết ở bảng bên phải.
+              <strong class="text-indigo-700 dark:text-indigo-300">★ Viền đậm (Đang chọn):</strong> Chương Khải vừa mở xem gần nhất trên sơ đồ.
             </div>
             <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60">
-              <strong class="text-emerald-700 dark:text-emerald-300">← Viền xanh ngọc (Nền tảng cần biết trước):</strong> Các chương học <em>trước đó</em> cung cấp công cụ hoặc nguyên nhân gốc. Nếu con thấy chương đang chọn khó hiểu, bố hãy kiểm tra xem con đã nắm vững các chương viền xanh ngọc chưa.
+              <strong class="text-emerald-700 dark:text-emerald-300">← Viền xanh ngọc (Nền tảng cần biết trước):</strong> Các chương học <em>trước đó</em> cung cấp công cụ hoặc nguyên nhân gốc. Nếu thấy chương đang học khó hiểu, hãy xem lại các chương viền xanh ngọc này nhé.
             </div>
             <div class="p-3 rounded-xl bg-orange-50 dark:bg-orange-950/35 border border-orange-200 dark:border-orange-800/60">
-              <strong class="text-orange-700 dark:text-orange-300">→ Viền cam (Chịu ảnh hưởng):</strong> Các chương học <em>về sau</em> bị phụ thuộc trực tiếp vào chương đang chọn. <strong>Mẹo cho bố:</strong> Chương nào có càng nhiều thẻ viền cam (nhất là <em>Ch.1, Ch.2, Ch.4</em>) thì càng là chương "gốc rễ" — nếu con bị hổng chỗ này sẽ dễ kéo theo mất gốc ở các chương sau.
+              <strong class="text-orange-700 dark:text-orange-300">→ Viền cam (Chịu ảnh hưởng):</strong> Các chương học <em>về sau</em> bị phụ thuộc trực tiếp vào chương đang chọn. <strong>Mẹo học thông minh:</strong> Chương nào có càng nhiều thẻ viền cam (nhất là <em>Ch.1, Ch.2, Ch.4</em>) thì càng là chương "gốc rễ"!
             </div>
           </div>
         </div>
@@ -1333,7 +700,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50">
               <div class="font-extrabold text-rose-700 dark:text-rose-300 mb-1">🔥 Khó</div>
-              <p class="text-base leading-relaxed">Kiến thức trừu tượng (3D, khí áp, đới khí hậu...) khiến học sinh lớp 6 hay rối, bố nên ưu tiên kèm.</p>
+              <p class="text-base leading-relaxed">Kiến thức trừu tượng (3D, khí áp, đới khí hậu...) khiến các bạn lớp 6 hay rối, nên ưu tiên ôn kĩ trước.</p>
             </div>
             <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50">
               <div class="font-extrabold text-amber-800 dark:text-amber-300 mb-1">🧮 Kĩ năng</div>
@@ -1352,9 +719,9 @@
             <span>🖱️</span> 4. Mẹo thao tác nhanh trên bảng điều khiển
           </h4>
           <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
-            <li><strong>Bấm vào bất kỳ ảnh SGK nào</strong> (ở Tab 1 hoặc Tab 2) để phóng to sắc nét toàn màn hình; bấm ra ngoài hoặc nhấn phím <code>Esc</code> để đóng.</li>
-            <li><strong>Bấm vào tên Chương</strong> ở thanh màu trên cùng, ở biểu đồ độ khó (Tab 2) hoặc ở cột Chương trong danh mục 31 bài (Tab 3) để nhảy thẳng về sơ đồ chi tiết của chương đó.</li>
-            <li><strong>Ô tìm kiếm ở Tab 3</strong> hỗ trợ gõ tiếng Việt <em>có dấu hoặc không dấu</em> (ví dụ gõ <code>gio gmt</code>, <code>bieu do</code>, <code>153</code> đều ra ngay bài tương ứng).</li>
+            <li><strong>Chọn chương ngay trên Cây Tri Thức bên trái</strong> hoặc dùng nút <strong>← Mục trước / Tiếp theo →</strong> ở cuối mỗi trang để chuyển chương mượt mà không cần cuộn ngược lên đầu.</li>
+            <li><strong>Bấm vào bất kỳ sơ đồ SVG nào</strong> để phóng to sắc nét toàn màn hình; bấm ra ngoài hoặc nhấn phím Esc để đóng.</li>
+            <li><strong>Nhấn Ctrl K (Tìm nhanh)</strong> để tìm ngay bất kỳ chương nào hoặc 1 trong 51 bài SGK Lịch sử &amp; Địa lí 6 bằng tiếng Việt không dấu!</li>
           </ul>
         </div>
       </div>
@@ -1754,7 +1121,7 @@
         const imgHeightClass = isFullWidth ? 'h-32 sm:h-36' : 'h-28';
 
         slot.innerHTML = `
-          <div onclick="selectChapter(${ch.id})"
+          <div onclick="openGeoChapter(${ch.id})"
                style="--ch-color: ${ch.colorHex}"
                class="chapter-card cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 overflow-hidden shadow-md h-full flex flex-col ${stateClass}">
             <!-- Banner Vector SVG -->
@@ -1799,14 +1166,14 @@
       const prereqBtns = ch.prereqs.length
         ? ch.prereqs.map(pid => {
             const p = getChapter(pid);
-            return `<button onclick="selectChapter(${pid})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-sm font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-900/50 dark:hover:bg-emerald-900/80 dark:text-emerald-200 transition cursor-pointer">← ${p.shortTitle}</button>`;
+            return `<button onclick="openGeoChapter(${pid})" class="inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-900/50 dark:hover:bg-emerald-900/80 dark:text-emerald-200 transition cursor-pointer">← ${p.shortTitle}</button>`;
           }).join('')
         : `<span class="text-sm text-slate-500 dark:text-slate-400 italic">Đây là chương nền móng đầu tiên</span>`;
 
       const impactBtns = ch.impacts.length
         ? ch.impacts.map(iid => {
             const imp = getChapter(iid);
-            return `<button onclick="selectChapter(${iid})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-sm font-bold bg-orange-100 hover:bg-orange-200 text-orange-800 dark:bg-orange-900/50 dark:hover:bg-orange-900/80 dark:text-orange-200 transition cursor-pointer">${imp.shortTitle} →</button>`;
+            return `<button onclick="openGeoChapter(${iid})" class="inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] rounded-xl text-sm font-bold bg-orange-100 hover:bg-orange-200 text-orange-800 dark:bg-orange-900/50 dark:hover:bg-orange-900/80 dark:text-orange-200 transition cursor-pointer">${imp.shortTitle} →</button>`;
           }).join('')
         : `<span class="text-sm text-slate-500 dark:text-slate-400 italic">Chương tổng hợp cuối năm</span>`;
 
@@ -1843,127 +1210,133 @@
 
       panel.innerHTML = `
         <!-- Colored Header -->
-        <div class="bg-gradient-to-r ${ch.gradient} p-5 text-white">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-sm font-bold">${ch.tier} • ${ch.pages}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-slate-950/30 text-sm font-extrabold">Độ khó: ${ch.difficultyLabel}</span>
+        <div class="bg-gradient-to-r ${ch.gradient} p-5 sm:p-6 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-sm font-bold">${ch.tier} • ${ch.pages}</span>
+            <span class="px-3 py-1 rounded-full bg-slate-950/30 text-sm font-extrabold">Độ khó: ${ch.difficultyLabel}</span>
           </div>
-          <h2 class="text-lg sm:text-xl font-extrabold leading-snug">${ch.title}</h2>
-          <div class="mt-3 flex flex-wrap items-center gap-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold leading-snug text-white">${ch.title}</h2>
+          <div class="mt-3.5 flex flex-wrap items-center gap-2">
             <button onclick="speakChapter(${ch.id})" data-tts-id="ch-${ch.id}" type="button"
-              class="tts-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 text-sm font-bold text-white shadow-sm cursor-pointer transition">
+              class="tts-btn inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 text-sm font-bold text-white shadow-sm cursor-pointer transition">
               🔊 Nghe đọc chương này
             </button>
-            ${ch.id === 1 ? `<a href="on-tap-chuong-1-ban-do.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 hover:bg-amber-300 text-sm font-extrabold shadow transition">🎓 Mở Bộ Visual Ôn Tập Chương 1 →</a>` : ''}
-            ${ch.id === 2 ? `<a href="on-tap-chuong-2-trai-dat-vu-tru.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 hover:bg-amber-300 text-sm font-extrabold shadow transition">🎓 Mở Bộ Visual Ôn Tập Chương 2 →</a>` : ''}
+            ${ch.id === 1 ? `
+              <a href="on-tap-chuong-1-ban-do.html#b1" class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-amber-400 text-slate-950 hover:bg-amber-300 text-sm font-extrabold shadow transition">📘 Ôn tập chi tiết Chương 1 →</a>
+              <a href="giai-ma-kinh-vi-do-mui-gio-3d.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white/95 text-slate-900 hover:bg-white text-sm font-extrabold shadow transition">🌐 Thực hành Quả cầu 3D →</a>
+            ` : ''}
+            ${ch.id === 2 ? `
+              <a href="on-tap-chuong-2-trai-dat-vu-tru.html#b6" class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-amber-400 text-slate-950 hover:bg-amber-300 text-sm font-extrabold shadow transition">📘 Ôn tập chi tiết Chương 2 →</a>
+              <a href="giai-ma-chi-tuyen-vong-cuc.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white/95 text-slate-900 hover:bg-white text-sm font-extrabold shadow transition">🌟 Chí tuyến &amp; Vòng cực →</a>
+              <a href="giai-ma-bon-mua-gan-xa-mat-troi.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white/95 text-slate-900 hover:bg-white text-sm font-extrabold shadow transition">🍂 4 Mùa &amp; Ngày/Đêm →</a>
+            ` : ''}
           </div>
         </div>
 
-        <div class="p-5 space-y-5 max-h-[calc(100vh-11rem)] overflow-y-auto custom-scroll">
-          <!-- Gallery -->
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">🖼️ Ảnh minh hoạ từ SGK (Bấm để phóng to)</h3>
-            </div>
-            <div class="grid grid-cols-1 ${ch.gallery.length > 1 ? 'sm:grid-cols-2' : ''} gap-2.5">
-              ${galleryHtml}
-            </div>
-          </div>
-
-          <!-- Summary & Causal Links -->
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">🧭 Tóm tắt &amp; Mạch liên kết nhân – quả</h3>
-              <button onclick="speakChapterPart(${ch.id}, 'summary')" data-tts-id="ch-${ch.id}-summary" type="button"
-                class="tts-btn px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 dark:bg-slate-800 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-sm font-bold cursor-pointer transition">
-                🔊 Nghe
-              </button>
-            </div>
-            <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">${ch.summary}</p>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong class="text-indigo-600 dark:text-indigo-400">🔗 Mối liên kết:</strong> ${ch.causalText}
-            </div>
-            <div class="space-y-2.5 pt-1">
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-sm font-bold text-emerald-700 dark:text-emerald-400" title="Các chương học trước đó con cần hiểu vững để học chương này">← Nền tảng cần biết:</span>
-                  ${prereqBtns}
-                </div>
-                <p class="text-base text-slate-500 dark:text-slate-400">Kiến thức gốc học trước đó mà chương này sử dụng.</p>
+        <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- CỘT TRÁI (7/12): TÓM TẮT + MẠCH LIÊN KẾT + SƠ ĐỒ SVG + DANH SÁCH BÀI -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Summary & Causal Links -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">🧭 Tóm tắt &amp; Mạch liên kết nhân – quả</h3>
+                <button onclick="speakChapterPart(${ch.id}, 'summary')" data-tts-id="ch-${ch.id}-summary" type="button"
+                  class="tts-btn px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 dark:bg-slate-800 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-sm font-bold cursor-pointer transition">
+                  🔊 Nghe
+                </button>
               </div>
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-sm font-bold text-orange-700 dark:text-orange-400" title="Các chương về sau bị phụ thuộc vào kiến thức chương này">→ Chịu ảnh hưởng:</span>
-                  ${impactBtns}
+              <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">${ch.summary}</p>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong class="text-indigo-600 dark:text-indigo-400">🔗 Mối liên kết:</strong> ${ch.causalText}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/70 dark:border-emerald-800/50 space-y-1.5">
+                  <div class="text-sm font-bold text-emerald-700 dark:text-emerald-400">← Nền tảng cần biết trước:</div>
+                  <div class="flex flex-wrap gap-1.5">${prereqBtns}</div>
                 </div>
-                <p class="text-base text-slate-500 dark:text-slate-400">Các chương về sau phụ thuộc vào chương này — nếu con hổng ở đây sẽ dễ mất gốc dây chuyền.</p>
+                <div class="p-3 rounded-xl bg-orange-50/70 dark:bg-orange-950/25 border border-orange-200/70 dark:border-orange-800/50 space-y-1.5">
+                  <div class="text-sm font-bold text-orange-700 dark:text-orange-400">→ Chịu ảnh hưởng phía sau:</div>
+                  <div class="flex flex-wrap gap-1.5">${impactBtns}</div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Pitfalls Alert Box -->
-          <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 p-4">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <h3 class="text-base font-extrabold text-rose-800 dark:text-rose-300 flex items-center gap-1.5">
-                <span>⚠️</span> Điểm con hay vướng (dễ mất gốc)
-              </h3>
-              <button onclick="speakChapterPart(${ch.id}, 'pitfalls')" data-tts-id="ch-${ch.id}-pitfalls" type="button"
-                class="tts-btn px-2 py-0.5 rounded-lg bg-rose-200/70 hover:bg-rose-300/80 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 text-sm font-bold cursor-pointer transition flex-shrink-0">
-                🔊 Nghe
-              </button>
+            <!-- Gallery -->
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">🖼️ Sơ đồ trực quan (Bấm để phóng to)</h3>
+              <div class="grid grid-cols-1 ${ch.gallery.length > 1 ? 'sm:grid-cols-2' : ''} gap-3">
+                ${galleryHtml}
+              </div>
             </div>
-            <ul class="space-y-1.5 text-base text-rose-900/90 dark:text-rose-200/90 list-disc pl-4 leading-relaxed">
-              ${ch.pitfalls.map(p => `<li>${p}</li>`).join('')}
-            </ul>
-          </div>
 
-          <!-- Parent Guidance Box -->
-          <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 p-4">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <h3 class="text-base font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
-                <span>👨‍👧‍👦</span> Gợi ý cách bố hướng dẫn con tại nhà
+            <!-- Lessons List -->
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                📖 Các bài học trong chương (${lessons.length} bài)
               </h3>
-              <button onclick="speakChapterPart(${ch.id}, 'tips')" data-tts-id="ch-${ch.id}-tips" type="button"
-                class="tts-btn px-2 py-0.5 rounded-lg bg-emerald-200/70 hover:bg-emerald-300/80 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-sm font-bold cursor-pointer transition flex-shrink-0">
-                🔊 Nghe
-              </button>
+              <div class="space-y-2">
+                ${lessonsHtml}
+              </div>
             </div>
-            <ul class="space-y-1.5 text-base text-emerald-900/90 dark:text-emerald-200/90 list-disc pl-4 leading-relaxed">
-              ${ch.parentTips.map(t => `<li>${t}</li>`).join('')}
-            </ul>
-            ${(ch.id === 2 || ch.id === 4) ? `
-              <button onclick="jumpToAngleExplainer()" type="button"
-                class="mt-3 w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow cursor-pointer transition">
-                📐 Xem mô phỏng trực quan: Vì sao có góc 66°33' và 23°27'? →
-              </button>
-            ` : ''}
           </div>
 
-          <!-- Lessons List -->
-          <div>
-            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
-              📖 Các bài học trong chương (${lessons.length} bài)
-            </h3>
-            <div class="space-y-2">
-              ${lessonsHtml}
+          <!-- CỘT PHẢI (5/12): CHỖ HAY VƯỚNG + MẸO TỰ HỌC 6A03 -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Pitfalls Alert Box -->
+            <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <h3 class="text-base font-extrabold text-rose-800 dark:text-rose-300 flex items-center gap-1.5">
+                  <span>⚠️</span> Chỗ các bạn hay nhầm nhất
+                </h3>
+                <button onclick="speakChapterPart(${ch.id}, 'pitfalls')" data-tts-id="ch-${ch.id}-pitfalls" type="button"
+                  class="tts-btn px-2.5 py-1 rounded-lg bg-rose-200/70 hover:bg-rose-300/80 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 text-sm font-bold cursor-pointer transition flex-shrink-0">
+                  🔊 Nghe
+                </button>
+              </div>
+              <ul class="space-y-2 text-base text-rose-900/90 dark:text-rose-200/90 list-disc pl-5 leading-relaxed">
+                ${ch.pitfalls.map(p => `<li>${p}</li>`).join('')}
+              </ul>
+            </div>
+
+            <!-- Self-Study Tips Box -->
+            <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <h3 class="text-base font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                  <span>💡</span> Mẹo tự học &amp; thực hành siêu nhanh (6A03)
+                </h3>
+                <button onclick="speakChapterPart(${ch.id}, 'tips')" data-tts-id="ch-${ch.id}-tips" type="button"
+                  class="tts-btn px-2.5 py-1 rounded-lg bg-emerald-200/70 hover:bg-emerald-300/80 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-sm font-bold cursor-pointer transition flex-shrink-0">
+                  🔊 Nghe
+                </button>
+              </div>
+              <ul class="space-y-2 text-base text-emerald-900/90 dark:text-emerald-200/90 list-disc pl-5 leading-relaxed">
+                ${ch.parentTips.map(t => `<li>${t}</li>`).join('')}
+              </ul>
+              ${(ch.id === 2 || ch.id === 4) ? `
+                <button onclick="jumpToAngleExplainer()" type="button"
+                  class="mt-4 w-full py-2.5 px-3.5 min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow cursor-pointer transition">
+                  📐 Mở mô phỏng góc nghiêng 66°33′ và 23°27′ →
+                </button>
+              ` : ''}
             </div>
           </div>
         </div>
       `;
     }
 
+    function openGeoChapter(id) {
+      openGeoRoute('#ch-' + id);
+    }
+
     function selectChapter(id) {
       selectedChapterId = id;
       renderChapterCards();
       renderDetailPanel();
+      trackGeoProgress(id);
     }
 
     function selectChapterAndTab(id) {
-      selectedChapterId = id;
-      switchTab(1);
-      renderChapterCards();
-      renderDetailPanel();
-      window.scrollTo({ top: 220, behavior: 'smooth' });
+      openGeoRoute('#ch-' + id);
     }
 
     // ==================== TAB 2: DIFFICULTY CHART & 3 BOTTLENECKS ====================
@@ -2132,22 +1505,71 @@
       renderLessonsTable();
     }
 
-    // ==================== TAB SWITCHING ====================
-    function switchTab(tabNum) {
-      activeTab = tabNum;
-      [1, 2, 3, 4, 5].forEach(n => {
-        const panel = document.getElementById(`tabPanel-${n}`);
-        const btn = document.getElementById(`tabBtn-${n}`);
-        if (!panel || !btn) return;
-        if (n === tabNum) {
-          panel.classList.remove('hidden');
-          btn.className = 'tab-btn flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-base font-bold cursor-pointer bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md';
-        } else {
-          panel.classList.add('hidden');
-          btn.className = 'tab-btn flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-base font-bold cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
-        }
-      });
+    // ==================== ATLAS v3.0 UNIFIED ROUTING ====================
+    function showGeoView(viewId) {
+      const masthead = document.getElementById('geoMasthead');
+      const overview = document.getElementById('overviewPanel');
+      const chapterPanel = document.getElementById('chapterFocusPanel');
+      const diffPanel = document.getElementById('tabPanel-2');
+      const listPanel = document.getElementById('tabPanel-3');
+      [overview, chapterPanel, diffPanel, listPanel].forEach(el => { if (el) el.classList.add('hidden'); });
+      if (masthead) masthead.classList.toggle('hidden', viewId !== 'overview');
+
+      if (viewId === 'overview' && overview) overview.classList.remove('hidden');
+      else if (viewId === 'chapter' && chapterPanel) chapterPanel.classList.remove('hidden');
+      else if (viewId === 'diff' && diffPanel) diffPanel.classList.remove('hidden');
+      else if (viewId === 'list' && listPanel) listPanel.classList.remove('hidden');
     }
+
+    function applyGeoRoute(rawHash) {
+      const h = (rawHash || '#tong-quan').trim();
+      if (h === '#tab-4') {
+        window.location.href = 'giai-ma-chi-tuyen-vong-cuc.html';
+        return;
+      }
+      if (h === '#tab-5') {
+        window.location.href = 'giai-ma-bon-mua-gan-xa-mat-troi.html';
+        return;
+      }
+      if (/^#ch-([1-7])$/.test(h)) {
+        const id = parseInt(h.replace('#ch-', ''), 10);
+        selectedChapterId = id;
+        renderChapterCards();
+        renderDetailPanel();
+        showGeoView('chapter');
+        trackGeoProgress(id);
+        return;
+      }
+      if (h === '#do-kho' || h === '#tab-2') {
+        showGeoView('diff');
+        return;
+      }
+      if (h === '#danh-muc-31-bai' || h === '#tab-3') {
+        showGeoView('list');
+        return;
+      }
+      renderChapterCards();
+      showGeoView('overview');
+    }
+
+    function openGeoRoute(hash) {
+      applyGeoRoute(hash);
+      if (window.SubjectAtlas && window.SubjectAtlas.setRoute) {
+        window.SubjectAtlas.setRoute(hash, { scrollTop: true });
+      } else {
+        window.location.hash = hash;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function switchTab(tabNum) {
+      const map = { 1: '#tong-quan', 2: '#do-kho', 3: '#danh-muc-31-bai', 4: '#tab-4', 5: '#tab-5' };
+      openGeoRoute(map[tabNum] || '#tong-quan');
+    }
+
+    window.onAtlasRoute = function (hash) {
+      applyGeoRoute(hash);
+    };
 
     // ==================== GUIDE MODAL ====================
     function openGuideModal() {
@@ -2183,16 +1605,25 @@
     });
 
     // ==================== SEARCH LISTENER & PROGRESS ====================
-    const visitedGeoChapters = new Set([1]);
+    const visitedGeoChapters = new Set();
     function trackGeoProgress(chId) {
       if (chId) visitedGeoChapters.add(chId);
       const stars = Math.min(5, Math.ceil((visitedGeoChapters.size / 7) * 5));
-      if (window.SubjectProgress) {
+      if (window.SubjectProgress && visitedGeoChapters.size > 0) {
         window.SubjectProgress.saveLessonStars('diali-tong', stars, 5);
-        if (window.SubjectAtlas) window.SubjectAtlas.refresh();
       }
+      if (window.SubjectAtlas && window.SubjectAtlas.setDoneKeys) {
+        window.SubjectAtlas.setDoneKeys(Array.from(visitedGeoChapters).map(n => 'geo-ch-' + n));
+      } else if (window.SubjectAtlas) {
+        window.SubjectAtlas.refresh();
+      }
+      const txt = visitedGeoChapters.size > 0
+        ? `⭐ Đã xem ${visitedGeoChapters.size}/7 chương (${stars}/5 sao)`
+        : '⭐ Khám phá 7 chương để nhận sao';
       const tag = document.getElementById('dialiProgressTag');
-      if (tag) tag.textContent = `⭐ Đã xem ${visitedGeoChapters.size}/7 chương (${stars}/5 sao)`;
+      if (tag) tag.textContent = txt;
+      const hint = document.getElementById('chapterProgressHint');
+      if (hint) hint.textContent = txt;
     }
 
     document.getElementById('lessonSearch').addEventListener('input', e => {
@@ -2398,186 +1829,31 @@
     }
 
     function jumpToAngleExplainer() {
-      switchTab(2);
+      openGeoRoute('#do-kho');
       setTimeout(() => {
         const el = document.getElementById('angleExplainerBox');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 60);
+      }, 120);
     }
 
     document.getElementById('tiltSlider').addEventListener('input', e => {
       updateTiltSimulator(e.target.value);
     });
 
-    // ==================== TAB 4 LOGIC: CHÍ TUYẾN & VÒNG CỰC (24H SPIN) ====================
-    let t4_season = 'june', t4_spinning = true, t4_phase = 0;
-    const T4_SEASONS = {
-      june: {
-        tilt: -23.45,
-        headline: "☀️ NGÀY 22/6 (HẠ CHÍ): Bắc bán cầu ngả tối đa về phía Mặt Trời!",
-        obsA: "Chấm ĐỎ đi trọn 1 vòng 24h mà KHÔNG BAO GIỜ chạm nửa tối → Ngày dài 24 giờ (Mặt Trời không lặn)!",
-        obsB: "12h trưa tia sáng chiếu VUÔNG GÓC 90° ngay đỉnh đầu tại 23°27'B. Ngày dài hơn đêm.",
-        obsC: "Chấm XANH quay đủ 24h vẫn nằm lì trong nửa tối → Đêm dài suốt 24 giờ!"
-      },
-      equinox: {
-        tilt: 0,
-        headline: "🌸 NGÀY 21/3 & 23/9 (XUÂN / THU PHÂN): Hai bán cầu nhận ánh sáng ngang nhau!",
-        obsA: "Chấm ĐỎ đi nửa vòng sáng, nửa vòng tối → 12 giờ ngày, 12 giờ đêm.",
-        obsB: "Tia sáng vuông góc 90° chiếu thẳng vào Xích đạo (0°). Mọi nơi ngày đêm dài bằng nhau 12 tiếng.",
-        obsC: "Chấm XANH ở cực Nam cũng chia đều 12 giờ sáng, 12 giờ tối."
-      },
-      dec: {
-        tilt: 23.45,
-        headline: "❄️ NGÀY 22/12 (ĐÔNG CHÍ): Nam bán cầu ngả tối đa về phía Mặt Trời!",
-        obsA: "Đổi vai! Chấm ĐỎ ở Vòng cực Bắc nằm trọn bên nửa tối suốt 24h → Đêm dài 24 giờ.",
-        obsB: "Tia vuông góc chiếu xuống Chí tuyến Nam (23°27'N). Ở Chí tuyến Bắc trời lạnh, đêm dài hơn ngày.",
-        obsC: "Chấm XANH ở Vòng cực Nam nằm trọn bên nửa sáng suốt 24h → Ngày dài 24 giờ!"
-      }
-    };
-
-    function t4_setSeason(key) {
-      t4_season = key;
-      const s = T4_SEASONS[key];
-      document.getElementById('t4_earthBandsGroup').setAttribute('transform', `rotate(${s.tilt} 460 225)`);
-      document.getElementById('t4_earthAxisGroup').setAttribute('transform', `rotate(${s.tilt} 460 225)`);
-      document.getElementById('t4_seasonHeadline').textContent = s.headline;
-      document.getElementById('t4_obsA').textContent = s.obsA;
-      document.getElementById('t4_obsB').textContent = s.obsB;
-      document.getElementById('t4_obsC').textContent = s.obsC;
-      ['june', 'equinox', 'dec'].forEach(k => {
-        const b = document.getElementById(`t4_btn-${k}`);
-        if (b) b.className = k === key
-          ? 'px-3.5 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition bg-indigo-600 text-white shadow'
-          : 'px-3.5 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700';
-      });
-    }
-
-    function t4_toggleSpin() {
-      t4_spinning = !t4_spinning;
-      document.getElementById('t4_spinBtn').textContent = t4_spinning ? '⏸ Tạm dừng quay 24h' : '▶️ Tiếp tục quay 24h';
-    }
-
-    function t4_animate() {
-      if (t4_spinning && activeTab === 4) {
-        t4_phase += 0.025;
-        const c = Math.cos(t4_phase), s = Math.sin(t4_phase);
-        const r = (7.5 * (s < 0 ? 0.72 : 1.0)).toFixed(1), op = s < 0 ? 0.48 : 1.0;
-        const pA = document.getElementById('t4_personA'), pB = document.getElementById('t4_personB'), pC = document.getElementById('t4_personC');
-        if (pA && pB && pC) {
-          pA.setAttribute('cx', (460 + 40.1 * c).toFixed(1)); pA.setAttribute('r', r); pA.setAttribute('opacity', op);
-          pB.setAttribute('cx', (460 + 142.2 * c).toFixed(1)); pB.setAttribute('r', r); pB.setAttribute('opacity', op);
-          pC.setAttribute('cx', (460 + 40.1 * c).toFixed(1)); pC.setAttribute('r', r); pC.setAttribute('opacity', op);
-        }
-      }
-      requestAnimationFrame(t4_animate);
-    }
-
-    function t4_speakSim1() { const s = T4_SEASONS[t4_season]; startTTS('t4-sim1', '🔊 Hình 1: Quay 24 giờ', `${s.headline} ${s.obsA} ${s.obsB} ${s.obsC}`); }
-    function t4_speakTropics() { startTTS('t4-tropics', "🔊 Chí tuyến 23°27' & Đới nóng", "Khi chiếu đèn pin thẳng đứng 90 độ, ánh sáng gom vào vùng nhỏ nên rất nóng. Vì Trái Đất nghiêng đúng 23 độ 27 phút nên tia Mặt Trời vuông góc chỉ di chuyển giữa 23 độ 27 phút Bắc và 23 độ 27 phút Nam, tạo thành Đới nóng quanh năm."); }
-    function t4_speakPolar() { startTTS('t4-polar', "🔊 Vòng cực 66°33' & 2 Đới lạnh", "Vào ngày 22 tháng 6, cả chỏm mũ từ 66 độ 33 phút Bắc lên tới Cực Bắc nằm trọn bên vùng Sáng nên quay đủ 24 tiếng vẫn sáng, gọi là ngày dài 24 giờ. Cực Nam nằm trọn bên vùng Tối nên có đêm dài 24 giờ. Do nắng chiếu rất xiên nên hai vùng cực tạo thành 2 Đới lạnh băng tuyết quanh năm."); }
-    function t4_speak5Zones() { startTTS('t4-zones5', '🔊 5 Đới khí hậu', "4 đường vĩ tuyến đặc biệt chia Trái Đất thành 5 Đới khí hậu: chính giữa là 1 Đới nóng từ 23 độ 27 phút Bắc đến 23 độ 27 phút Nam; hai bên là 2 Đới ôn hoà đến 66 độ 33 phút; và hai đầu cực là 2 Đới lạnh."); }
-    function t4_speakFull() { startTTS('t4-full', '🔊 Toàn bộ Tab 4: Chí tuyến & Vòng cực', "Vì Trái Đất nghiêng 23 độ 27 phút, tia nắng vuông góc 90 độ chỉ chiếu xa nhất tới 23 độ 27 phút Bắc vào ngày 22 tháng 6 và 23 độ 27 phút Nam vào ngày 22 tháng 12, tạo nên Đới nóng ở giữa. Đồng thời từ vĩ tuyến 66 độ 33 phút lên hai cực có hiện tượng ngày dài 24 giờ Mặt Trời không lặn hoặc đêm dài 24 giờ, tạo nên 2 Đới lạnh."); }
-
-    // ==================== TAB 5 LOGIC: 4 MÙA, GẦN/XA & NGÀY NGẮN ĐÊM DÀI ====================
-    const T5_ORBITS = [
-      { title: "🌸 21/3 — XUÂN PHÂN", sub: "Tia nắng chiếu vuông góc ngay Xích đạo (0°).", vnSeason: "Mùa Xuân", vnDesc: "Mát mẻ, ngày đêm bằng nhau 12h.", auSeason: "Mùa Thu", auDesc: "Dịu mát, ngày đêm bằng nhau 12h." },
-      { title: "☀️ 22/6 — HẠ CHÍ", sub: "Bắc bán cầu ngả tối đa vào Mặt Trời (vuông góc 23°27'B).", vnSeason: "Mùa Hạ (Nóng)", vnDesc: "Nắng đứng bóng, ngày dài ~13,4h.", auSeason: "Mùa Đông (Lạnh)", auDesc: "Nắng xiên yếu, đêm dài hơn ngày." },
-      { title: "🍂 23/9 — THU PHÂN", sub: "Hai bán cầu nhận ánh sáng ngang nhau (vuông góc 0°).", vnSeason: "Mùa Thu", vnDesc: "Nắng dịu, ngày đêm bằng nhau 12h.", auSeason: "Mùa Xuân", auDesc: "Ấm dần lên đón mùa hè." },
-      { title: "❄️ 22/12 — ĐÔNG CHÍ", sub: "Bắc bán cầu ngả tối đa RA XA Mặt Trời (vuông góc 23°27'N).", vnSeason: "Mùa Đông (Lạnh)", vnDesc: "Nắng xiên, ngày ngắn ~10,8h + gió Đông Bắc.", auSeason: "Mùa Hạ (Nóng)", auDesc: "Người Úc đi tắm biển đón Giáng sinh!" }
-    ];
-    let t5_orbIdx = 1, t5_orbTimer = null;
-
-    function t5_selectOrbit(idx) {
-      t5_orbIdx = idx;
-      const s = T5_ORBITS[idx];
-      document.getElementById('t5_orbTitle').innerHTML = `<div class="text-sm font-extrabold text-amber-800 dark:text-amber-300">${s.title}</div><p class="text-base text-slate-700 dark:text-slate-300 mt-1">${s.sub}</p>`;
-      document.getElementById('t5_vnSeason').textContent = s.vnSeason;
-      document.getElementById('t5_vnDesc').textContent = s.vnDesc;
-      document.getElementById('t5_auSeason').textContent = s.auSeason;
-      document.getElementById('t5_auDesc').textContent = s.auDesc;
-      for (let i = 0; i < 4; i++) {
-        const r = document.getElementById(`t5_ring-${i}`), b = document.getElementById(`t5_orbBtn-${i}`);
-        if (r) r.setAttribute('opacity', i === idx ? '1' : '0');
-        if (b) b.className = i === idx
-          ? 'px-3 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition bg-indigo-600 text-white shadow'
-          : 'px-3 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700';
-      }
-    }
-
-    function t5_toggleAutoOrbit() {
-      const btn = document.getElementById('t5_autoBtn');
-      if (t5_orbTimer) { clearInterval(t5_orbTimer); t5_orbTimer = null; btn.textContent = '▶️ Tự động chạy 4 mùa'; }
-      else { btn.textContent = '⏸ Dừng chạy tự động'; t5_orbTimer = setInterval(() => t5_selectOrbit((t5_orbIdx + 1) % 4), 2500); }
-    }
-
-    function t5_setVnMode(mode) {
-      const isSummer = mode === 'summer';
-      document.getElementById('t5_vnBtn-summer').className = isSummer
-        ? 'px-3.5 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition bg-orange-500 text-white shadow'
-        : 'px-3.5 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
-      document.getElementById('t5_vnBtn-winter').className = !isSummer
-        ? 'px-3.5 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition bg-sky-600 text-white shadow'
-        : 'px-3.5 py-1.5 rounded-xl text-sm font-extrabold cursor-pointer transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
-
-      if (isSummer) {
-        document.getElementById('t5_vnSunGroup').setAttribute('transform', 'translate(0, 0)');
-        document.getElementById('t5_vnBeam').setAttribute('points', '205,40 255,40 265,175 195,175');
-        document.getElementById('t5_vnBeam').setAttribute('fill', 'rgba(251, 146, 60, 0.34)');
-        document.getElementById('t5_vnShadow').setAttribute('cx', '234');
-        document.getElementById('t5_vnShadow').setAttribute('rx', '12');
-        document.getElementById('t5_vnSvgTitle').textContent = '☀️ Mùa Hè VN: Mặt Trời lên cao gần đỉnh đầu (90°) → Nắng gom mạnh, bóng ngắn!';
-
-        document.getElementById('t5_vnReason1').className = 'p-3.5 rounded-2xl bg-orange-50 dark:bg-orange-950/35 border border-orange-200 dark:border-orange-800 text-base leading-relaxed';
-        document.getElementById('t5_vnReason1').innerHTML = '<strong>1. Góc chiếu cao gần 90° (Yếu tố số 1):</strong> Bắc bán cầu ngả vào Mặt Trời → nắng rọi thẳng từ đỉnh đầu xuống, nhiệt gom cực mạnh (dù Trái Đất đang ở xa Mặt Trời nhất 152 triệu km!).';
-        document.getElementById('t5_vnReason2').className = 'p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800 text-base leading-relaxed';
-        document.getElementById('t5_vnReason2').innerHTML = '<strong>2. Ban ngày DÀI hơn ban đêm:</strong> Mùa hè ở Hà Nội trời sáng tới ~13,4 tiếng (5h15 sáng đã nắng, gần 7h tối mới lặn) → mặt đất bị nung nóng rất lâu.';
-        document.getElementById('t5_vnReason3').className = 'p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800 text-base leading-relaxed';
-        document.getElementById('t5_vnReason3').innerHTML = '<strong>3. Gió mùa Tây Nam:</strong> Thổi từ biển và vùng nóng tới làm mùa hè Việt Nam nóng ẩm, mưa rào nhiều.';
-      } else {
-        document.getElementById('t5_vnSunGroup').setAttribute('transform', 'translate(-145, 58)');
-        document.getElementById('t5_vnBeam').setAttribute('points', '70,82 105,112 340,175 180,175');
-        document.getElementById('t5_vnBeam').setAttribute('fill', 'rgba(56, 189, 248, 0.24)');
-        document.getElementById('t5_vnShadow').setAttribute('cx', '275');
-        document.getElementById('t5_vnShadow').setAttribute('rx', '46');
-        document.getElementById('t5_vnSvgTitle').textContent = '❄️ Mùa Đông VN: Mặt Trời nằm thấp (chiếu xiên) → Nhiệt bị loãng, bóng rất dài!';
-
-        document.getElementById('t5_vnReason1').className = 'p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-800 text-base leading-relaxed';
-        document.getElementById('t5_vnReason1').innerHTML = '<strong>1. Góc chiếu XIÊN yếu (Yếu tố số 1):</strong> Bắc bán cầu ngả ra xa tia nắng → ánh sáng phải trải rộng ra diện tích lớn nên nhiệt bị loãng đi rất nhiều (dù Trái Đất đang ở GẦN Mặt Trời nhất 147 triệu km!).';
-        document.getElementById('t5_vnReason2').className = 'p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-800 text-base leading-relaxed';
-        document.getElementById('t5_vnReason2').innerHTML = '<strong>2. Ban ngày NGẮN, ban đêm DÀI:</strong> Mùa đông ở Hà Nội mới hơn 5h15 chiều đã tối mịt (sáng chỉ ~10,8 tiếng, tối hơn ~13,2 tiếng) → mặt đất chưa kịp ấm đã bị lạnh suốt đêm dài.';
-        document.getElementById('t5_vnReason3').className = 'p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/35 border border-cyan-200 dark:border-cyan-800 text-base leading-relaxed';
-        document.getElementById('t5_vnReason3').innerHTML = '<strong>3. Cộng thêm Gió mùa Đông Bắc:</strong> Các đợt không khí lạnh từ vùng Xi-bia (Nga) tràn xuống miền Bắc Việt Nam làm trời rét buốt thêm!';
-      }
-    }
-
-    function t5_speakPart1() { startTTS('t5-part1', '🔊 Phần 1: Vì sao có 4 mùa?', "Trái Đất có 4 mùa vì vừa quay quanh Mặt Trời, vừa có trục nghiêng 23 độ 27 phút cố định một hướng suốt cả năm. Nhờ vậy tháng 6 Bắc bán cầu ngả vào nắng thành mùa Hạ, còn tháng 12 lại ngả ra xa nắng thành mùa Đông."); }
-    function t5_speak4SeasonDist() { startTTS('t5-dist4', '🔊 Khoảng cách 4 mùa & cụ thể từ Việt Nam', "Khoảng cách thật từ Trái Đất đến Mặt Trời qua đủ 4 mùa như sau: Mùa Xuân ngày 21 tháng 3 là khoảng 149 triệu ki-lô-mét, ánh sáng bay tới Việt Nam mất 8 phút 17 giây. Mùa Hạ ngày 22 tháng 6 đến đầu tháng 7 là XA NHẤT, khoảng 152 phẩy 1 triệu ki-lô-mét, ánh sáng mất 8 phút 27 giây. Mùa Thu ngày 23 tháng 9 là khoảng 150 phẩy 1 triệu ki-lô-mét. Mùa Đông ngày 22 tháng 12 đến đầu tháng 1 lại là GẦN NHẤT, khoảng 147 phẩy 1 triệu ki-lô-mét, ánh sáng chỉ mất 8 phút 10 giây! Còn tính cụ thể từ Việt Nam đến Mặt Trời: vì bán kính Trái Đất chỉ 6 nghìn 371 ki-lô-mét, nhỏ hơn khoảng 23 nghìn 500 lần so với 150 triệu ki-lô-mét, giống như 2 đồng xu xếp chồng lên nhau so với chiều dài cả một sân bóng đá 100 mét! Nên buổi trưa Việt Nam gần Mặt Trời hơn tâm Trái Đất khoảng 6 nghìn ki-lô-mét, còn nửa đêm xa hơn khoảng 6 nghìn ki-lô-mét, coi như gần bằng khoảng cách từ Trái Đất đến Mặt Trời."); }
-    function t5_speakPart2() { startTTS('t5-part2', '🔊 Phần 2: Mùa đông VN gần hay xa Mặt Trời?', "Sự thật bất ngờ là vào tháng 1 mùa đông Việt Nam, Trái Đất lại ở GẦN Mặt Trời nhất, 147 triệu ki-lô-mét; còn tháng 7 mùa hè Việt Nam lại ở XA Mặt Trời nhất, 152 triệu ki-lô-mét! Mùa đông Việt Nam lạnh không phải vì xa Mặt Trời, mà vì Bắc bán cầu ngả ra xa khiến tia nắng chiếu xiên loãng nhiệt, ngày ngắn hơn đêm và có gió mùa Đông Bắc."); }
-    function t5_speakQuiz() { startTTS('t5-quiz', '🔊 Câu đố Việt Nam & nước Úc', "Bằng chứng chốt hạ: Đúng Giáng sinh tháng 12, ở Việt Nam mặc áo phao rét buốt còn ở nước Úc Nam bán cầu người ta mặc đồ bơi đi tắm biển 35 độ C! Vì mùa do độ nghiêng trục Trái Đất chứ không phải do gần hay xa Mặt Trời."); }
-    function t5_speakPart3() { startTTS('t5-part3', '🔊 Phần 3: Vì sao mùa đông VN ngày ngắn hơn đêm?', "Vào mùa đông 22 tháng 12, Cực Bắc ngả sang bên Tối nên vòng vĩ tuyến của Việt Nam bị đẩy lệch sâu sang vùng Tối. Khi Trái Đất tự quay 24 giờ, Việt Nam đi qua đoạn Sáng ngắn khoảng 10 phẩy 8 tiếng và đoạn Tối dài tới 13 phẩy 2 tiếng, nên mới hơn 5 giờ chiều trời đã tối. Sang mùa hè 22 tháng 6 thì ngược lại, ban ngày dài hơn 13 tiếng!"); }
-    function t5_speakFull() { startTTS('t5-full', '🔊 Toàn bộ Tab 5: 4 Mùa & Ngày ngắn đêm dài', "Tóm tắt 3 bí mật lớn: Thứ nhất, 4 mùa sinh ra do Trái Đất quay quanh Mặt Trời với trục nghiêng 23 độ 27 phút không đổi hướng. Thứ hai, mùa đông Việt Nam tháng 1 thực ra Trái Đất lại ở GẦN Mặt Trời nhất 147 triệu ki-lô-mét, trời lạnh là do nắng chiếu xiên, ngày ngắn và gió mùa Đông Bắc. Thứ ba, mùa đông Việt Nam ngày ngắn hơn đêm vì Cực Bắc ngả sang vùng Tối khiến vĩ tuyến Việt Nam bị kéo lấn sâu vào bóng tối."); }
-
-    // Initial render
-    const _origSelectChapter = selectChapter;
-    selectChapter = function(id) {
-      _origSelectChapter(id);
-      trackGeoProgress(id);
-    };
-    switchTab(1);
+    // Initial render (Atlas v3.0)
     renderChapterCards();
     renderDetailPanel();
     renderTab2();
     updateTiltSimulator(-23.45);
     updateFilterPills();
     renderLessonsTable();
-    t4_setSeason('june');
-    t4_animate();
-    t5_selectOrbit(1);
-    t5_setVnMode('winter');
+    applyGeoRoute(window.location.hash || '#tong-quan');
     if (window.SubjectProgress) {
       const rec = window.SubjectProgress.getLessonStars('diali-tong');
       const tag = document.getElementById('dialiProgressTag');
-      if (rec && rec.stars > 0 && tag) tag.textContent = `⭐ Kỉ lục khám phá: ${rec.stars}/5 sao`;
+      if (rec && rec.stars > 0 && tag && visitedGeoChapters.size === 0) {
+        tag.textContent = `⭐ Kỉ lục khám phá: ${rec.stars}/5 sao`;
+      }
     }
   </script>
 </body>
