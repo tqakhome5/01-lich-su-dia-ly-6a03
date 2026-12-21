@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
+  <title>Địa lí 6 · Chương 5: Nước trên Trái Đất (Bài 19–21) — Lớp 6A03</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] } } }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page antialiased" data-subject="dia-li">
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">🏠 Bản đồ tổng</a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="khtn-star-pill">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="copyLinkBtn" onclick="copyShareLink()" type="button" class="khtn-icon-btn">🔗 <span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1 w-full">
+    <section id="panel-ly-thuyet" class="space-y-6">
+      <div id="chTheoryMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 PHÒNG LAB SVG TƯƠNG TÁC · CHƯƠNG 5 (ADAPTIVE DUAL-AXIS)</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Mô phỏng Vòng Tuần Hoàn Lớn, Hệ Thống Sông &amp; Thuỷ triều Cường/Kém</h2>
+        <p class="text-base khtn-muted">Khải bấm chọn lần lượt 4 chế độ để quan sát ngay nước vận động ra sao từ đại dương lên mây, qua hệ thống sông và vì sao bầu nước thuỷ triều đổi hình khi Mặt Trăng đổi vị trí nhé!</p>
+      </div>
+
+      <div class="khtn-surface p-4 sm:p-5">
+        <div class="khtn-lab-split">
+          <div class="space-y-3">
+            <div class="khtn-svg-canvas">
+              <svg id="dia5LabSvg" viewBox="0 0 560 320" class="w-full h-auto" role="img" aria-label="Mô phỏng Vòng tuần hoàn nước, Hệ thống sông và Thuỷ triều cường, triều kém"></svg>
+            </div>
+            <div id="dia5LabProgress" class="text-sm font-bold khtn-muted">Đã khám phá: 1 / 4 mô hình (bấm đủ 4 nút để mở dấu ✅ Lab).</div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🎛️ Chọn mô hình để quan sát trực tiếp</div>
+            <div id="dia5ModeBtns" class="grid grid-cols-1 gap-2">
+              <button type="button" data-mode="0" class="khtn-cta min-h-[44px] justify-start text-left">1. Vòng tuần hoàn nước (4 khâu)</button>
+              <button type="button" data-mode="1" class="khtn-cta-subtle min-h-[44px] justify-start text-left">2. Hệ thống Sông (Phụ lưu · Sông chính · Chi lưu)</button>
+              <button type="button" data-mode="2" class="khtn-cta-subtle min-h-[44px] justify-start text-left">3. Triều cường (Thẳng hàng)</button>
+              <button type="button" data-mode="3" class="khtn-cta-subtle min-h-[44px] justify-start text-left">4. Triều kém (Vuông góc)</button>
+            </div>
+            <div id="dia5LabReadout" class="khtn-lab-readout space-y-2 text-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6">
+      <div id="chEssayMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden space-y-6">
+      <div id="chQuizMount" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/dia-ch05-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var MODES = [
+        {
+          title: 'VÒNG TUẦN HOÀN LỚN CỦA NƯỚC (4 KHÂU KHÉP KÍN)',
+          cause: 'Năng lượng Mặt Trời làm bốc hơi nước biển, gió thổi mây vào đất liền, trọng lực kéo mưa và dòng chảy về biển.',
+          fact: 'Kết nối 3 quyển: Đại dương (97,5% mặn) → Khí quyển → Lục địa (sông, hồ, nước ngầm) → Đại dương.',
+          takeaway: 'Cả sông, hồ và cây cối đều tham gia vòng tuần hoàn: nước không tự biến mất mà đổi trạng thái liên tục!',
+          svg: '<circle cx="76" cy="78" r="24" fill="var(--sub-nangcao)" opacity="0.9"/><text x="76" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sub-nangcao)">Mặt Trời</text>' +
+            '<ellipse cx="322" cy="74" rx="54" ry="20" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2.2"/><ellipse cx="366" cy="80" rx="34" ry="15" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2"/><text x="336" y="79" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sub-dia-li)">2. Ngưng tụ tạo mây</text>' +
+            '<path d="M318 100 L308 134 M342 100 L332 134 M366 100 L356 134 M388 100 L378 134" stroke="var(--sub-dia-li)" stroke-width="2.5" stroke-dasharray="5 3"/><text x="424" y="122" font-size="11.5" font-weight="800" fill="var(--sub-dia-li)">3. Mưa rơi</text>' +
+            '<polygon points="274,232 396,134 534,232" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><rect x="274" y="232" width="260" height="58" rx="6" fill="var(--surface-soft)" stroke="var(--border)"/>' +
+            '<rect x="24" y="216" width="256" height="74" rx="8" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2"/><text x="152" y="256" text-anchor="middle" font-size="13" font-weight="800" fill="var(--sub-dia-li)">BIỂN &amp; ĐẠI DƯƠNG (97,5%)</text>' +
+            '<path d="M132 212 Q144 134 260 76" fill="none" stroke="var(--sub-nangcao)" stroke-width="3" stroke-dasharray="6 4"/><polygon points="256,70 268,74 260,84" fill="var(--sub-nangcao)"/><text x="172" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sub-nangcao)">1. Bốc hơi ↑</text>' +
+            '<path d="M396 176 Q344 214 282 224" fill="none" stroke="var(--ok)" stroke-width="4" stroke-linecap="round"/><polygon points="286,217 274,225 288,231" fill="var(--ok)"/><text x="400" y="218" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ok)">4a. Dòng chảy mặt (Sông)</text>' +
+            '<path d="M430 236 Q424 266 286 266" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="5 3"/><polygon points="290,260 278,266 290,272" fill="var(--ink)"/><text x="412" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">4b. Ngấm → Dòng chảy ngầm → Biển</text>'
+        },
+        {
+          title: 'HỆ THỐNG SÔNG: LƯU VỰC · PHỤ LƯU · SÔNG CHÍNH · CHI LƯU',
+          cause: 'Nước mưa, nước ngầm, băng tuyết tan trong cùng một lưu vực gom về phụ lưu → đổ vào sông chính → tách qua chi lưu ra biển.',
+          fact: 'Ví dụ sông Hồng: Phụ lưu = sông Đà, sông Lô (đổ vào); Chi lưu = sông Đuống, sông Luộc (thoát ra biển).',
+          takeaway: 'Mùa lũ trùng nguồn cấp nước: Mưa → mùa mưa · Tuyết tan → mùa xuân · Băng tan → đầu mùa hạ.',
+          svg: '<ellipse cx="238" cy="176" rx="194" ry="102" fill="var(--surface-soft)" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/><text x="238" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="var(--muted)">RANH GIỚI LƯU VỰC SÔNG (vùng đất cấp nước thường xuyên)</text>' +
+            '<rect x="442" y="72" width="96" height="216" rx="10" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2"/><text x="490" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="var(--sub-dia-li)">BIỂN</text>' +
+            '<path d="M84 114 Q146 146 196 172" fill="none" stroke="var(--sub-dia-li)" stroke-width="3.5" stroke-linecap="round"/><path d="M108 240 Q168 210 218 182" fill="none" stroke="var(--sub-dia-li)" stroke-width="3.5" stroke-linecap="round"/><path d="M68 176 Q216 184 344 176" fill="none" stroke="var(--sub-dia-li)" stroke-width="8" stroke-linecap="round"/>' +
+            '<path d="M338 176 Q388 134 446 122" fill="none" stroke="var(--ok)" stroke-width="4" stroke-linecap="round"/><path d="M338 176 Q392 178 446 178" fill="none" stroke="var(--ok)" stroke-width="4.5" stroke-linecap="round"/><path d="M338 176 Q388 218 446 234" fill="none" stroke="var(--ok)" stroke-width="4" stroke-linecap="round"/>' +
+            '<rect x="64" y="122" width="114" height="24" rx="6" fill="var(--surface)" stroke="var(--sub-dia-li)"/><text x="121" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sub-dia-li)">Phụ lưu (đổ vào)</text>' +
+            '<rect x="190" y="194" width="132" height="26" rx="6" fill="var(--surface)" stroke="var(--ink)"/><text x="256" y="211" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">SÔNG CHÍNH</text>' +
+            '<rect x="336" y="242" width="102" height="24" rx="6" fill="var(--surface)" stroke="var(--ok)"/><text x="387" y="258" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ok)">Chi lưu (thoát ra)</text>'
+        },
+        {
+          title: 'TRIỀU CƯỜNG — MẶT TRỜI · TRÁI ĐẤT · MẶT TRĂNG THẲNG HÀNG',
+          cause: 'Lực hút của Mặt Trăng và Mặt Trời cùng nằm trên một đường thẳng nên cộng hưởng cực đại, kéo bầu nước biển phồng cao nhất!',
+          fact: 'Xảy ra 2 lần mỗi tháng vào ngày Trăng tròn và ngày Không trăng (mùng 1 &amp; rằm âm lịch).',
+          takeaway: 'Thẳng hàng = Lực hút cộng dồn → Nước dâng cao nhất, rút sâu nhất (Triều cường).',
+          svg: '<line x1="68" y1="168" x2="496" y2="168" stroke="var(--active-beacon)" stroke-width="2" stroke-dasharray="6 4"/><circle cx="88" cy="168" r="38" fill="var(--sub-nangcao)"/><text x="88" y="172" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Mặt Trời</text>' +
+            '<ellipse cx="298" cy="168" rx="88" ry="44" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2.6"/><circle cx="298" cy="168" r="30" fill="var(--ok)"/><text x="298" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Trái Đất</text>' +
+            '<circle cx="468" cy="168" r="16" fill="var(--ink)" opacity="0.85"/><text x="468" y="206" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">Mặt Trăng</text><text x="468" y="222" text-anchor="middle" font-size="10.5" fill="var(--muted)">(Trăng tròn / Không trăng)</text>' +
+            '<path d="M138 148 L194 148 M442 148 L398 148" stroke="var(--active-beacon)" stroke-width="3"/><text x="298" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="var(--active-beacon)">Lực hút cộng hưởng → Bầu nước dâng CỰC ĐẠI!</text>' +
+            '<rect x="74" y="252" width="412" height="32" rx="8" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)"/><text x="280" y="272" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">3 thiên thể THẲNG HÀNG → Triều cường (lên xuống lớn nhất tháng)</text>'
+        },
+        {
+          title: 'TRIỀU KÉM — MẶT TRỜI · TRÁI ĐẤT · MẶT TRĂNG VUÔNG GÓC (90°)',
+          cause: 'Lực hút của Mặt Trời (kéo ngang) và Mặt Trăng (kéo dọc) tác động theo hai phương vuông góc nên triệt tiêu nhau một phần.',
+          fact: 'Xảy ra 2 lần mỗi tháng vào các ngày Trăng khuyết (đầu tháng và cuối tháng).',
+          takeaway: 'Vuông góc 90° = Lực hút kéo lệch phương nhau → Nước dâng thấp, biên độ nhỏ nhất (Triều kém).',
+          svg: '<line x1="88" y1="192" x2="316" y2="192" stroke="var(--sub-nangcao)" stroke-width="2" stroke-dasharray="5 4"/><line x1="316" y1="74" x2="316" y2="192" stroke="var(--sub-dia-li)" stroke-width="2" stroke-dasharray="5 4"/><rect x="302" y="178" width="14" height="14" fill="none" stroke="var(--active-beacon)" stroke-width="2"/><text x="286" y="174" font-size="11" font-weight="800" fill="var(--active-beacon)">90°</text>' +
+            '<circle cx="88" cy="192" r="36" fill="var(--sub-nangcao)"/><text x="88" y="196" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Mặt Trời</text>' +
+            '<ellipse cx="316" cy="192" rx="48" ry="54" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2.4"/><circle cx="316" cy="192" r="30" fill="var(--ok)"/><text x="316" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Trái Đất</text>' +
+            '<circle cx="316" cy="78" r="15" fill="var(--muted)"/><path d="M316 63 A15 15 0 0 1 316 93 Z" fill="var(--ink)"/><text x="412" y="82" font-size="11.5" font-weight="800" fill="var(--ink)">Mặt Trăng (Trăng khuyết)</text><text x="448" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--sub-dia-li)">Bầu nước ít phồng</text>' +
+            '<rect x="74" y="260" width="412" height="30" rx="8" fill="var(--surface-soft)" stroke="var(--border)"/><text x="280" y="279" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">3 thiên thể VUÔNG GÓC → Triều kém (lên xuống nhỏ nhất tháng)</text>'
+        }
+      ];
+
+      var curMode = 0;
+      var visited = { 0: true };
+
+      function renderLab(idx) {
+        curMode = idx;
+        visited[idx] = true;
+        var m = MODES[idx];
+        var svg = document.getElementById('dia5LabSvg');
+        var ro = document.getElementById('dia5LabReadout');
+        var pr = document.getElementById('dia5LabProgress');
+        if (!svg || !ro) return;
+
+        svg.innerHTML =
+          '<rect x="4" y="4" width="552" height="312" rx="14" fill="var(--surface)" stroke="var(--border)"/>' +
+          '<text x="280" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="var(--sub-dia-li)">' + m.title + '</text>' +
+          m.svg;
+
+        ro.innerHTML =
+          '<div><strong>⚙️ Cơ chế hoạt động:</strong> ' + m.cause + '</div>' +
+          '<div><strong>📌 Dữ kiện chuẩn SGK:</strong> ' + m.fact + '</div>' +
+          '<div><strong>🔑 Chốt quy luật:</strong> ' + m.takeaway + '</div>';
+
+        document.querySelectorAll('#dia5ModeBtns [data-mode]').forEach(function (b) {
+          var on = parseInt(b.getAttribute('data-mode'), 10) === idx;
+          b.className = (on ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] justify-start text-left';
+        });
+
+        var done = Object.keys(visited).length;
+        if (pr) pr.textContent = done >= 4 ? '✅ Tuyệt vời! Khải đã khám phá đủ 4/4 mô hình Chương 5 (đã lưu tiến độ Lab).' : ('Đã khám phá: ' + done + ' / 4 mô hình (bấm đủ 4 nút để mở dấu ✅ Lab).');
+        if (done >= 4 && window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+          window.SubjectProgress.markTaskDone('dia-ch05-lab', true);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+      }
+
+      window.ChapterEngine.init({
+        id: 'dia-ch05',
+        code: 'Địa lí · Chương 5',
+        title: 'Nước trên Trái Đất',
+        principleTitle: 'Nguyên lý gốc Chương 5: Nước tuần hoàn không ngừng nối biển cả với đất liền',
+        principle: 'Dù <strong>97,5% là nước mặn</strong> và chỉ <strong>2,5% là nước ngọt</strong>, nước trên Trái Đất không đứng yên mà luôn luân chuyển khép kín qua <strong>vòng tuần hoàn lớn</strong> (bốc hơi → ngưng tụ → mưa → dòng chảy mặt &amp; ngầm → biển), nuôi dưỡng hệ thống sông, hồ, nước ngầm, băng hà và hoà vào 3 vận động sôi động của đại dương (sóng, thuỷ triều, dòng biển).',
+        ttsSummary: 'Địa lí lớp 6, Chương 5: Nước trên Trái Đất. Nguyên lý gốc: nước tuần hoàn không ngừng nối biển cả với đất liền. Thuỷ quyển gồm 97,5 phần trăm nước mặn và 2,5 phần trăm nước ngọt. Nước di chuyển qua vòng tuần hoàn lớn nuôi dưỡng sông, hồ, nước ngầm và băng hà. Biển và đại dương có độ muối trung bình 35 phần nghìn, nhiệt độ trung bình 17 độ C cùng ba vận động là sóng biển, thuỷ triều và dòng biển.',
+        bridge: {
+          prev: { href: 'dia-chuong-04-khi-hau.html#ly-thuyet', label: 'Ch.4 · Khí hậu & Biến đổi KH' },
+          why: 'Có nước và khí hậu thì đất mới hình thành và sinh vật mới phát triển thành các đới thiên nhiên ở Chương 6.',
+          next: { href: 'dia-chuong-06-dat-sinh-vat.html#ly-thuyet', label: 'Ch.6 · Đất & Sinh vật' }
+        },
+        lessons: (window.LSDL6_CHAPTER_LESSONS && window.LSDL6_CHAPTER_LESSONS['dia-ch05']) || [],
+        formulaHeading: '🙈 Bảng Thông số Vàng Chương 5 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Thành phần / Hiện tượng', 'Con số & Quy luật chuẩn SGK', 'Ví dụ & Mẹo nhớ nhanh'],
+        formulaTable: [
+          ['Tỉ lệ Thuỷ quyển', 'Nước mặn 97,5% · Nước ngọt 2,5% (Băng 68,7% · Nước ngầm 30,1% · Nước mặt 1,2%)', 'Nước mặt dùng trực tiếp rất ít → phải tiết kiệm'],
+          ['Vòng tuần hoàn lớn', 'Bốc hơi → Ngưng tụ tạo mây → Mưa trên lục địa → Dòng chảy mặt &amp; ngầm → Biển', 'Nối liền 3 nơi: Đại dương – Khí quyển – Lục địa'],
+          ['Hệ thống sông &amp; Mùa lũ', 'Sông chính + Phụ lưu (đổ vào) + Chi lưu (thoát ra); Mưa→mùa mưa, Tuyết→xuân, Băng→đầu hạ', 'Sông Hồng: Phụ (Đà, Lô) · Chi (Đuống, Luộc)'],
+          ['Nước ngầm &amp; Băng hà', 'Nước ngầm: sinh hoạt, tưới, chống sụt lún · Băng hà: 10% lục địa (99% cực), ~70% nước ngọt', 'Băng hà điều hoà nhiệt độ Trái Đất &amp; ít ô nhiễm'],
+          ['Độ muối &amp; Nhiệt độ biển', 'TB: 35‰ &amp; ~17°C · Nhiệt đới: 35–36‰ &amp; 24–27°C · Ôn đới: 34–35‰ &amp; 16–18°C', 'Nhiệt đới ấm hơn và mặn hơn vùng biển ôn đới'],
+          ['3 vận động nước biển', 'Sóng (gió; sóng thần: động đất) · Thuỷ triều (Mặt Trăng, Mặt Trời) · Dòng biển (gió thường xuyên)', 'Triều cường: thẳng hàng · Triều kém: vuông góc']
+        ],
+        traps: [
+          { title: 'Bẫy 1 · Nhầm 68,7% băng với toàn bộ thuỷ quyển', wrong: 'Cho rằng băng chiếm 68,7% toàn bộ nước trên Trái Đất.', right: 'Toàn thuỷ quyển: <strong>97,5% mặn – 2,5% ngọt</strong>. Con số <strong>68,7% là tỉ lệ băng trong riêng 2,5% nước ngọt</strong>.' },
+          { title: 'Bẫy 2 · Đảo ngược Phụ lưu và Chi lưu', wrong: 'Gọi sông Đuống, sông Luộc là phụ lưu của sông Hồng.', right: '<strong>Phụ lưu</strong> (Đà, Lô) = đổ nước <strong>VÀO</strong> sông chính; <strong>Chi lưu</strong> (Đuống, Luộc) = chia nhánh thoát nước <strong>RA</strong> biển.' },
+          { title: 'Bẫy 3 · Nhầm ngày Trăng của Triều cường / Triều kém &amp; nguyên nhân Sóng thần', wrong: 'Nghĩ sóng thần do gió bão to, hoặc triều cường xảy ra ngày trăng khuyết.', right: '<strong>Sóng thần</strong> do <strong>động đất/núi lửa ngầm</strong>. <strong>Triều cường</strong> vào ngày <strong>trăng tròn/không trăng (thẳng hàng)</strong>; <strong>Triều kém</strong> ngày <strong>trăng khuyết (vuông góc)</strong>.' }
+        ],
+        essays: [
+          {
+            id: 'dia5-es1', badge: 'Bài 19 · Chuẩn SGK',
+            title: 'Mô tả vòng tuần hoàn lớn của nước và giải thích vì sao nước ngọt có thể sử dụng trực tiếp lại rất ít?',
+            hint: 'Đi đủ 4 khâu của vòng tuần hoàn lớn, rồi dẫn đúng 2 tầng tỉ lệ 97,5% – 2,5% và 68,7% – 30,1% – 1,2%.',
+            steps: [
+              '<strong>Bước 1 — Vòng tuần hoàn lớn:</strong> Mặt Trời làm nước biển (và sông, hồ) <strong>bốc hơi</strong> → lên cao gặp lạnh <strong>ngưng tụ</strong> tạo mây, gió đưa vào đất liền → gây <strong>mưa</strong> → tạo <strong>dòng chảy mặt</strong> và ngấm thành <strong>dòng chảy ngầm</strong> chảy trở về biển.',
+              '<strong>Bước 2 — Tỉ lệ thuỷ quyển:</strong> Nước mặn chiếm tới <strong>97,5%</strong>; nước ngọt chỉ chiếm <strong>2,5%</strong>.',
+              '<strong>Bước 3 — Chốt nguyên nhân khan hiếm:</strong> Trong 2,5% nước ngọt đó, băng chiếm 68,7% và nước ngầm 30,1%, nên nước mặt dễ khai thác chỉ chiếm <strong>1,2%</strong> và đang bị đe doạ bởi ô nhiễm.'
+            ]
+          },
+          {
+            id: 'dia5-es2', badge: 'Bài 20 · Trọng tâm thi',
+            title: 'Nêu lợi ích của việc sử dụng tổng hợp nước sông, hồ (kèm ví dụ hồ thuỷ điện Hoà Bình) và vai trò của nước ngầm, băng hà.',
+            hint: 'Tách 3 đoạn mạch lạc: (1) Tổng hợp sông hồ + hồ Hoà Bình; (2) Nước ngầm; (3) Băng hà.',
+            steps: [
+              '<strong>Bước 1 — Sử dụng tổng hợp sông, hồ:</strong> Giúp đạt <strong>hiệu quả kinh tế cao, hạn chế lãng phí và bảo vệ nguồn nước</strong>. Ví dụ <strong>hồ thuỷ điện Hoà Bình</strong> (sông Đà) vừa phát điện, chống lũ đồng bằng sông Hồng, tưới nông nghiệp, vừa phát triển giao thông thuỷ, du lịch và nuôi cá lồng.',
+              '<strong>Bước 2 — Vai trò nước ngầm:</strong> Cung cấp nước sinh hoạt và tưới tiêu quan trọng; ổn định dòng chảy sông ngòi; cố định lớp đất đá bên trên, <strong>ngăn chặn sụt lún</strong>.',
+              '<strong>Bước 3 — Vai trò băng hà:</strong> Điều hoà nhiệt độ Trái Đất, cấp nước cho sông ngòi và dự trữ gần <strong>70% nước ngọt</strong> ít bị ô nhiễm.'
+            ]
+          },
+          {
+            id: 'dia5-es3', badge: 'Bài 21 · Vận dụng 9–10đ', level: 'adv',
+            title: 'Phân biệt sóng biển, thuỷ triều và dòng biển. Vì sao nơi dòng biển nóng gặp dòng biển lạnh lại có nhiều hải sản?',
+            hint: 'Chốt gọn Biểu hiện + Nguyên nhân của cả 3 vận động, sau đó giải thích điều kiện sống của sinh vật biển nơi giao nhau.',
+            steps: [
+              '<strong>Bước 1 — Sóng biển &amp; Thuỷ triều:</strong> <strong>Sóng biển</strong> là dao động tại chỗ của nước do <strong>gió</strong> (sóng thần do động đất/núi lửa ngầm). <strong>Thuỷ triều</strong> là nước biển dâng cao – hạ thấp hằng ngày do <strong>lực hút Mặt Trăng, Mặt Trời và lực li tâm Trái Đất</strong> (triều cường thẳng hàng, triều kém vuông góc).',
+              '<strong>Bước 2 — Dòng biển:</strong> Là các dòng nước chảy trong đại dương do <strong>gió thường xuyên</strong>; dòng nóng từ vĩ độ thấp → cao (ven bờ ấm, mưa nhiều), dòng lạnh từ vĩ độ cao → thấp (ven bờ mát/lạnh, ít mưa).',
+              '<strong>Bước 3 — Nơi gặp nhau giàu hải sản:</strong> Dòng nóng và dòng lạnh giao nhau giúp hoà trộn nhiệt độ, giàu nguồn thức ăn (sinh vật phù du) nên tập trung rất nhiều loài cá và hải sản quý.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 19 · Thuỷ quyển', q: 'Trong 2,5% nước ngọt của Trái Đất, hai thành phần chiếm tỉ lệ áp đảo (tổng cộng 98,8%) là gì?', opts: ['Sông và hồ', 'Băng (68,7%) và nước dưới đất (30,1%)', 'Hơi nước và đầm lầy', 'Nước biển và nước sông'], ans: 1, exp: 'Trong 2,5% nước ngọt: băng chiếm 68,7% và nước dưới đất (nước ngầm) chiếm 30,1%; nước mặt chỉ chiếm 1,2%.' },
+          { tag: 'Bài 20 · Hệ thống sông', q: 'Cặp sông nào sau đây đều là CHI LƯU (thoát nước ra biển) của hệ thống sông Hồng?', opts: ['Sông Đà và sông Lô', 'Sông Đuống và sông Luộc', 'Sông Đà và sông Đuống', 'Sông Lô và sông Luộc'], ans: 1, exp: 'Sông Đà, sông Lô là phụ lưu (đổ vào); còn sông Đuống, sông Luộc là chi lưu (thoát nước ra biển).' },
+          { tag: 'Bài 20 · Mùa lũ', q: 'Một con sông ở vùng ôn đới lạnh có nguồn cấp nước chủ yếu từ tuyết tan sẽ có mùa lũ vào mùa nào?', opts: ['Mùa xuân', 'Cuối mùa thu', 'Mùa đông', 'Giữa mùa khô'], ans: 0, exp: 'Nguồn nước mưa → lũ mùa mưa; tuyết tan → lũ mùa xuân; băng tan → lũ đầu mùa hạ.' },
+          { tag: 'Bài 21 · Biển &amp; Đại dương', q: 'So với vùng biển ôn đới, vùng biển nhiệt đới có đặc điểm nào đúng chuẩn SGK?', opts: ['Nhiệt độ thấp hơn và độ muối thấp hơn', 'Nhiệt độ cao hơn (24–27°C) và độ muối cao hơn (35–36‰)', 'Nhiệt độ cao hơn nhưng độ muối thấp hơn nhiều', 'Nhiệt độ và độ muối hoàn toàn bằng nhau'], ans: 1, exp: 'Biển nhiệt đới 24–27°C và 35–36‰; biển ôn đới 16–18°C và 34–35‰.' },
+          { tag: 'Vận dụng · Đổi bối cảnh', q: 'Đang đi dạo trên bãi biển bỗng thấy mực nước rút ra xa cực nhanh, nổi bong bóng và chim bay tán loạn. Khải cần làm gì ngay?', opts: ['Chạy ra bãi cát vừa lộ để nhặt vỏ ốc và cá mắc cạn', 'Đứng sát mép nước quay video vì đây là triều kém bình thường', 'Báo ngay nguy cơ sóng thần cho mọi người và chạy thật nhanh lên chỗ cao xa bờ', 'Ngồi yên trên bãi biển chờ sóng lặng'], ans: 2, exp: 'Nước biển hạ nhanh đột ngột, nổi bong bóng và chim hoảng loạn là dấu hiệu sắp có sóng thần — phải báo động và chạy ngay lên chỗ cao xa bờ.' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('#dia5ModeBtns [data-mode]').forEach(function (btn) {
+            btn.addEventListener('click', function () { renderLab(parseInt(btn.getAttribute('data-mode'), 10)); });
+          });
+          renderLab(0);
+        },
+        onLabShow: function () { renderLab(curMode); }
+      });
+    })();
+  </script>
+</body>
+</html>

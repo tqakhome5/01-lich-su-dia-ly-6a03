@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
+  <title>Địa lí 6 · Chương 6: Đất và sinh vật trên Trái Đất (Bài 22–26) — Lớp 6A03</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page antialiased" data-subject="dia-li">
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">🏠 Bản đồ tổng</a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="khtn-star-pill">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="copyLinkBtn" onclick="copyShareLink()" type="button" class="khtn-icon-btn">🔗 <span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1 w-full">
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 PHÒNG LAB SVG TƯƠNG TÁC · CHƯƠNG 6 (ADAPTIVE DUAL-AXIS)</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Phẫu diện 4 Tầng Đất &amp; 3 Đới Thiên Nhiên (4 Tầng Rừng Nhiệt Đới)</h2>
+        <p class="text-base khtn-muted">Khải bấm từng nút bên phải để quan sát trực tiếp mặt cắt 4 tầng đất và cấu trúc thảm thực vật, nhóm đất, khí hậu cùng sinh vật tiêu biểu ở 3 đới thiên nhiên nhé!</p>
+      </div>
+      <div class="khtn-surface p-4 sm:p-5">
+        <div class="khtn-lab-split">
+          <div class="space-y-3">
+            <div class="khtn-svg-canvas">
+              <svg id="ch6LabSvg" viewBox="0 0 560 320" class="w-full h-auto" role="img" aria-label="Mô phỏng phẫu diện 4 tầng đất và 3 đới thiên nhiên"></svg>
+            </div>
+            <div id="ch6LabProgress" class="text-sm font-bold khtn-muted">Đã khám phá: 1 / 4 chế độ (bấm đủ 4 nút để mở dấu ✅ Lab).</div>
+          </div>
+          <div class="space-y-3.5">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🎛️ Chọn mẫu phẫu diện &amp; đới thiên nhiên</div>
+            <div id="ch6ModeBtns" class="grid grid-cols-1 gap-2">
+              <button type="button" data-mode="0" class="khtn-cta min-h-[44px] justify-start text-left">1. Phẫu diện 4 tầng đất</button>
+              <button type="button" data-mode="1" class="khtn-cta-subtle min-h-[44px] justify-start text-left">2. Đới nóng · Rừng nhiệt đới 4 tầng</button>
+              <button type="button" data-mode="2" class="khtn-cta-subtle min-h-[44px] justify-start text-left">3. Đới ôn hoà · Rừng lá rộng &amp; lá kim</button>
+              <button type="button" data-mode="3" class="khtn-cta-subtle min-h-[44px] justify-start text-left">4. Đới lạnh · Đài nguyên &amp; Băng tuyết</button>
+            </div>
+            <div id="ch6LabReadout" class="khtn-lab-readout space-y-2 text-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-6"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/dia-ch06-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var MODES = [
+        {
+          climate: '5 nhân tố tạo đất: Đá mẹ · Khí hậu · Sinh vật · Địa hình · Thời gian (+ Con người)',
+          soil: '4 thành phần: Hạt khoáng 45% · Không khí 25% · Nước 25% · Chất hữu cơ (mùn) 5%',
+          bio: 'Tầng hữu cơ &amp; tầng đất mặt (chứa mùn) nuôi trực tiếp rễ cây, vi sinh vật &amp; động vật đất.',
+          takeaway: 'Dù chất hữu cơ chỉ chiếm 5% nhưng quyết định độ phì — giữ rừng &amp; phủ xanh đồi trọc là bảo vệ tầng đất mặt!',
+          svg:
+            '<text x="280" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--sub-dia-li)">PHẪU DIỆN 4 TẦNG ĐẤT &amp; TỈ LỆ THÀNH PHẦN (BÀI 22)</text>' +
+            '<path d="M55 64 Q64 42 74 64 M98 64 Q108 38 118 64 M156 64 Q166 44 176 64 M218 64 Q228 40 238 64" stroke="var(--ok)" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+            '<rect x="28" y="64" width="268" height="30" rx="6" fill="var(--ok)" opacity="0.28" stroke="var(--ok)"/><text x="162" y="83" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">1. Tầng hữu cơ (lá rụng, thảm mục)</text>' +
+            '<rect x="28" y="98" width="268" height="58" rx="6" fill="var(--sub-lich-su-soft)" stroke="var(--sub-lich-su)" stroke-width="2"/><path d="M98 98 L94 128 M98 108 L112 126 M218 98 L214 134 M218 110 L200 128" stroke="var(--sub-lich-su)" stroke-width="2" fill="none"/>' +
+            '<text x="162" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sub-lich-su)">2. Tầng đất mặt (chứa mùn)</text><text x="162" y="142" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">Giàu dinh dưỡng · Rễ cây phát triển mạnh</text>' +
+            '<rect x="28" y="160" width="268" height="58" rx="6" fill="var(--sub-nangcao-soft)" stroke="var(--sub-nangcao)"/><text x="162" y="186" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">3. Tầng tích tụ</text><text x="162" y="204" text-anchor="middle" font-size="10.5" fill="var(--muted)">Màu nâu sẫm · Tích tụ chất rửa trôi từ trên</text>' +
+            '<rect x="28" y="222" width="268" height="60" rx="6" fill="var(--surface-soft)" stroke="var(--muted)" stroke-width="1.8"/><polygon points="56,246 76,238 84,258 60,266" fill="var(--muted)" opacity="0.45"/><polygon points="244,240 272,248 264,268 238,262" fill="var(--muted)" opacity="0.45"/>' +
+            '<text x="162" y="248" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">4. Tầng đá mẹ</text><text x="162" y="266" text-anchor="middle" font-size="10.5" fill="var(--muted)">Lẫn mảnh đá vụn · Nguồn sinh hạt khoáng</text>' +
+            '<rect x="314" y="64" width="218" height="218" rx="12" fill="var(--surface-soft)" stroke="var(--border)"/><text x="423" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sub-dia-li)">4 THÀNH PHẦN CỦA ĐẤT</text>' +
+            '<text x="330" y="114" font-size="11.5" font-weight="800" fill="var(--sub-lich-su)">Hạt khoáng: 45%</text><rect x="330" y="121" width="186" height="14" rx="7" fill="var(--surface)"/><rect x="330" y="121" width="84" height="14" rx="7" fill="var(--sub-lich-su)"/>' +
+            '<text x="330" y="156" font-size="11.5" font-weight="800" fill="var(--sub-dia-li)">Nước: 25%</text><rect x="330" y="163" width="186" height="14" rx="7" fill="var(--surface)"/><rect x="330" y="163" width="47" height="14" rx="7" fill="var(--sub-dia-li)"/>' +
+            '<text x="330" y="198" font-size="11.5" font-weight="800" fill="var(--muted)">Không khí: 25%</text><rect x="330" y="205" width="186" height="14" rx="7" fill="var(--surface)"/><rect x="330" y="205" width="47" height="14" rx="7" fill="var(--muted)"/>' +
+            '<text x="330" y="240" font-size="11.5" font-weight="800" fill="var(--ok)">Chất hữu cơ (mùn): 5%</text><rect x="330" y="247" width="186" height="14" rx="7" fill="var(--surface)"/><rect x="330" y="247" width="16" height="14" rx="7" fill="var(--ok)"/>' +
+            '<text x="280" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">3 nhóm đất điển hình: Đỏ vàng nhiệt đới · Đen thảo nguyên (tốt nhất) · Pốt dôn</text>'
+        },
+        {
+          climate: 'Giữa 2 chí tuyến (có Việt Nam) · Nhiệt TB năm &gt; 21°C, mưa &gt; 1 700 mm (rừng nhiệt đới)',
+          soil: 'Đất đỏ vàng nhiệt đới (fe-ra-lit): tầng dày, giàu oxit sắt–nhôm, tương đối chua',
+          bio: 'Rừng mưa 4–5 tầng (A-ma-dôn tạo ~20% O₂), rừng gió mùa (rụng lá mùa khô), xa van · Khỉ, vượn, voọc, voi, sư tử.',
+          takeaway: 'Cảnh quan đới nóng đổi chủ yếu theo chế độ mưa; rừng có 4–5 tầng vì cây mọc dày phải xếp tầng tranh ánh sáng!',
+          svg:
+            '<text x="280" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--active-beacon)">ĐỚI NÓNG · CẤU TRÚC 4 TẦNG RỪNG NHIỆT ĐỚI (BÀI 24–25)</text>' +
+            '<circle cx="496" cy="64" r="22" fill="var(--sub-nangcao)" opacity="0.85"/><rect x="24" y="242" width="318" height="36" rx="8" fill="var(--sub-lich-su-soft)" stroke="var(--sub-lich-su)"/>' +
+            '<text x="183" y="264" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--sub-lich-su)">Đất đỏ vàng nhiệt đới (fe-ra-lit) · Rễ bạnh vè lớn</text>' +
+            '<line x1="88" y1="84" x2="88" y2="242" stroke="var(--sub-lich-su)" stroke-width="8"/><ellipse cx="88" cy="74" rx="46" ry="22" fill="var(--ok)"/>' +
+            '<line x1="176" y1="120" x2="176" y2="242" stroke="var(--sub-lich-su)" stroke-width="6"/><ellipse cx="176" cy="116" rx="58" ry="26" fill="var(--ok)" opacity="0.85"/>' +
+            '<line x1="258" y1="158" x2="258" y2="242" stroke="var(--sub-lich-su)" stroke-width="5"/><ellipse cx="258" cy="156" rx="40" ry="20" fill="var(--ok)" opacity="0.65"/>' +
+            '<ellipse cx="132" cy="226" rx="44" ry="15" fill="var(--ok)" opacity="0.48"/><ellipse cx="298" cy="228" rx="34" ry="13" fill="var(--ok)" opacity="0.48"/>' +
+            '<path d="M116 90 Q144 138 170 128 Q194 176 238 170" stroke="var(--sub-nangcao)" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/>' +
+            '<rect x="356" y="96" width="180" height="36" rx="8" fill="var(--surface-soft)" stroke="var(--ok)"/><text x="446" y="112" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ok)">Tầng 1: Cây vượt tán (&gt;40m)</text><text x="446" y="126" text-anchor="middle" font-size="9.5" fill="var(--ink)">Đón ánh nắng trực tiếp</text>' +
+            '<rect x="356" y="138" width="180" height="36" rx="8" fill="var(--surface-soft)" stroke="var(--border)"/><text x="446" y="154" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ink)">Tầng 2: Tán rừng rậm rạp</text><text x="446" y="168" text-anchor="middle" font-size="9.5" fill="var(--muted)">Khỉ, vượn, voọc, chim ăn quả</text>' +
+            '<rect x="356" y="180" width="180" height="36" rx="8" fill="var(--surface-soft)" stroke="var(--border)"/><text x="446" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ink)">Tầng 3: Cây gỗ nhỏ &amp; dây leo</text><text x="446" y="210" text-anchor="middle" font-size="9.5" fill="var(--muted)">Phong lan, tầm gửi bám thân</text>' +
+            '<rect x="356" y="222" width="180" height="36" rx="8" fill="var(--surface-soft)" stroke="var(--border)"/><text x="446" y="238" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ink)">Tầng 4–5: Cây bụi &amp; cỏ thấp</text><text x="446" y="252" text-anchor="middle" font-size="9.5" fill="var(--muted)">Cây ưa bóng râm sát mặt đất</text>' +
+            '<text x="280" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Rừng mưa (4–5 tầng, xanh quanh năm) ↔ Rừng gió mùa VN (rụng lá mùa khô) · Xa van</text>'
+        },
+        {
+          climate: 'Chí tuyến → Vòng cực (2 đới) · Khí hậu trung gian, 4 mùa rõ rệt; chịu dòng biển nóng &amp; gió Tây ôn đới',
+          soil: 'Đất đen thảo nguyên ôn đới (tốt nhất thế giới) &amp; Đất pốt dôn (rừng Tai-ga, chua, nghèo mùn)',
+          bio: 'Rừng lá rộng, thảo nguyên, rừng Tai-ga lá kim (9% diện tích Trái Đất: thông, vân sam) · Sóc, gấu nâu, sói, hổ Xi-bia.',
+          takeaway: 'Đới ôn hoà nổi bật với nhịp đổi sắc 4 mùa rõ rệt và dải rừng Tai-ga lá kim rộng nhất hành tinh trên đất pốt dôn.',
+          svg:
+            '<text x="280" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ok)">ĐỚI ÔN HOÀ · RỪNG LÁ RỘNG 4 MÙA &amp; RỪNG TAI-GA LÁ KIM</text>' +
+            '<rect x="24" y="48" width="246" height="190" rx="12" fill="var(--surface-soft)" stroke="var(--sub-nangcao)"/><text x="147" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--sub-nangcao)">RỪNG LÁ RỘNG &amp; THẢO NGUYÊN</text>' +
+            '<line x1="94" y1="140" x2="94" y2="210" stroke="var(--sub-lich-su)" stroke-width="6"/><ellipse cx="94" cy="128" rx="34" ry="26" fill="var(--sub-nangcao)" opacity="0.82"/>' +
+            '<line x1="186" y1="146" x2="186" y2="210" stroke="var(--sub-lich-su)" stroke-width="6"/><ellipse cx="186" cy="134" rx="32" ry="24" fill="var(--ok)" opacity="0.8"/>' +
+            '<rect x="38" y="206" width="218" height="22" rx="6" fill="var(--ink)" opacity="0.78"/><text x="147" y="221" text-anchor="middle" font-size="10" font-weight="800" fill="var(--surface)">Đất đen thảo nguyên (giàu mùn, tốt nhất)</text>' +
+            '<rect x="290" y="48" width="246" height="190" rx="12" fill="var(--surface-soft)" stroke="var(--ok)"/><text x="413" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ok)">RỪNG TAI-GA LÁ KIM (9% TRÁI ĐẤT)</text>' +
+            '<polygon points="354,96 326,184 382,184" fill="var(--ok)"/><rect x="350" y="184" width="8" height="22" fill="var(--sub-lich-su)"/>' +
+            '<polygon points="414,88 384,184 444,184" fill="var(--ok)" opacity="0.85"/><rect x="410" y="184" width="8" height="22" fill="var(--sub-lich-su)"/>' +
+            '<polygon points="472,102 446,184 498,184" fill="var(--ok)" opacity="0.7"/><rect x="468" y="184" width="8" height="22" fill="var(--sub-lich-su)"/>' +
+            '<rect x="304" y="206" width="218" height="22" rx="6" fill="var(--muted)" opacity="0.35" stroke="var(--muted)"/><text x="413" y="221" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)">Đất pốt dôn (chua, nghèo mùn)</text>' +
+            '<rect x="24" y="250" width="512" height="52" rx="10" fill="var(--surface-soft)" stroke="var(--border)"/><text x="280" y="271" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">Khí hậu trung gian · 4 mùa Xuân – Hạ – Thu – Đông rõ rệt</text><text x="280" y="291" text-anchor="middle" font-size="11" fill="var(--muted)">Thực vật: thông, linh sam, vân sam, tuyết tùng · Động vật: sóc, nhím, gấu nâu, sói, hổ Xi-bia</text>'
+        },
+        {
+          climate: 'Vòng cực → Hai cực Bắc &amp; Nam (2 đới) · Xứ sở băng tuyết, khí hậu vô cùng khắc nghiệt, mùa hạ ngắn ngủi',
+          soil: 'Tầng đất đài nguyên rất mỏng, phần lớn thời gian bị đóng băng',
+          bio: 'Thực vật thấp lùn: rêu, địa y, cây thân thảo mùa hạ ngắn · Động vật: gấu trắng (Bắc Cực), chim cánh cụt (Nam Cực), tuần lộc.',
+          takeaway: 'Cái lạnh khắc nghiệt khiến cây gỗ lớn không mọc nổi — chỉ rêu, địa y và động vật có lớp mỡ/lông dày hoặc di cư mới trụ vững.',
+          svg:
+            '<text x="280" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--sub-dia-li)">ĐỚI LẠNH · CẢNH QUAN ĐÀI NGUYÊN &amp; XỨ SỞ BĂNG TUYẾT</text>' +
+            '<polygon points="36,196 146,84 246,196" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2"/><polygon points="168,196 290,72 414,196" fill="var(--surface)" stroke="var(--sub-dia-li)" stroke-width="2"/><polygon points="354,196 456,98 532,196" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2"/>' +
+            '<path d="M114 117 L146 84 L178 117 L160 112 L146 122 L132 112 Z" fill="var(--surface)"/><path d="M254 108 L290 72 L326 108 L308 102 L290 114 L272 102 Z" fill="var(--sub-dia-li-soft)"/>' +
+            '<rect x="24" y="196" width="512" height="22" rx="6" fill="var(--ok)" opacity="0.28" stroke="var(--ok)"/><text x="280" y="211" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">Thảm thực vật đài nguyên thấp lùn: Rêu · Địa y · Cây thân thảo (mùa hạ ngắn)</text>' +
+            '<rect x="24" y="222" width="512" height="26" rx="6" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)"/><text x="280" y="239" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sub-dia-li)">Tầng đất đài nguyên mỏng · Lớp băng giá vĩnh cửu bên dưới</text>' +
+            '<rect x="24" y="256" width="248" height="46" rx="9" fill="var(--surface-soft)" stroke="var(--border)"/><text x="148" y="276" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">❄️ Vùng cực Bắc</text><text x="148" y="294" text-anchor="middle" font-size="10.5" fill="var(--muted)">Gấu trắng · Tuần lộc · Ngỗng trời</text>' +
+            '<rect x="288" y="256" width="248" height="46" rx="9" fill="var(--surface-soft)" stroke="var(--border)"/><text x="412" y="276" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">🧊 Vùng cực Nam</text><text x="412" y="294" text-anchor="middle" font-size="10.5" fill="var(--muted)">Chim cánh cụt · Hải cẩu thích nghi lạnh</text>'
+        }
+      ];
+
+      var labCur = 0;
+      var visited = { 0: true };
+
+      function renderLab(idx) {
+        labCur = idx;
+        visited[idx] = true;
+        var m = MODES[idx];
+        var svg = document.getElementById('ch6LabSvg');
+        var ro = document.getElementById('ch6LabReadout');
+        var pr = document.getElementById('ch6LabProgress');
+        if (!svg || !ro) return;
+
+        svg.innerHTML = '<rect x="4" y="4" width="552" height="312" rx="14" fill="var(--surface)" stroke="var(--border)"/>' + m.svg;
+        ro.innerHTML =
+          '<div><strong>🌡️ Khí hậu / Nhân tố:</strong> ' + m.climate + '</div>' +
+          '<div><strong>🪨 Nhóm đất / Thành phần:</strong> ' + m.soil + '</div>' +
+          '<div><strong>🌿 Sinh vật tiêu biểu:</strong> ' + m.bio + '</div>' +
+          '<div><strong>🔑 Chốt nguyên lý:</strong> ' + m.takeaway + '</div>';
+
+        document.querySelectorAll('#ch6ModeBtns [data-mode]').forEach(function (b) {
+          var on = parseInt(b.getAttribute('data-mode'), 10) === idx;
+          b.className = (on ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] justify-start text-left';
+        });
+
+        var done = Object.keys(visited).length;
+        if (pr) {
+          pr.textContent = done >= 4
+            ? '✅ Tuyệt vời! Khải đã khám phá đủ 4/4 chế độ phẫu diện đất & đới thiên nhiên (đã lưu tiến độ Lab).'
+            : ('Đã khám phá: ' + done + ' / 4 chế độ (bấm đủ 4 nút để mở dấu ✅ Lab).');
+        }
+        /* Lưu tiến độ Lab vào window.SubjectProgress và làm mới Cây Tri Thức */
+        if (done >= 4 && window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+          window.SubjectProgress.markTaskDone('dia-ch06-lab', true);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+      }
+
+      window.ChapterEngine.init({
+        id: 'dia-ch06',
+        code: 'Địa lí · Chương 6',
+        title: 'Đất & Sinh vật',
+        principleTitle: 'Nguyên lý gốc Chương 6: Khí hậu và đất quyết định diện mạo sự sống mỗi đới thiên nhiên',
+        principle: '<strong>Đất có độ phì</strong> nuôi thực vật, thực vật tạo oxy và thức ăn cho động vật; còn <strong>khí hậu</strong> (nhiệt độ, lượng mưa) quyết định loại đất và thảm thực vật nào mọc lên — chia Trái Đất thành <strong>5 đới thiên nhiên</strong> khác biệt từ Xích đạo về hai cực.',
+        ttsSummary: 'Địa lí lớp 6, Chương 6: Đất và sinh vật trên Trái Đất. Nguyên lý gốc: khí hậu và đất quyết định diện mạo sự sống mỗi đới thiên nhiên. Phẫu diện đất gồm tầng hữu cơ, tầng đất mặt chứa mùn, tầng tích tụ và tầng đá mẹ với 4 thành phần khoáng, nước, không khí và 5 phần trăm chất hữu cơ quyết định độ phì. Sự sống đa dạng từ 5 vùng đại dương đến lục địa với rừng nhiệt đới nhiều tầng và 5 đới thiên nhiên: 1 đới nóng, 2 đới ôn hoà, 2 đới lạnh.',
+        bridge: {
+          prev: { href: 'dia-chuong-05-nuoc-trai-dat.html#ly-thuyet', label: 'Ch.5 · Nước trên Trái Đất' },
+          why: 'Đất phì nhiêu, nước ngọt và sinh vật chính là mái nhà nuôi sống hàng tỉ người — dẫn thẳng sang Chương 7.',
+          next: { href: 'dia-chuong-07-con-nguoi-thien-nhien.html#ly-thuyet', label: 'Ch.7 · Con người & Thiên nhiên' }
+        },
+        lessons: (window.LSDL6_CHAPTER_LESSONS && window.LSDL6_CHAPTER_LESSONS['dia-ch06']) || [],
+        formulaHeading: '🙈 Bảng Hệ thống Trọng tâm Chương 6 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Nội dung cốt lõi', 'Đặc điểm chuẩn SGK', 'Mẹo nhớ & Ví dụ Việt Nam'],
+        formulaTable: [
+          ['4 tầng &amp; 4 thành phần đất', 'Tầng hữu cơ · Tầng đất mặt (mùn) · Tầng tích tụ · Tầng đá mẹ | Khoáng 45% · Khí 25% · Nước 25% · Hữu cơ 5%', '5% chất hữu cơ (mùn) quyết định độ phì'],
+          ['3 nhóm đất điển hình', 'Đỏ vàng (fe-ra-lit): dày, chua · Đen thảo nguyên: giàu mùn, tốt nhất · Pốt dôn: chua, nghèo mùn', 'Việt Nam phổ biến đất đỏ vàng nhiệt đới'],
+          ['5 vùng sinh vật đại dương', 'Mặt (0–200m) · Trung (200–1000m) · Sâu (1000–4000m) · Sâu thẳm (4000–6000m) · Đáy vực (&gt;6000m)', 'Vùng mặt giàu ánh sáng, oxy nên nhiều loài nhất'],
+          ['2 kiểu rừng nhiệt đới', 'Mưa nhiệt đới (mưa quanh năm, 4–5 tầng) · Gió mùa (1 mùa mưa–1 mùa khô, rụng lá mùa khô)', 'Việt Nam: rừng gió mùa · A-ma-dôn: ~20% O₂'],
+          ['5 đới thiên nhiên', '1 Đới nóng (đổi theo mưa) · 2 Đới ôn hoà (4 mùa, Tai-ga 9%) · 2 Đới lạnh (băng tuyết, đài nguyên)', 'Việt Nam thuộc Đới nóng (nội chí tuyến)'],
+          ['Thực hành địa phương', '5 nội dung (Địa hình, Khí hậu, Sông ngòi, Đất, Sinh vật) · 5 bước · Báo cáo 3 ý', 'Đủ 3 nguồn: tài liệu + thực địa + hỏi dân (XHH)']
+        ],
+        traps: [
+          { title: 'Bẫy 1 · Nhầm Hạt khoáng (45%) với Chất hữu cơ (5%) về độ phì', wrong: 'Nghĩ hạt khoáng chiếm tỉ lệ lớn nhất nên quyết định độ phì của đất.', right: 'Hạt khoáng chiếm nhiều nhất (45%), nhưng <strong>chất hữu cơ / mùn (5%)</strong> mới cung cấp dinh dưỡng chủ yếu và <strong>quyết định độ phì</strong>.' },
+          { title: 'Bẫy 2 · Nhầm Rừng mưa nhiệt đới với Rừng nhiệt đới gió mùa ở Việt Nam', wrong: 'Ghi Việt Nam chủ yếu là rừng mưa nhiệt đới xanh 5 tầng quanh năm.', right: 'Việt Nam có mùa mưa – mùa khô rõ rệt nên <strong>rừng nhiệt đới gió mùa</strong> (cây thấp hơn, ít tầng hơn, nhiều cây rụng lá mùa khô) chiếm ưu thế.' },
+          { title: 'Bẫy 3 · Đếm sai 3 đới thay vì 5 đới & xếp nhầm Tai-ga vào Đới lạnh', wrong: 'Ghi Trái Đất có 3 đới thiên nhiên và rừng Tai-ga nằm ở đới lạnh.', right: 'Có <strong>5 đới thiên nhiên</strong> (1 nóng, 2 ôn hoà, 2 lạnh). <strong>Rừng Tai-ga lá kim</strong> thuộc <strong>Đới ôn hoà</strong> (vùng ôn đới lạnh); đới lạnh chỉ có đài nguyên rêu–địa y.' }
+        ],
+        essays: [
+          {
+            id: 'dia6-es1',
+            badge: 'Bài 22 · Chuẩn SGK',
+            title: 'Trình bày các nhân tố hình thành đất và giải thích vì sao con người có thể làm đất tốt lên hoặc xấu đi.',
+            hint: 'Kể đủ 5 nhân tố tự nhiên (đá mẹ, khí hậu, sinh vật, địa hình, thời gian) rồi tách rõ 2 mặt tác động của con người.',
+            steps: [
+              '<strong>Bước 1 — 5 nhân tố tự nhiên:</strong> <strong>Đá mẹ</strong> tạo thành phần khoáng và màu sắc; <strong>Khí hậu</strong> (nhiệt, mưa) chi phối phân giải khoáng và hữu cơ; <strong>Sinh vật</strong> tạo chất hữu cơ/mùn và làm tơi xốp; <strong>Địa hình</strong> (độ cao, độ dốc) quyết định độ dày và rửa trôi; <strong>Thời gian</strong> càng lâu tầng đất càng dày.',
+              '<strong>Bước 2 — Con người làm đất xấu đi:</strong> Chặt phá rừng làm xói mòn sườn dốc, lạm dụng thuốc trừ sâu, khai thác tài nguyên thiếu hợp lí làm mất dinh dưỡng và giảm độ phì.',
+              '<strong>Bước 3 — Con người làm đất tốt lên:</strong> Phủ xanh đất trống đồi núi trọc, bón phân hữu cơ, canh tác hợp lí (ruộng bậc thang), phát triển nông nghiệp bền vững giúp giữ đất và tăng độ phì.'
+            ]
+          },
+          {
+            id: 'dia6-es2',
+            badge: 'Bài 24 · Trọng tâm thi',
+            title: 'So sánh rừng mưa nhiệt đới và rừng nhiệt đới gió mùa. Nêu vai trò và 3 hành động thiết thực để bảo vệ rừng.',
+            hint: 'Đối chiếu 3 ý (chế độ mưa – cấu trúc tầng – hiện tượng rụng lá), nhắc vai trò A-ma-dôn (~20% O₂) và 3 việc làm của học sinh.',
+            steps: [
+              '<strong>Bước 1 — So sánh 2 kiểu rừng:</strong> <strong>Rừng mưa nhiệt đới</strong> (A-ma-dôn, Công-gô) mưa nhiều quanh năm, rậm rạp, xanh quanh năm, 4–5 tầng. <strong>Rừng nhiệt đới gió mùa</strong> (Việt Nam, Đông Nam Á, Đông Ấn Độ) có mùa mưa – mùa khô rõ rệt, cây thấp và ít tầng hơn, phần lớn rụng lá vào mùa khô.',
+              '<strong>Bước 2 — Vai trò:</strong> Ổn định khí hậu Trái Đất, bảo tồn đa dạng sinh học, cung cấp dược liệu, thực phẩm, gỗ (A-ma-dôn tạo ~20% O₂ nhưng thế giới đang mất ~130 nghìn km²/năm).',
+              '<strong>Bước 3 — 3 hành động của học sinh:</strong> Dùng tiết kiệm giấy vở và sản phẩm từ gỗ; tham gia trồng – chăm sóc cây xanh; tuyên truyền phòng chống cháy rừng và bảo vệ động thực vật hoang dã.'
+            ]
+          },
+          {
+            id: 'dia6-es3',
+            badge: 'Bài 25 · Vận dụng 9–10đ',
+            level: 'adv',
+            title: 'Giải thích vì sao có sự khác biệt rõ rệt về đất và sinh vật giữa Đới nóng, Đới ôn hoà và Đới lạnh.',
+            hint: 'Dùng Nguyên lý gốc Chương 6: vĩ độ đổi → góc chiếu Mặt Trời &amp; khí hậu đổi → nhóm đất &amp; thảm thực – động vật thích nghi khác nhau.',
+            steps: [
+              '<strong>Bước 1 — Nguyên nhân gốc từ khí hậu:</strong> Từ Xích đạo về hai cực, nhiệt độ giảm dần và chế độ mưa thay đổi, chia địa cầu thành 5 đới khí hậu (1 nóng, 2 ôn hoà, 2 lạnh).',
+              '<strong>Bước 2 — Hệ quả lên đất &amp; thực vật:</strong> Đới nóng nóng ẩm tạo đất đỏ vàng và rừng nhiệt đới nhiều tầng/xa van; Đới ôn hoà 4 mùa có đất đen thảo nguyên, đất pốt dôn và rừng lá rộng/Tai-ga lá kim; Đới lạnh đóng băng chỉ có đất đài nguyên mỏng với rêu, địa y thấp lùn.',
+              '<strong>Bước 3 — Thích nghi của động vật:</strong> Động vật tiến hoá theo môi trường từng đới: leo trèo giỏi ở rừng mưa, chạy nhanh ở xa van, ngủ đông/di cư/mỡ dày ở đới lạnh.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 22 · Thành phần đất', q: 'Thành phần nào tuy chỉ chiếm khoảng 5% nhưng quyết định độ phì của đất?', opts: ['Hạt khoáng', 'Nước', 'Không khí', 'Chất hữu cơ (mùn)'], ans: 3, exp: 'Chất hữu cơ (mùn) chỉ chiếm 5% nhưng cung cấp dinh dưỡng thiết yếu và quyết định độ phì của đất.' },
+          { tag: 'Bài 22 · Nhóm đất VN', q: 'Nhóm đất điển hình và phổ biến nhất ở Việt Nam là nhóm đất nào?', opts: ['Đất pốt dôn', 'Đất đỏ vàng nhiệt đới (fe-ra-lit)', 'Đất đen thảo nguyên ôn đới', 'Đất đài nguyên'], ans: 1, exp: 'Việt Nam nằm ở vùng nội chí tuyến nhiệt đới nên nhóm đất phổ biến nhất là đất đỏ vàng nhiệt đới (fe-ra-lit).' },
+          { tag: 'Bài 23 · Đại dương', q: 'Trong 5 vùng độ sâu đại dương, cá cần câu và mực ma sinh sống ở vùng nào?', opts: ['Biển khơi mặt (0–200 m)', 'Biển khơi trung (200–1 000 m)', 'Biển khơi sâu thẳm (4 000–6 000 m)', 'Bãi cát ven bờ'], ans: 2, exp: 'Theo Hình 1 Bài 23 SGK, cá cần câu và mực ma sống ở vùng biển khơi sâu thẳm (4 000–6 000 m).' },
+          { tag: 'Bài 24 · Rừng nhiệt đới', q: 'Vì sao rừng mưa A-ma-dôn được ví là "lá phổi của hành tinh"?', opts: ['Vì nằm ở vùng cực Bắc rất lạnh', 'Vì tạo ra khoảng 20% lượng oxy của Trái Đất và góp phần ổn định khí hậu', 'Vì phần lớn cây rụng hết lá vào mùa khô', 'Vì chỉ có cây lá kim mọc trên đất pốt dôn'], ans: 1, exp: 'Rừng mưa nhiệt đới A-ma-dôn tạo ra khoảng 20% lượng O₂ của Trái Đất và giữ vai trò ổn định khí hậu toàn cầu.' },
+          { tag: 'Vận dụng · Đổi bối cảnh', q: 'Một nhà thám hiểm đi qua khu rừng rộng mênh mông toàn cây thông, vân sam lá kim mọc trên nền đất chua nghèo mùn. Họ đang ở đâu?', opts: ['Rừng mưa nhiệt đới ở đới nóng', 'Rừng Tai-ga lá kim trên đất pốt dôn ở đới ôn hoà lạnh', 'Xa van Tan-da-ni-a ở châu Phi', 'Vùng đáy vực thẳm đại dương'], ans: 1, exp: 'Cây lá kim (thông, vân sam) mọc trên đất pốt dôn chua nghèo mùn chính là đặc trưng của rừng Tai-ga ở vùng ôn đới lạnh thuộc đới ôn hoà.' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('#ch6ModeBtns [data-mode]').forEach(function (btn) {
+            btn.addEventListener('click', function () { renderLab(parseInt(btn.getAttribute('data-mode'), 10)); });
+          });
+          renderLab(0);
+        },
+        onLabShow: function () { renderLab(labCur); }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# QUY TẮC TỐI ƯU TRA CỨU, SƯ PHẠM 9 LUẬT THÉP & ATLAS v3.3.2 — DỰ ÁN LỊCH SỬ & ĐỊA LÍ 6
+# QUY TẮC TỐI ƯU TRA CỨU, SƯ PHẠM 9 LUẬT THÉP & CHUẨN VÀNG v4.2 — DỰ ÁN LỊCH SỬ & ĐỊA LÍ 6
 
 Tài liệu này được nạp tự động cho mọi Model. Mọi yêu cầu trong workspace này **BẮT BUỘC** tuân thủ Hiến Pháp Toàn Cục `hoc-lieu-6a03`, Global Skill `sgk-to-web` và quy trình tra cứu nhanh (Fast-Path) dưới đây.
 
@@ -8,11 +8,13 @@ Tài liệu này được nạp tự động cho mọi Model. Mọi yêu cầu t
 
 - **Sổ cái trung tâm (Đầu vào & Đầu ra):** [INDEX.md](INDEX.md)
   - Chứa toàn bộ **Mục lục SGK** (ánh xạ từng Chương/Bài sang file `.md`, số trang SGK, số trang PDF) **VÀ** **Danh mục Sản phẩm Đầu ra + Bản đồ tọa độ code (Code Map)**.
-- **Hạ tầng Web chuẩn Atlas v3.3.2 (Monolithic Resizable Sidebar `100vh` + Active Path Beacon + Mindmap Stage + Docusaurus Data-Driven + Khan Academy Mastery):**
-  - `assets/theme-warm-lab.css` — Hệ giao diện *Warm Interactive Lab v3.3.2*: **Sidebar 1 khối liền mạch `100vh`** (Light `#EAEFF4` / chân cột đồng mép `#E2E8F0` · Dark `#0A0F16` / `#070B11`; cấm thẻ trắng bo góc rời trong Sidebar), dây dẫn dọc `1px` thuần khiết (không gạch ngang nhỏ `├─`), **Active Path Beacon đỏ trầm (`#C83E2B` Light / `#F87171` Dark)**, `.khtn-mindmap-stage` nền lưới chấm kỹ thuật chuẩn Light/Dark AA, Typography `16px` / sàn `≥ 14px` & 2 màu phân môn chuẩn WCAG AA (**🏺 Terracotta** · **🌍 Deep Ocean**).
-  - `assets/common.js` — Dark Mode (`dialy6_theme`), TTS Tiếng Việt phân đoạn, `copyShareLink()`, và **`window.SubjectProgress`** v3.1 (sao ⭐, điểm thi, **dấu `✓` bền vững qua F5 (`markNodeVisited`) & nút Học tiếp (`saveLastVisited`)**).
-  - `assets/atlas-data.js` — Dữ liệu Cây Tri Thức 4 tầng (nhánh `section: 'core'` Ôn thi HK1 mở sẵn trên `index.html`, 2 phân môn Sử–Địa thu gọn để gọn 1 khung hình) & chỉ mục 51 bài SGK (chuẩn `sidebars.js` Docusaurus).
-  - `assets/atlas-nav.js` — Động cơ **Atlas v3.3.2 dùng chung 5 môn 6A03** (*Monolithic Single-Tree `100vh`, tay kéo giãn `#atlasResizeHandle` Quiet Chrome giới hạn `256–390px` mặc định `280px`, tối đa `34%` màn hình, nhớ `localStorage`, nhấp đúp trả về `280px`, ẩn trên Mobile `< 1024px`, Cây 1 dòng thẳng hàng `truncate` + `title`, Accordion `autoCollapseCategories`, Breadcrumb 4 tầng sống, Bottom Pager, Mobile Node Bar, Trí nhớ `✓` bền vững, Smart Search `Ctrl K` & Ngăn 5 Môn lớp 6A03 đồng mép*).
+- **Hạ tầng Web chuẩn Vàng v4.2 (Atlas v4.2 + Quick Lesson Picker 51/51 bài + ChapterEngine v4.2 + Monolithic Resizable Sidebar `100vh`):**
+  - `assets/theme-warm-lab.css` — Hệ giao diện *Warm Interactive Lab v4.2*: Sidebar liền mạch `100vh`, Active Path Beacon đỏ trầm, `.khtn-mindmap-stage`, bảo lưu 100% bảng màu 2 phân môn (**🏺 Terracotta** · **🌍 Deep Ocean** & `.mm-su-*`/`.mm-dia-*`), bổ sung đầy đủ style `ChapterEngine` v4.2 & Quick Lesson Picker (`.khtn-picker-*`).
+  - `assets/common.js` — Dark Mode (`dialy6_theme`), TTS Tiếng Việt phân đoạn, `copyShareLink()`, và **`window.SubjectProgress`** v3.1 (sao ⭐, điểm thi, dấu `✓` bền vững `markNodeVisited`, `hk1Tasks` & nút Học tiếp `saveLastVisited`).
+  - `assets/atlas-data.js` — Dữ liệu Cây Tri Thức 4 tầng (nhánh `core` Ôn thi HK1, 5 Chương Sử + Bản đồ tổng Sử, 7 Chương Địa + Bản đồ tổng Địa + 3 Phòng Lab 3D/SVG) & chỉ mục **51/51 bài SGK** trỏ thẳng `?bai=N#ly-thuyet` / `#b1..#b9`.
+  - `assets/atlas-nav.js` — Động cơ **Atlas v4.2 dùng chung 5 môn 6A03** kèm **Quick Lesson Picker `⚡ Chọn nhanh 51 Bài`** (gom đúng 12 nhóm Chương: 5 Sử + 7 Địa, lọc 3 nút `Tất cả (51 bài) · 🏺 Lịch sử · 🌍 Địa lí`, nhận `✓` từ cả `hk1Tasks['lesson-...']` lẫn `visited[trackKey]`).
+  - `assets/chapter-engine.js` & `assets/data/{su-ch01..05, dia-ch03..07}-data.js` — Động cơ Chương dùng chung v4.2 cho 10 trang Chương mới (`su-chuong-01..05`, `dia-chuong-03..07`, mỗi trang `< 280` dòng, đủ 4 chặng `#ly-thuyet` 5 Mảnh Ôn nhanh 5 phút, `#lab` SVG Split-Workbench, `#tu-luan`, `#quiz` 5⭐).
+  - `00-mo-dau/CURRICULUM-MAP.md` — Bản đồ bóc tách 5 Tầng toàn bộ 10 Chương dựng mới (cục bộ, bị `.gitignore` chặn bản quyền).
 - **Dữ liệu Đầu vào (SGK đã chuẩn hóa 100% sang Markdown — tuyệt đối KHÔNG đẩy lên Public):**
   - `00-mo-dau/00-loi-noi-dau-huong-dan.md` (Trang SGK 1–6 | PDF 3–8)
   - `01-lich-su/chuong-1..5/` (20 bài học + 5 trang mở chương | Trang SGK 7–94 | PDF 9–96)

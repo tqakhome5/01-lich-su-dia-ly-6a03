@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
+  <title>Lịch sử · Chương 1: Vì sao phải học lịch sử? — Lớp 6A03</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['"Be Vietnam Pro"','system-ui','-apple-system','Segoe UI','Roboto','sans-serif']}}}};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page antialiased" data-subject="lich-su">
+
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="ban-do-lich-su-lop-6.html#tong-quan" class="khtn-back-link">🏠 Bản đồ tổng</a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="text-sm font-extrabold khtn-nums" style="color: var(--page-accent);">Chưa làm Quiz</span>
+        <button id="copyLinkBtn" onclick="copyShareLink()" type="button" class="khtn-icon-btn">🔗 <span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1 w-full">
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 PHÒNG LAB TƯƠNG TÁC SVG · LỊCH SỬ CHƯƠNG 1</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold">Máy tính Trục Thời Gian TCN ↔ CN &amp; Đổi Thế Kỉ</h1>
+        <p class="text-base khtn-muted">Khải thử chọn mốc sự kiện SGK hoặc nhập 2 năm bất kì để thấy ngay vị trí trên trục quanh Năm 1 CN, công thức cộng/trừ và cách đổi sang Thế kỉ, Thiên niên kỉ!</p>
+      </div>
+      <div class="khtn-lab-split">
+        <div class="khtn-lab-stage">
+          <div class="w-full flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold" style="color: var(--page-accent);">📐 Trục thời gian Công lịch trực quan</span>
+            <span class="text-sm font-semibold khtn-muted">Quy ước: Không có năm 0 (1 TCN → 1 CN)</span>
+          </div>
+          <div class="khtn-svg-canvas w-full"><svg id="tlSvg" viewBox="0 0 640 300" class="w-full h-auto" role="img" aria-label="Sơ đồ trục thời gian TCN và CN tương tác"></svg></div>
+          <div id="tlNote" class="w-full text-base khtn-surface-soft p-3.5 rounded-xl"></div>
+        </div>
+        <div class="khtn-lab-controls">
+          <div class="khtn-surface p-4 space-y-3">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">⚡ Chọn nhanh mốc SGK tiêu biểu</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="khtn-cta-subtle min-h-[44px]" data-preset="208,TCN,2026,CN">208 TCN → 2026 CN</button>
+              <button type="button" class="khtn-cta-subtle min-h-[44px]" data-preset="179,TCN,40,CN">179 TCN → 40 CN</button>
+              <button type="button" class="khtn-cta-subtle min-h-[44px]" data-preset="938,CN,1945,CN">938 CN → 1945 CN</button>
+              <button type="button" class="khtn-cta-subtle min-h-[44px]" data-preset="2000,TCN,208,TCN">2000 TCN → 208 TCN</button>
+            </div>
+          </div>
+          <div class="khtn-surface p-4 space-y-3.5">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🎛️ Nhập 2 mốc thời gian cần đo</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="space-y-1.5 block"><span class="text-sm font-bold block">Mốc A (Năm)</span>
+                <div class="flex gap-2">
+                  <input id="tlYearA" type="number" min="1" max="5000" value="208" class="w-full min-h-[44px] px-3 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] text-base font-bold khtn-nums" />
+                  <select id="tlEraA" class="min-h-[44px] px-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] text-base font-bold"><option value="TCN" selected>TCN</option><option value="CN">CN</option></select>
+                </div>
+              </label>
+              <label class="space-y-1.5 block"><span class="text-sm font-bold block">Mốc B (Năm)</span>
+                <div class="flex gap-2">
+                  <input id="tlYearB" type="number" min="1" max="5000" value="2026" class="w-full min-h-[44px] px-3 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] text-base font-bold khtn-nums" />
+                  <select id="tlEraB" class="min-h-[44px] px-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] text-base font-bold"><option value="TCN">TCN</option><option value="CN" selected>CN</option></select>
+                </div>
+              </label>
+            </div>
+          </div>
+          <div id="tlReadout" class="khtn-lab-readout space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount"></div></section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/su-ch01-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      /* Tiến độ sao, nguyên lý & từng bài tự lưu bền vững qua window.SubjectProgress trong ChapterEngine */
+
+      function toRoman(num) {
+        var pairs = [[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+        var out = '', n = Math.max(1, Math.min(60, num));
+        pairs.forEach(function (p) { while (n >= p[0]) { out += p[1]; n -= p[0]; } });
+        return out;
+      }
+
+      function yearInfo(y, era) {
+        var c = Math.ceil(y / 100);
+        var m = Math.ceil(y / 1000);
+        return {
+          y: y, era: era,
+          signed: era === 'TCN' ? -y : y,
+          label: y + ' ' + era,
+          century: 'Thế kỉ ' + toRoman(c) + (era === 'TCN' ? ' TCN' : ''),
+          millennium: 'Thiên niên kỉ ' + toRoman(m) + (era === 'TCN' ? ' TCN' : '')
+        };
+      }
+
+      function renderTimelineLab() {
+        var svg = document.getElementById('tlSvg');
+        var readout = document.getElementById('tlReadout');
+        var note = document.getElementById('tlNote');
+        if (!svg || !readout) return;
+
+        var yA = Math.max(1, Math.min(5000, parseInt(document.getElementById('tlYearA').value, 10) || 1));
+        var yB = Math.max(1, Math.min(5000, parseInt(document.getElementById('tlYearB').value, 10) || 1));
+        var eA = document.getElementById('tlEraA').value;
+        var eB = document.getElementById('tlEraB').value;
+        var A = yearInfo(yA, eA), B = yearInfo(yB, eB);
+
+        var maxAbs = Math.max(2200, yA, yB);
+        var scale = 250 / maxAbs;
+        var x0 = 320;
+        var xA = Math.round(x0 + A.signed * scale);
+        var xB = Math.round(x0 + B.signed * scale);
+        var leftX = Math.min(xA, xB), rightX = Math.max(xA, xB);
+        var midX = Math.round((leftX + rightX) / 2);
+        var sameSide = A.era === B.era;
+        var distSgk = sameSide ? Math.abs(yA - yB) : (yA + yB);
+        var formulaTxt = sameSide
+          ? (Math.max(yA, yB) + ' − ' + Math.min(yA, yB) + ' = ' + distSgk.toLocaleString('vi-VN') + ' năm')
+          : (yA + ' + ' + yB + ' = ' + distSgk.toLocaleString('vi-VN') + ' năm');
+        var arcH = sameSide ? 76 : 56;
+        var boxX = Math.max(18, Math.min(442, midX - 90));
+        var yLblA = 196, yLblB = Math.abs(xA - xB) < 92 ? 236 : 196;
+
+        svg.innerHTML =
+          '<rect x="8" y="8" width="624" height="284" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>' +
+          '<text x="160" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="var(--page-accent)">← TRƯỚC CÔNG NGUYÊN (TCN)</text>' +
+          '<text x="480" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ok)">CÔNG NGUYÊN (CN) →</text>' +
+          '<line x1="320" y1="46" x2="320" y2="270" stroke="var(--active-beacon)" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+          '<rect x="266" y="46" width="108" height="24" rx="12" fill="var(--active-beacon)"/>' +
+          '<text x="320" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Mốc Năm 1 CN</text>' +
+          '<line x1="36" y1="160" x2="598" y2="160" stroke="var(--ink)" stroke-width="2.5"/>' +
+          '<polygon points="598,154 610,160 598,166" fill="var(--ink)"/>' +
+          '<path d="M ' + leftX + ' 152 Q ' + midX + ' ' + arcH + ' ' + rightX + ' 152" fill="none" stroke="var(--page-accent)" stroke-width="3"/>' +
+          '<rect x="' + boxX + '" y="' + (arcH + 14) + '" width="180" height="30" rx="15" fill="var(--surface-soft)" stroke="var(--page-accent)" stroke-width="1.8"/>' +
+          '<text x="' + (boxX + 90) + '" y="' + (arcH + 34) + '" text-anchor="middle" font-size="13" font-weight="800" fill="var(--page-accent)">Cách nhau ' + distSgk.toLocaleString('vi-VN') + ' năm</text>' +
+          '<circle cx="' + xA + '" cy="160" r="8" fill="var(--page-accent)" stroke="var(--surface)" stroke-width="2.5"/>' +
+          '<text x="' + xA + '" y="' + yLblA + '" text-anchor="middle" font-size="13" font-weight="800" fill="var(--page-accent)">A: ' + A.label + '</text>' +
+          '<text x="' + xA + '" y="' + (yLblA + 17) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">' + A.century + '</text>' +
+          '<circle cx="' + xB + '" cy="160" r="8" fill="var(--ok)" stroke="var(--surface)" stroke-width="2.5"/>' +
+          '<text x="' + xB + '" y="' + yLblB + '" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ok)">B: ' + B.label + '</text>' +
+          '<text x="' + xB + '" y="' + (yLblB + 17) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">' + B.century + '</text>';
+
+        readout.innerHTML =
+          '<div class="text-base font-extrabold" style="color: var(--page-accent);">📏 Khoảng cách: <span class="khtn-nums">' + formulaTxt + '</span></div>' +
+          '<div class="text-base"><strong>Quy tắc áp dụng:</strong> ' + (sameSide ? 'Hai mốc nằm <strong>CÙNG PHÍA (' + A.era + ')</strong> nên lấy số năm lớn <strong>trừ</strong> số năm bé.' : 'Hai mốc nằm <strong>KHÁC PHÍA (TCN ↔ CN)</strong> nên lấy hai số năm <strong>cộng</strong> lại theo quy ước SGK Lịch sử 6.') + '</div>' +
+          '<div class="grid grid-cols-1 gap-1.5 pt-2 border-t khtn-divider text-base">' +
+            '<div>• <strong>Mốc A (' + A.label + '):</strong> ' + A.century + ' · ' + A.millennium + '</div>' +
+            '<div>• <strong>Mốc B (' + B.label + '):</strong> ' + B.century + ' · ' + B.millennium + '</div>' +
+          '</div>';
+
+        note.innerHTML = sameSide
+          ? '💡 <strong>Kiểm tra trình tự:</strong> ' + (A.signed < B.signed ? ('<strong>' + A.label + '</strong> xảy ra TRƯỚC <strong>' + B.label + '</strong>.') : (A.signed > B.signed ? ('<strong>' + B.label + '</strong> xảy ra TRƯỚC <strong>' + A.label + '</strong>.') : 'Hai mốc trùng nhau!')) + (A.era === 'TCN' ? ' (Ở phía TCN, số năm càng lớn thì càng xa hiện tại).' : '')
+          : '💡 <strong>Lưu ý chuẩn SGK:</strong> Giữa năm 1 TCN và năm 1 CN <strong>không có năm 0</strong>; trong chương trình Lịch sử lớp 6, ta ước lượng nhanh bằng công thức cộng <strong>' + yA + ' + ' + yB + ' = ' + distSgk.toLocaleString('vi-VN') + ' năm</strong>.';
+      }
+
+      function initTimelineLab() {
+        ['tlYearA', 'tlEraA', 'tlYearB', 'tlEraB'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener('input', renderTimelineLab);
+          if (el) el.addEventListener('change', renderTimelineLab);
+        });
+        document.querySelectorAll('[data-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var p = btn.getAttribute('data-preset').split(',');
+            document.getElementById('tlYearA').value = p[0];
+            document.getElementById('tlEraA').value = p[1];
+            document.getElementById('tlYearB').value = p[2];
+            document.getElementById('tlEraB').value = p[3];
+            renderTimelineLab();
+          });
+        });
+        renderTimelineLab();
+      }
+
+      ChapterEngine.init({
+        id: 'su-ch01',
+        code: 'Lịch sử · Chương 1',
+        title: 'Vì sao phải học lịch sử?',
+        principleTitle: 'Nguyên lý gốc Chương 1: Quá khứ là tấm gương soi hôm nay',
+        principle: 'Lịch sử là dòng chảy không ngừng của xã hội loài người; muốn phục dựng đúng quá khứ để hiểu cội nguồn và rút bài học cho hôm nay, nhà sử học cần hai chìa khoá vàng: <strong>4 nguồn sử liệu</strong> (đặc biệt là Tư liệu gốc) và <strong>Trục thời gian Công lịch (TCN ↔ CN)</strong>.',
+        ttsSummary: 'Chương 1 Lịch sử 6, Vì sao phải học lịch sử. Nguyên lý gốc: quá khứ là tấm gương soi hôm nay. Chương gồm 3 bài: Bài 1 hiểu khái niệm lịch sử và hai mục đích học lịch sử là biết cội nguồn và rút kinh nghiệm sống; Bài 2 phân biệt 4 nguồn tư liệu hiện vật, chữ viết, truyền miệng và tư liệu gốc; Bài 3 nắm cách tính thời gian theo Âm lịch, Dương lịch, Công lịch, trục TCN đến CN và đổi thập kỉ, thế kỉ, thiên niên kỉ.',
+        bridge: {
+          prev: { href: 'ban-do-lich-su-lop-6.html#tong-quan', label: '🗺️ Bản đồ tổng Lịch sử 6' },
+          why: 'Chương 1 trang bị 2 công cụ nền tảng nhất của nhà sử học: 4 nguồn tư liệu và Trục thời gian TCN ↔ CN.',
+          next: { href: 'su-chuong-02-xa-hoi-nguyen-thuy.html#ly-thuyet', label: 'Ch.2 · Xã hội nguyên thuỷ' }
+        },
+        lessons: (window.LSDL6_CHAPTER_LESSONS && window.LSDL6_CHAPTER_LESSONS['su-ch01']) || [],
+        formulaHeading: '🙈 Bảng Quy ước Vàng Chương 1 — Bật Che ô tự kiểm tra',
+        formulaCols: ['Khái niệm / Quy ước', 'Bản chất cốt lõi chuẩn SGK', 'Ví dụ & Mẹo nhớ nhanh'],
+        formulaTable: [
+          ['Lịch sử (2 nghĩa)', 'Tất cả những gì đã xảy ra + Khoa học nghiên cứu, phục dựng quá khứ', 'Tiến hoá máy tính ENIAC (1946) → Laptop nay'],
+          ['Tư liệu hiện vật', 'Di tích, đồ vật người xưa để lại; phản ánh cụ thể, trung thực đời sống', 'Trống đồng Ngọc Lũ, Hoàng thành Thăng Long'],
+          ['Tư liệu chữ viết', 'Bản ghi chép tay, sách in, bia khắc chữ; đầy đủ nhưng mang tính chủ quan', 'Bia Tiến sĩ Văn Miếu, Di chúc Bác Hồ (1969)'],
+          ['Tư liệu truyền miệng', 'Thần thoại, truyền thuyết, cổ tích kể qua nhiều đời; thiếu ngày giờ chính xác', 'Truyền thuyết Thánh Gióng đánh giặc Ân'],
+          ['Tư liệu gốc (Sơ cấp)', 'Cung cấp thông tin đầu tiên và trực tiếp → Đáng tin cậy nhất', 'Di chúc thật, hiện vật thật (khác SGK thứ cấp)'],
+          ['Trục TCN ↔ CN & Thế kỉ', 'Khác phía TCN–CN: cộng; Cùng phía: trừ · 1 thế kỉ = 100 năm (tròn trăm không +1)', '208 TCN → 2026: 2 234 năm · Năm 2000 = TK XX']
+        ],
+        traps: [
+          { title: 'Bẫy 1 · Hiểu thiếu khái niệm Lịch sử', wrong: 'Chỉ nêu "Lịch sử là chuyện quá khứ" mà quên vế ngành khoa học nghiên cứu, phục dựng quá khứ.', right: 'Luôn viết đủ cả 2 vế và phân biệt rõ với Môn Lịch sử (xã hội loài người).' },
+          { title: 'Bẫy 2 · Nghĩ Tư liệu chữ viết luôn khách quan tuyệt đối', wrong: 'Tin rằng chữ viết ghi chép đầy đủ nên chính xác 100%, không cần đối chiếu.', right: 'Tư liệu chữ viết mang ý thức chủ quan của tác giả; cần kết hợp Tư liệu gốc &amp; Hiện vật.' },
+          { title: 'Bẫy 3 · Nhầm cộng/trừ TCN ↔ CN & năm tròn trăm', wrong: 'Lấy 2026 − 208 khi tính khoảng cách từ 208 TCN, hoặc xếp năm 2000 vào thế kỉ XXI.', right: 'Khác phía TCN–CN phải CỘNG (208 + 2026); năm 2000 vẫn là năm cuối thế kỉ XX (1901–2000).' }
+        ],
+        essays: [
+          {
+            id: 'su1-es1', level: 'basic', badge: 'Chuẩn SGK · Bài 1',
+            title: 'Vì sao chúng ta phải học lịch sử? Hãy liên hệ bằng 2 việc làm cụ thể của học sinh lớp 6.',
+            hint: 'Bám 2 ý lớn: tìm về cội nguồn + rút bài học kinh nghiệm, rồi gắn với hành động gần gũi.',
+            steps: [
+              '<strong>Bước 1 (Tìm về cội nguồn):</strong> Học lịch sử giúp ta hiểu gốc tích của bản thân, gia đình, dòng họ, dân tộc và nhân loại (như lời Bác Hồ: "Dân ta phải biết sử ta / Cho tường gốc tích nước nhà Việt Nam").',
+              '<strong>Bước 2 (Đúc kết kinh nghiệm):</strong> Giúp rút ra bài học từ thành công và thất bại của quá khứ để vận dụng cho hiện tại và xây dựng tương lai.',
+              '<strong>Bước 3 (Liên hệ 2 việc làm):</strong> Tham gia chăm sóc nghĩa trang liệt sĩ / dâng hương tri ân anh hùng dân tộc; đi tham quan bảo tàng, di tích Hoàng thành Thăng Long và chia sẻ bài học hay với bạn bè.'
+            ]
+          },
+          {
+            id: 'su1-es2', level: 'basic', badge: 'Chuẩn SGK · Bài 2',
+            title: 'So sánh ưu điểm, hạn chế của 3 nguồn tư liệu (Hiện vật, Chữ viết, Truyền miệng) và nêu vai trò của Tư liệu gốc.',
+            hint: 'Lập 3 ý song song ngắn gọn (được gì – thiếu gì), rồi chốt riêng vì sao Tư liệu gốc quý nhất.',
+            steps: [
+              '<strong>Bước 1 (Hiện vật):</strong> Phản ánh cụ thể, trung thực đời sống vật chất và phần nào tinh thần, nhưng thường không đầy đủ và không tự "nói" lời giải thích.',
+              '<strong>Bước 2 (Chữ viết &amp; Truyền miệng):</strong> Chữ viết ghi chép tương đối đầy đủ nhưng dễ mang tính chủ quan của tác giả; Truyền miệng phản ánh phần nào hiện thực nhưng thiếu chính xác về thời gian, địa điểm.',
+              '<strong>Bước 3 (Vai trò Tư liệu gốc):</strong> Cung cấp thông tin đầu tiên và trực tiếp về sự kiện nên là nguồn đáng tin cậy nhất để đối chiếu, kiểm chứng khi phục dựng lịch sử.'
+            ]
+          },
+          {
+            id: 'su1-es3', level: 'adv', badge: 'Nâng cao 9–10đ · Bài 3',
+            title: 'Vì sao tờ lịch treo tường ở Việt Nam ngày nay in song song cả ngày Dương lịch và ngày Âm lịch? Hãy tính khoảng cách từ năm 208 TCN đến năm 2026 và xác định thế kỉ của năm 208 TCN.',
+            hint: 'Tách 2 phần: lý do sử dụng song song 2 loại lịch ở Việt Nam + phép tính trục thời gian và đổi thế kỉ.',
+            steps: [
+              '<strong>Bước 1 (Giải thích tờ lịch Việt Nam):</strong> Công lịch (Dương lịch hoàn chỉnh) dùng chính thức trong các cơ quan, văn bản nhà nước và giao lưu quốc tế; còn Âm lịch gắn bó lâu đời với nông nghiệp và các ngày lễ truyền thống của nhân dân (Tết Nguyên đán, Giỗ Tổ Hùng Vương 10/3, Trung thu 15/8) nên tờ lịch in cả hai.',
+              '<strong>Bước 2 (Tính khoảng cách năm):</strong> Năm 208 TCN và năm 2026 CN nằm ở hai phía khác nhau của mốc năm 1 CN → theo quy ước SGK Lịch sử 6: 208 + 2026 = <strong>2 234 năm</strong>.',
+              '<strong>Bước 3 (Đổi thế kỉ):</strong> 208 : 100 = 2 dư 8 → 2 + 1 = 3 → năm 208 TCN thuộc <strong>Thế kỉ III TCN</strong> (và Thiên niên kỉ I TCN).'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 1 · Đổi bối cảnh', q: 'Bảo tàng Hà Nội trưng bày sự biến đổi của chiếc xe đạp từ thế kỉ XIX đến xe đạp điện ngày nay. Sự biến đổi đó thể hiện điều gì?', opts: ['Lịch sử là tất cả những gì đã diễn ra và biến đổi theo thời gian', 'Chỉ đồ vật cổ mới có giá trị trong cuộc sống', 'Lịch sử chỉ ghi lại những trận đánh lớn', 'Mọi đồ vật đều đứng yên không thay đổi'], ans: 0, exp: 'Mọi sự vật xung quanh chúng ta đều biến đổi theo thời gian — đó chính là biểu hiện trực quan của lịch sử.' },
+          { tag: 'Bài 2 · Đổi bối cảnh', q: 'Bức thư viết tay của một người lính gửi từ mặt trận Điện Biên Phủ năm 1954 còn lưu giữ ở bảo tàng thuộc nhóm tư liệu nào?', opts: ['Tư liệu truyền miệng và tư liệu thứ cấp', 'Tư liệu chữ viết và là tư liệu gốc (sơ cấp)', 'Chỉ là tư liệu thứ cấp vì viết trên giấy', 'Chỉ là tư liệu truyền miệng vì do người lính kể lại'], ans: 1, exp: 'Bức thư viết tay trực tiếp ngay tại chiến dịch năm 1954 vừa là tư liệu chữ viết, vừa là tư liệu gốc vô cùng đáng tin cậy.' },
+          { tag: 'Bài 2 · Bẫy phân loại', q: 'Điểm giống nhau quan trọng nhất giữa chiếc bình gốm Hy Lạp thế kỉ V TCN và ngói úp đôi chim phượng ở Hoàng thành Thăng Long là gì?', opts: ['Đều là tư liệu truyền miệng của dân gian', 'Đều là tư liệu thứ cấp do nhà sử học vẽ lại', 'Đều là tư liệu hiện vật và mang giá trị tư liệu gốc', 'Đều mang ý thức chủ quan nặng nề của người chép sử'], ans: 2, exp: 'Cả hai đều là đồ vật thật còn lưu lại từ thời xưa nên vừa là tư liệu hiện vật, vừa là tư liệu gốc.' },
+          { tag: 'Bài 3 · Trục TCN ↔ CN', q: 'Một ngôi đền cổ được xây dựng vào năm 150 TCN và được tu sửa vào năm 50 TCN. Hỏi lần tu sửa cách lúc xây dựng bao nhiêu năm?', opts: ['200 năm', '100 năm', '150 năm', '50 năm'], ans: 1, exp: '150 TCN và 50 TCN nằm CÙNG PHÍA Trước Công nguyên nên lấy 150 − 50 = 100 năm (150 TCN xảy ra trước).' },
+          { tag: 'Bài 3 · Thế kỉ & Lịch', q: 'Ngày Quốc khánh 2/9/1945 tính theo hệ lịch nào và thuộc thế kỉ nào?', opts: ['Âm lịch · Thế kỉ XIX', 'Công lịch (Dương lịch) · Thế kỉ XX', 'Công lịch (Dương lịch) · Thế kỉ XIX', 'Âm lịch · Thế kỉ XX'], ans: 1, exp: 'Ngày 2/9/1945 tính theo Công lịch (Dương lịch); 1945 chia 100 được 19 dư 45 nên thuộc Thế kỉ XX.' }
+        ],
+        onLabInit: initTimelineLab,
+        onLabShow: renderTimelineLab
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
+  <title>Địa lí 6 · Chương 3: Cấu tạo của Trái Đất. Vỏ Trái Đất (Bài 10–14) — Lớp 6A03</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page antialiased" data-subject="dia-li">
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">🏠 Bản đồ tổng</a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="khtn-star-pill">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="copyLinkBtn" onclick="copyShareLink()" type="button" class="khtn-icon-btn">🔗 <span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1 w-full">
+    <section id="panel-ly-thuyet" class="space-y-6">
+      <div id="chTheoryMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 PHÒNG LAB SVG TƯƠNG TÁC · ĐỊA LÍ CHƯƠNG 3 (ADAPTIVE DUAL-AXIS)</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Phòng Lab Kiến tạo Mảng, 3 Lớp Trái Đất &amp; Đường đồng mức SVG</h2>
+        <p class="text-base khtn-muted">Khải bấm lần lượt 4 chế độ để quan sát trực tiếp cấu tạo lòng đất, hai mảng xô vào hay tách xa nhau và cách chuyển đường đồng mức thành lát cắt địa hình nhé!</p>
+      </div>
+      <div class="khtn-surface p-4 sm:p-5">
+        <div class="khtn-lab-split">
+          <div class="space-y-3">
+            <div class="khtn-svg-canvas">
+              <svg id="dia3LabSvg" viewBox="0 0 560 320" class="w-full h-auto" role="img" aria-label="Mô phỏng cấu tạo Trái Đất, kiến tạo mảng và đường đồng mức địa hình"></svg>
+            </div>
+            <div id="dia3LabProgress" class="text-sm font-bold khtn-muted">Đã khám phá: 1 / 4 mô hình (bấm đủ 4 mô hình để mở dấu ✅ Lab).</div>
+          </div>
+          <div class="space-y-3.5">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🎛️ Chọn mô hình địa chất để quan sát</div>
+            <div id="dia3StageBtns" class="grid grid-cols-1 gap-2">
+              <button type="button" data-stage="0" class="khtn-cta min-h-[44px] justify-start text-left">1. Lát cắt 3 lớp Trái Đất</button>
+              <button type="button" data-stage="1" class="khtn-cta-subtle min-h-[44px] justify-start text-left">2. Hai mảng Xô vào nhau (Tạo núi)</button>
+              <button type="button" data-stage="2" class="khtn-cta-subtle min-h-[44px] justify-start text-left">3. Hai mảng Tách xa nhau (Núi lửa)</button>
+              <button type="button" data-stage="3" class="khtn-cta-subtle min-h-[44px] justify-start text-left">4. Đường đồng mức ↔ Lát cắt địa hình</button>
+            </div>
+            <div id="dia3LabReadout" class="khtn-lab-readout space-y-2 text-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6">
+      <div id="chEssayMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden space-y-6">
+      <div id="chQuizMount" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/dia-ch03-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var SCENES = [
+        {
+          title: '1. LÁT CẮT 3 LỚP BÊN TRONG TRÁI ĐẤT (BÀI 10)',
+          core: 'Càng đi sâu vào tâm, Trái Đất càng <strong>dày hơn và nóng hơn</strong> (1 000°C → 3 700°C → 5 000°C).',
+          detail: '<strong>Vỏ:</strong> rắn, 5–70 km · <strong>Man-ti:</strong> quánh dẻo → rắn, 2 900 km · <strong>Nhân:</strong> lỏng → rắn, ~3 400 km.',
+          example: 'Con người chưa thể đào tới tâm Trái Đất mà dùng <strong>phương pháp địa chấn</strong> để suy đoán cấu trúc 3 lớp.',
+          svg: '<circle cx="155" cy="175" r="110" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="5"/><circle cx="155" cy="175" r="92" fill="var(--sub-nangcao-soft)" stroke="var(--sub-nangcao)" stroke-width="2.5"/><circle cx="155" cy="175" r="48" fill="var(--active-beacon)" opacity="0.28" stroke="var(--active-beacon)" stroke-width="2.5"/><circle cx="155" cy="175" r="22" fill="var(--active-beacon)"/>' +
+            '<line x1="258" y1="132" x2="296" y2="96" stroke="var(--sub-dia-li)" stroke-width="2"/><line x1="242" y1="175" x2="296" y2="175" stroke="var(--sub-nangcao)" stroke-width="2"/><line x1="185" y1="196" x2="296" y2="252" stroke="var(--active-beacon)" stroke-width="2"/>' +
+            '<rect x="298" y="68" width="242" height="58" rx="10" fill="var(--surface-soft)" stroke="var(--sub-dia-li)"/><text x="310" y="90" font-size="13" font-weight="800" fill="var(--sub-dia-li)">1. Vỏ Trái Đất (5–70 km)</text><text x="310" y="112" font-size="11.5" fill="var(--ink)">Rắn · Tối đa 1 000°C · 7 địa mảng</text>' +
+            '<rect x="298" y="144" width="242" height="58" rx="10" fill="var(--surface-soft)" stroke="var(--sub-nangcao)"/><text x="310" y="166" font-size="13" font-weight="800" fill="var(--sub-nangcao)">2. Lớp Man-ti (2 900 km)</text><text x="310" y="188" font-size="11.5" fill="var(--ink)">Quánh dẻo → Rắn · 1 500–3 700°C</text>' +
+            '<rect x="298" y="220" width="242" height="58" rx="10" fill="var(--surface-soft)" stroke="var(--active-beacon)"/><text x="310" y="242" font-size="13" font-weight="800" fill="var(--active-beacon)">3. Nhân Trái Đất (~3 400 km)</text><text x="310" y="264" font-size="11.5" fill="var(--ink)">Lỏng → Rắn · Nóng ~5 000°C</text>'
+        },
+        {
+          title: '2. HAI ĐỊA MẢNG XÔ VÀO NHAU → TẠO NÚI &amp; VỰC SÂU (BÀI 10–11)',
+          core: 'Khi hai mảng kiến tạo <strong>xô vào nhau</strong>, đất đá ở đới tiếp giáp bị nén ép mạnh, uốn nếp vươn lên thành <strong>dãy núi cao</strong> và <strong>cao nguyên</strong> (hoặc tạo vực biển sâu nếu có mảng đại dương).',
+          detail: '<strong>Núi trẻ:</strong> Nội sinh mạnh hơn Ngoại sinh → vẫn cao thêm. <strong>Núi già:</strong> Ngoại sinh mạnh hơn → bị bào mòn.',
+          example: 'Dãy <strong>Hi-ma-lay-a</strong> + cao nguyên <strong>Tây Tạng</strong> (hai mảng lục địa); dãy <strong>An-đét</strong> + vực <strong>Pê-ru – Chi-lê</strong> (đại dương – lục địa).',
+          svg: '<rect x="18" y="205" width="524" height="92" rx="10" fill="var(--sub-nangcao-soft)" stroke="var(--sub-nangcao)"/><text x="280" y="278" text-anchor="middle" font-size="13" font-weight="800" fill="var(--sub-nangcao)">LỚP MAN-TI (Vật chất nóng chảy mac-ma đẩy các địa mảng di chuyển)</text>' +
+            '<path d="M18 148 L195 148 L245 228 L18 228 Z" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2.2"/><path d="M542 148 L365 148 L315 88 L280 120 L248 76 L195 148 L245 228 L542 228 Z" fill="var(--sub-lich-su-soft)" stroke="var(--sub-lich-su)" stroke-width="2.2"/>' +
+            '<path d="M52 188 L156 188" stroke="var(--active-beacon)" stroke-width="4" stroke-linecap="round"/><polygon points="150,180 166,188 150,196" fill="var(--active-beacon)"/><path d="M508 188 L404 188" stroke="var(--active-beacon)" stroke-width="4" stroke-linecap="round"/><polygon points="410,180 394,188 410,196" fill="var(--active-beacon)"/>' +
+            '<path d="M278 140 L278 96" stroke="var(--ok)" stroke-width="3" stroke-dasharray="4 3"/><text x="98" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sub-dia-li)">Mảng A (Chìm xuống)</text><text x="456" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sub-lich-su)">Mảng B (Dồn ép)</text><text x="280" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="var(--active-beacon)">⛰️ Dãy núi uốn nếp nâng cao + Động đất</text>'
+        },
+        {
+          title: '3. HAI ĐỊA MẢNG TÁCH XA NHAU → ĐỨT GÃY &amp; NÚI LỬA (BÀI 10 &amp; 12)',
+          core: 'Khi hai địa mảng <strong>tách xa nhau</strong> hoặc vỏ Trái Đất bị <strong>đứt gãy</strong>, dòng <strong>mac-ma</strong> từ dưới sâu theo ống phun trào lên bề mặt thành <strong>dung nham</strong> và tro bụi.',
+          detail: '<strong>Tác hại:</strong> vùi lấp nhà cửa, mất mùa, động đất. <strong>Lợi ích:</strong> dung nham phong hoá tạo <strong>đất đỏ phì nhiêu</strong>.',
+          example: 'Tập trung dày đặc ở <strong>Vành đai lửa Thái Bình Dương</strong>; khi có động đất nhớ: <strong>chui gầm bàn, bảo vệ đầu, không đi thang máy</strong>.',
+          svg: '<rect x="18" y="218" width="524" height="80" rx="10" fill="var(--active-beacon)" opacity="0.22" stroke="var(--active-beacon)" stroke-width="2"/><text x="280" y="276" text-anchor="middle" font-size="13" font-weight="800" fill="var(--active-beacon)">LÒ MAC-MA (Vật chất nóng chảy trong lòng đất)</text>' +
+            '<rect x="18" y="158" width="232" height="62" rx="6" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2"/><rect x="310" y="158" width="232" height="62" rx="6" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2"/>' +
+            '<polygon points="196,158 264,86 296,86 364,158" fill="var(--sub-lich-su-soft)" stroke="var(--sub-lich-su)" stroke-width="2.2"/><rect x="268" y="86" width="24" height="148" fill="var(--active-beacon)"/><path d="M294 88 Q326 112 354 150" stroke="var(--active-beacon)" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="280" cy="64" rx="54" ry="16" fill="var(--muted)" opacity="0.38"/><text x="280" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">☁️ Tro bụi &amp; Khí nóng</text>' +
+            '<path d="M180 188 L76 188" stroke="var(--sub-dia-li)" stroke-width="4" stroke-linecap="round"/><polygon points="82,180 66,188 82,196" fill="var(--sub-dia-li)"/><path d="M380 188 L484 188" stroke="var(--sub-dia-li)" stroke-width="4" stroke-linecap="round"/><polygon points="478,180 494,188 478,196" fill="var(--sub-dia-li)"/><text x="430" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="var(--active-beacon)">Dung nham trào ra ngoài</text><text x="122" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sub-dia-li)">← Mảng tách trái</text><text x="438" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sub-dia-li)">Mảng tách phải →</text>'
+        },
+        {
+          title: '4. ĐƯỜNG ĐỒNG MỨC (TRÊN) ↔ LÁT CẮT ĐỊA HÌNH (DƯỚI) (BÀI 14)',
+          core: 'Đường đồng mức nối các điểm <strong>cùng độ cao</strong> (khoảng cao đều 100 m): vạch <strong>sít gần nhau = sườn DỐC</strong>, vạch <strong>thưa xa nhau = sườn THOẢI</strong>.',
+          detail: 'Gióng thẳng từng giao điểm trên tuyến cắt A–B xuống trục độ cao (600–900 m) ta thu ngay <strong>lát cắt hình dáng ngọn núi</strong>!',
+          example: 'Muốn leo lên đỉnh A đỡ mệt, chọn <strong>sườn phải (B → Đỉnh)</strong> vì đường đồng mức cách xa nhau nên độ dốc thoải hơn.',
+          svg: '<ellipse cx="290" cy="112" rx="188" ry="52" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="1.8"/><ellipse cx="250" cy="112" rx="126" ry="37" fill="var(--surface)" stroke="var(--sub-dia-li)" stroke-width="1.8"/><ellipse cx="212" cy="112" rx="68" ry="22" fill="var(--sub-lich-su-soft)" stroke="var(--sub-lich-su)" stroke-width="2"/>' +
+            '<line x1="78" y1="112" x2="500" y2="112" stroke="var(--active-beacon)" stroke-width="2" stroke-dasharray="5 3"/><text x="66" y="116" font-size="12" font-weight="800" fill="var(--active-beacon)">A</text><text x="506" y="116" font-size="12" font-weight="800" fill="var(--active-beacon)">B</text><text x="206" y="106" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--active-beacon)">Đỉnh 900m</text><text x="108" y="104" font-size="10" font-weight="700" fill="var(--sub-dia-li)">600</text><text x="454" y="104" font-size="10" font-weight="700" fill="var(--sub-dia-li)">600</text>' +
+            '<line x1="102" y1="112" x2="102" y2="276" stroke="var(--border)" stroke-dasharray="3 3"/><line x1="206" y1="112" x2="206" y2="196" stroke="var(--active-beacon)" stroke-dasharray="3 3"/><line x1="478" y1="112" x2="478" y2="276" stroke="var(--border)" stroke-dasharray="3 3"/><line x1="74" y1="276" x2="510" y2="276" stroke="var(--ink)" stroke-width="1.6"/><line x1="74" y1="184" x2="74" y2="276" stroke="var(--ink)" stroke-width="1.6"/>' +
+            '<polygon points="102,276 144,236 206,196 376,246 478,276" fill="var(--sub-dia-li)" opacity="0.24" stroke="var(--sub-dia-li)" stroke-width="2.5"/><text x="48" y="200" font-size="10" font-weight="700" fill="var(--muted)">900m</text><text x="48" y="278" font-size="10" font-weight="700" fill="var(--muted)">600m</text><text x="132" y="298" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--active-beacon)">Sườn trái: Sít → DỐC</text><text x="368" y="298" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ok)">Sườn phải: Thưa → THOẢI (dễ leo)</text>'
+        }
+      ];
+
+      var labCur = 0;
+      var visited = { 0: true };
+
+      function renderLab(idx) {
+        labCur = idx;
+        visited[idx] = true;
+        var sc = SCENES[idx];
+        var svg = document.getElementById('dia3LabSvg');
+        var ro = document.getElementById('dia3LabReadout');
+        var pr = document.getElementById('dia3LabProgress');
+        if (!svg || !ro) return;
+
+        svg.innerHTML = '<rect x="4" y="4" width="552" height="312" rx="14" fill="var(--surface)" stroke="var(--border)"/>' +
+          '<text x="280" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="var(--page-accent)">' + sc.title + '</text>' + sc.svg;
+        ro.innerHTML = '<div><strong>🔑 Bản chất cần nắm:</strong> ' + sc.core + '</div>' +
+          '<div><strong>📌 Thông số &amp; Quy luật:</strong> ' + sc.detail + '</div>' +
+          '<div><strong>🌍 Ví dụ thực tế SGK:</strong> ' + sc.example + '</div>';
+
+        document.querySelectorAll('#dia3StageBtns [data-stage]').forEach(function (b) {
+          var on = parseInt(b.getAttribute('data-stage'), 10) === idx;
+          b.className = (on ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] justify-start text-left';
+        });
+
+        var doneCount = Object.keys(visited).length;
+        if (pr) {
+          pr.textContent = doneCount >= 4
+            ? '✅ Tuyệt vời! Khải đã khám phá đủ 4/4 mô hình địa chất (đã lưu tiến độ Lab).'
+            : ('Đã khám phá: ' + doneCount + ' / 4 mô hình (bấm đủ 4 mô hình để mở dấu ✅ Lab).');
+        }
+        if (doneCount >= 4 && window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+          window.SubjectProgress.markTaskDone('dia-ch03-lab', true);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+      }
+
+      /* Khởi tạo ChapterEngine và nối tiến độ bền vững qua window.SubjectProgress */
+      window.ChapterEngine.init({
+        id: 'dia-ch03',
+        code: 'Địa lí · Chương 3',
+        title: 'Cấu tạo & Địa hình',
+        principleTitle: 'Nguyên lý gốc Chương 3: Nội sinh tạo gồ ghề, Ngoại sinh bào mòn san bằng',
+        principle: 'Lòng Trái Đất nóng bỏng (3 lớp: Vỏ – Man-ti – Nhân) đẩy <strong>7 địa mảng</strong> xô vào hay tách xa nhau tạo nên <strong>nội sinh</strong> (núi cao, vực sâu, động đất, núi lửa), trong khi gió, sóng, nước bên ngoài tạo <strong>ngoại sinh</strong> bào mòn san bằng — hai lực đối lập này cùng tạc nên 4 dạng địa hình chính, mỏ khoáng sản và các đường đồng mức ta đọc trên bản đồ.',
+        ttsSummary: 'Địa lí lớp 6, Chương 3: Cấu tạo của Trái Đất và vỏ Trái Đất. Nguyên lý gốc: nội sinh tạo gồ ghề, ngoại sinh bào mòn san bằng. Trái Đất gồm ba lớp: vỏ rắn mỏng nhất, man-ti quánh dẻo đến rắn và nhân lỏng đến rắn nóng nhất. Vỏ Trái Đất ghép từ 7 địa mảng lớn di chuyển trên man-ti. Khi chúng xô vào hay tách xa nhau sẽ tạo núi, vực sâu, núi lửa và động đất. Cùng với ngoại sinh, bốn dạng địa hình chính hình thành là núi, đồi, cao nguyên, đồng bằng cùng ba nhóm khoáng sản. Trên lược đồ địa hình, đường đồng mức gần nhau là sườn dốc, xa nhau là sườn thoải.',
+        bridge: {
+          prev: { href: 'on-tap-chuong-2-trai-dat-vu-tru.html#b6', label: 'Ch.2 · Trái Đất trong Vũ trụ' },
+          why: 'Hiểu cấu tạo vỏ và địa hình cao–thấp giúp giải thích vì sao lên núi cao trời lạnh và mưa khác nhau ở Chương 4.',
+          next: { href: 'dia-chuong-04-khi-hau.html#ly-thuyet', label: 'Ch.4 · Khí hậu & Biến đổi KH' }
+        },
+        lessons: (window.LSDL6_CHAPTER_LESSONS && window.LSDL6_CHAPTER_LESSONS['dia-ch03']) || [],
+        formulaHeading: '🙈 Bảng Hệ thống Thông số Vàng Chương 3 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Nội dung trọng tâm', 'Thông số &amp; Quy tắc chuẩn SGK', 'Ví dụ &amp; Mẹo nhớ nhanh'],
+        formulaTable: [
+          ['3 lớp Trái Đất', 'Vỏ: rắn, 5–70 km (≤1 000°C) · Man-ti: quánh dẻo→rắn, 2 900 km (1 500–3 700°C) · Nhân: lỏng→rắn, ~3 400 km (~5 000°C)', 'Càng vào tâm càng DÀY &amp; NÓNG; nghiên cứu bằng phương pháp địa chấn'],
+          ['7 địa mảng lớn', 'Âu – Á, Bắc Mỹ, Nam Mỹ, Phi, Ấn Độ – Ô-xtrây-li-a, Thái Bình Dương, Nam Cực', 'Việt Nam (cả Hoàng Sa, Trường Sa) nằm trên mảng Âu – Á'],
+          ['Nội sinh vs Ngoại sinh', 'Nội sinh (lòng đất): uốn nếp, đứt gãy, tạo núi, núi lửa · Ngoại sinh (bề mặt): gió, sóng, nước bào mòn', 'Núi trẻ: Nội &gt; Ngoại (còn nâng cao) · Núi già: Ngoại &gt; Nội (bào mòn)'],
+          ['Núi lửa &amp; Động đất', 'Mac-ma (trong đất) → Dung nham (ngoài mặt đất); Động đất đo bằng thang Rich-te (≥6 độ sập nhà thường)', '4 kĩ năng động đất: Chui gầm bàn · Bảo vệ đầu · Cấm thang máy · Cấm ô tô'],
+          ['4 dạng địa hình chính', 'Núi ≥500m (nhọn, dốc) · Đồi ≤200m (tròn, thoải) · Cao nguyên &gt;500m (phẳng, vách dốc) · Đồng bằng &lt;200m', 'Đồi tính theo độ cao TƯƠNG ĐỐI (so với vùng quanh); 3 dạng kia tính theo mực nước biển'],
+          ['3 nhóm khoáng sản &amp; Đồng mức', 'Năng lượng (than, dầu, khí) · Kim loại (đen, màu) · Phi kim (đá vôi, muối mỏ) · Đồng mức sít = dốc, thưa = thoải', 'Kim cương = phi kim; thép &amp; xi măng không phải khoáng sản tự nhiên']
+        ],
+        traps: [
+          { title: 'Bẫy 1 · Nhầm Mac-ma với Dung nham và độ cao của Đồi', wrong: 'Gọi dòng nóng chảy trên sườn núi là mac-ma, hoặc nói Đồi cao không quá 200 m so với mực nước biển.', right: 'Trong lòng đất = <strong>mac-ma</strong>, phun ra ngoài = <strong>dung nham</strong>. <strong>Đồi</strong> cao không quá 200 m <strong>so với vùng đất xung quanh</strong> (độ cao tương đối), không phải mực nước biển.' },
+          { title: 'Bẫy 2 · Đảo ngược quy tắc đọc Đường đồng mức', wrong: 'Nhìn thấy các đường đồng mức nằm sát nhau lại kết luận địa hình ở đó thoải dễ leo.', right: 'Nhớ mẹo: <strong>Sít (gần) = Dốc đứng</strong>; <strong>Thưa (xa) = Sườn thoải</strong>. Muốn leo núi đỡ mệt, luôn chọn tuyến có đường đồng mức thưa hơn!' },
+          { title: 'Bẫy 3 · Xếp nhầm sản phẩm nhân tạo hoặc kim cương vào khoáng sản', wrong: 'Chọn thép, xi măng, nhựa là khoáng sản; hoặc xếp kim cương vào nhóm khoáng sản kim loại.', right: 'Khoáng sản phải <strong>có sẵn trong tự nhiên</strong> (than đá, cát, đá vôi); còn <strong>kim cương</strong> thuộc nhóm <strong>phi kim loại</strong>.' }
+        ],
+        essays: [
+          {
+            id: 'dia3-es1',
+            badge: 'Bài 10–11 · Chuẩn SGK',
+            title: 'Trình bày cấu tạo 3 lớp của Trái Đất và giải thích vì sao nội sinh, ngoại sinh luôn tác động đồng thời trong hiện tượng tạo núi?',
+            hint: 'Chia 2 phần rõ ràng: (1) Vỏ – Man-ti – Nhân đủ 3 tiêu chí; (2) Tác động đối lập &amp; đồng thời ở núi trẻ và núi già.',
+            steps: [
+              '<strong>Bước 1 — Cấu tạo 3 lớp từ ngoài vào trong:</strong> <strong>Vỏ Trái Đất</strong> (rắn, 5–70 km, tối đa 1 000°C); <strong>Man-ti</strong> (quánh dẻo đến rắn, 2 900 km, 1 500–3 700°C); <strong>Nhân</strong> (lỏng đến rắn, ~3 400 km, ~5 000°C).',
+              '<strong>Bước 2 — Tác động đồng thời khi tạo núi:</strong> Khi các địa mảng xô vào hay tách xa nhau, quá trình <strong>nội sinh</strong> dồn ép, uốn nếp hoặc phun trào nâng núi lên cao; đồng thời quá trình <strong>ngoại sinh</strong> (gió, mưa, nước chảy) liên tục phá vỡ, bào mòn và san bằng sườn núi.',
+              '<strong>Bước 3 — Chốt núi trẻ &amp; núi già:</strong> Vùng <strong>núi trẻ</strong> (vài chục triệu năm) có nội sinh mạnh hơn ngoại sinh nên vẫn nâng cao; vùng <strong>núi già</strong> (hàng trăm triệu năm) có ngoại sinh mạnh hơn nên bị bào mòn mạnh.'
+            ]
+          },
+          {
+            id: 'dia3-es2',
+            badge: 'Bài 12 · Kĩ năng thực tế',
+            title: 'Phân tích hai mặt (tác hại và lợi ích) của núi lửa và nêu 4 hành động đúng cần làm khi đang ở trong nhà mà xảy ra động đất.',
+            hint: 'Ghi đủ cả thiệt hại khi phun trào lẫn lợi ích đất đỏ phong hoá; sau đó liệt kê chính xác 4 quy tắc an toàn động đất trong SGK.',
+            steps: [
+              '<strong>Bước 1 — Tác hại của núi lửa:</strong> Dung nham và tro bụi vùi lấp thành thị, làng mạc, ruộng nương; gây ô nhiễm không khí, mất mùa, dịch bệnh, thiệt hại lớn về người và tài sản (VD: núi lửa Tam-bô-ra 1815).',
+              '<strong>Bước 2 — Lợi ích của núi lửa:</strong> Dung nham nguội và phong hoá tạo nên những vùng <strong>đất đỏ rất phì nhiêu</strong>, thuận lợi cho sản xuất nông nghiệp.',
+              '<strong>Bước 3 — 4 hành động ứng phó động đất:</strong> (1) Nhanh chóng <strong>chui xuống gầm bàn</strong> chắc chắn; (2) Dùng tay hoặc cặp sách <strong>bảo vệ đầu</strong>; (3) <strong>Không đi thang máy</strong>; (4) <strong>Không đi ô tô</strong> khi đất đang rung chuyển.'
+            ]
+          },
+          {
+            id: 'dia3-es3',
+            badge: 'Bài 13–14 · Vận dụng 9–10đ',
+            level: 'adv',
+            title: 'So sánh 4 dạng địa hình chính trên Trái Đất và nêu cách đọc độ cao, độ dốc trên lược đồ đường đồng mức.',
+            hint: 'Gom thành 2 cặp dễ nhớ: (Núi – Đồi) và (Cao nguyên – Đồng bằng), rồi chốt 3 quy tắc vàng đọc đường đồng mức.',
+            steps: [
+              '<strong>Bước 1 — Cặp địa hình nhô cao (Núi &amp; Đồi):</strong> <strong>Núi</strong> cao ≥ 500 m so với mực nước biển, đỉnh nhọn, sườn dốc; <strong>Đồi</strong> cao ≤ 200 m so với vùng đất xung quanh, đỉnh tròn, sườn thoải.',
+              '<strong>Bước 2 — Cặp bề mặt bằng phẳng (Cao nguyên &amp; Đồng bằng):</strong> <strong>Cao nguyên</strong> cao &gt; 500 m so với mực nước biển, có sườn dốc dựng thành vách; <strong>Đồng bằng</strong> thấp &lt; 200 m so với mực nước biển, rộng tới hàng triệu km².',
+              '<strong>Bước 3 — Đọc lược đồ đường đồng mức:</strong> (a) Tính <strong>khoảng cao đều</strong> bằng hiệu hai đường kề nhau; (b) Điểm trên đường nào mang độ cao đường đó; (c) Đường đồng mức <strong>càng gần nhau địa hình càng dốc</strong>, <strong>càng xa nhau địa hình càng thoải</strong>.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 10 · Cấu tạo', q: 'Lớp nào của Trái Đất có trạng thái từ quánh dẻo đến rắn, độ dày 2 900 km và nhiệt độ từ 1 500°C đến 3 700°C?', opts: ['Vỏ Trái Đất', 'Lớp Man-ti', 'Nhân ngoài', 'Nhân trong'], ans: 1, exp: 'Lớp Man-ti nằm giữa Vỏ và Nhân, dày 2 900 km, trạng thái quánh dẻo đến rắn, nhiệt độ 1 500°C–3 700°C.' },
+          { tag: 'Bài 11 · Nội – Ngoại sinh', q: 'Vòm đá ven biển bị sóng biển mài thủng và nấm đá hoang mạc bị gió thổi mòn là kết quả chủ yếu của quá trình nào?', opts: ['Quá trình nội sinh', 'Quá trình ngoại sinh', 'Hiện tượng uốn nếp vỏ Trái Đất', 'Hoạt động của lò mac-ma'], ans: 1, exp: 'Sóng biển và gió tác động từ bên ngoài bề mặt Trái Đất nên thuộc quá trình ngoại sinh.' },
+          { tag: 'Bài 12 · Ứng phó thiên tai', q: 'Khi đang ở tầng 4 của một toà nhà mà có động đất rung lắc mạnh, việc làm nào sau đây là ĐÚNG để bảo vệ bản thân?', opts: ['Chạy nhanh vào thang máy để xuống tầng 1', 'Chui xuống gầm bàn chắc chắn và che bảo vệ đầu', 'Chạy ra đứng sát tường kính lớn để quan sát', 'Nhảy ngay lên ô tô phóng thật nhanh trên phố'], ans: 1, exp: 'Khi đang rung lắc cần chui gầm bàn chắc chắn, bảo vệ đầu; tuyệt đối không đi thang máy và không đi ô tô.' },
+          { tag: 'Bài 13 · Địa hình & Khoáng sản', q: 'Vùng đất Tây Tạng có bề mặt tương đối bằng phẳng, cao trung bình trên 4 500 m so với mực nước biển và có sườn dốc thành vách. Tây Tạng thuộc dạng địa hình nào?', opts: ['Đồng bằng', 'Đồi', 'Cao nguyên', 'Thung lũng sông'], ans: 2, exp: 'Bề mặt tương đối bằng phẳng nhưng cao trên 500 m so với mực nước biển và có sườn dốc dựng vách là đặc trưng của Cao nguyên.' },
+          { tag: 'Bài 14 · Vận dụng thực hành', q: 'Khải muốn dẫn nhóm bạn leo lên đỉnh một ngọn núi bằng đường ít dốc nhất. Quan sát bản đồ đường đồng mức, Khải nên chọn sườn nào?', opts: ['Sườn có các đường đồng mức xếp sát sít vào nhau nhất', 'Sườn có các đường đồng mức cách xa (thưa) nhau nhất', 'Sườn không có đường đồng mức nào đi qua', 'Sườn có trị số đường đồng mức giảm dần về phía đỉnh'], ans: 1, exp: 'Đường đồng mức càng cách xa nhau thì sườn núi càng thoải, leo đỡ dốc và an toàn hơn.' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('#dia3StageBtns [data-stage]').forEach(function (btn) {
+            btn.addEventListener('click', function () { renderLab(parseInt(btn.getAttribute('data-stage'), 10)); });
+          });
+          renderLab(0);
+        },
+        onLabShow: function () { renderLab(labCur); }
+      });
+    })();
+  </script>
+</body>
+</html>

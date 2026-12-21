@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
+  <title>Địa lí 6 · Chương 4: Khí hậu và biến đổi khí hậu (Bài 15–18) — Lớp 6A03</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page antialiased" data-subject="dia-li">
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">🏠 Bản đồ tổng</a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="khtn-star-pill">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="copyLinkBtn" onclick="copyShareLink()" type="button" class="khtn-icon-btn">🔗 <span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1 w-full">
+    <section id="panel-ly-thuyet" class="space-y-6">
+      <div id="chTheoryMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 PHÒNG LAB SVG TƯƠNG TÁC · CHƯƠNG 4 (ADAPTIVE DUAL-AXIS)</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Phòng Lab Biểu đồ Nhiệt độ – Lượng mưa &amp; 3 Loại Gió Hành Tinh</h2>
+        <p class="text-base khtn-muted">Khải bấm lần lượt 4 chế độ để quan sát sống 7 đai khí áp – 3 gió lệch hướng Cô-ri-ô-lít và đối chiếu biểu đồ 12 tháng của Hà Nội, Pa-ri, Xít-ni nhé!</p>
+      </div>
+      <div class="khtn-surface p-4 sm:p-5">
+        <div class="khtn-lab-split">
+          <div class="space-y-3">
+            <div class="khtn-svg-canvas">
+              <svg id="dia4LabSvg" viewBox="0 0 560 320" class="w-full h-auto" role="img" aria-label="Mô phỏng 7 đai khí áp, 3 loại gió hành tinh và biểu đồ nhiệt độ lượng mưa 12 tháng"></svg>
+            </div>
+            <div id="dia4LabProgress" class="text-sm font-bold khtn-muted">Đã khám phá: 1 / 4 chế độ (bấm đủ 4 chế độ để mở dấu ✅ Lab).</div>
+          </div>
+          <div class="space-y-3.5">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🎛️ Chọn mô phỏng khí hậu để khám phá</div>
+            <div id="dia4ModeBtns" class="grid grid-cols-1 gap-2">
+              <button type="button" data-mode="0" class="khtn-cta min-h-[44px] justify-start text-left">1. 7 Đai khí áp &amp; 3 Gió hành tinh</button>
+              <button type="button" data-mode="1" class="khtn-cta-subtle min-h-[44px] justify-start text-left">2. Biểu đồ Hà Nội (Đới nóng · BBC)</button>
+              <button type="button" data-mode="2" class="khtn-cta-subtle min-h-[44px] justify-start text-left">3. Biểu đồ Pa-ri (Ôn hoà · BBC)</button>
+              <button type="button" data-mode="3" class="khtn-cta-subtle min-h-[44px] justify-start text-left">4. Biểu đồ Xít-ni (Nam Bán Cầu)</button>
+            </div>
+            <div id="dia4LabReadout" class="khtn-lab-readout space-y-2 text-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6">
+      <div id="chEssayMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden space-y-6">
+      <div id="chQuizMount" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/dia-ch04-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var STATIONS = {
+        1: {
+          name: 'Trạm Láng — Hà Nội (Việt Nam · Đới nóng · BBC)', avgT: '23,8°C', totalP: '1 684 mm',
+          maxT: '29,8°C (Tháng 7)', minT: '16,4°C (Tháng 1)', amp: '13,4°C',
+          rainSeason: 'Tháng 5 – Tháng 10 (đỉnh Tháng 8: 340 mm)', zone: 'Đới nóng · Bán cầu Bắc (đường đỏ nhô cao T6–T8)',
+          note: 'Nóng ẩm quanh năm, mưa tập trung rõ vào mùa hạ; mùa đông có gió mùa Đông Bắc nên tháng 1 se lạnh.',
+          tMaxAxis: 40, pMaxAxis: 400,
+          temps: [16.4, 17.2, 20.1, 23.8, 27.4, 29.2, 29.8, 28.8, 27.6, 25.0, 21.5, 18.2],
+          rains: [20, 26, 44, 90, 188, 240, 288, 340, 245, 130, 50, 23]
+        },
+        2: {
+          name: 'Pa-ri (Pháp · Đới ôn hoà · BBC)', avgT: '12,0°C', totalP: '654 mm',
+          maxT: '20,4°C (Tháng 7)', minT: '4,2°C (Tháng 1)', amp: '16,2°C',
+          rainSeason: 'Mưa phân bố rất đều quanh năm (44–64 mm/tháng)', zone: 'Đới ôn hoà · Bán cầu Bắc (4 mùa rõ rệt)',
+          note: 'Nhiệt độ TB năm &lt; 20°C, tháng nóng nhất &gt; 10°C; chịu ảnh hưởng gió Tây ôn đới ấm ẩm nên mưa đều 12 tháng.',
+          tMaxAxis: 40, pMaxAxis: 400,
+          temps: [4.2, 5.1, 8.4, 11.4, 15.1, 18.3, 20.4, 20.1, 16.6, 12.4, 7.6, 4.8],
+          rains: [52, 44, 48, 52, 64, 54, 62, 56, 50, 61, 53, 58]
+        },
+        3: {
+          name: 'Xít-ni (Ô-xtrây-li-a · Đới ôn hoà · Nam Bán Cầu)', avgT: '17,9°C', totalP: '1 212 mm',
+          maxT: '22,8°C (Tháng 1)', minT: '12,2°C (Tháng 7)', amp: '10,6°C',
+          rainSeason: 'Mưa nhiều từ Tháng 2 – Tháng 6 (đỉnh Tháng 6: 132 mm)', zone: 'Đới ôn hoà · Bán cầu Nam (đường đỏ võng chữ U ở T6–T7!)',
+          note: 'Dấu hiệu nhận diện kinh điển của Nam Bán Cầu: tháng 1 nóng nhất (mùa hạ), tháng 7 lạnh nhất (mùa đông) — ngược hẳn Hà Nội!',
+          tMaxAxis: 40, pMaxAxis: 400,
+          temps: [22.8, 22.6, 21.3, 18.7, 15.6, 13.1, 12.2, 13.4, 15.7, 18.1, 19.8, 21.6],
+          rains: [102, 118, 130, 128, 120, 132, 96, 80, 68, 76, 84, 78]
+        }
+      };
+      var curMode = 0;
+      var visited = { 0: true };
+
+      function buildWindGlobeSvg() {
+        var belts = [
+          [54, '90°B · Áp cao cực (+)', 'var(--sub-dia-li)'], [92, '60°B · Áp thấp ôn đới (−)', 'var(--active-beacon)'],
+          [130, '30°B · Áp cao cận chí tuyến (+)', 'var(--sub-dia-li)'], [168, '0° · Áp thấp Xích đạo (−)', 'var(--active-beacon)'],
+          [206, '30°N · Áp cao cận chí tuyến (+)', 'var(--sub-dia-li)'], [244, '60°N · Áp thấp ôn đới (−)', 'var(--active-beacon)'],
+          [282, '90°N · Áp cao cực (+)', 'var(--sub-dia-li)']
+        ];
+        var beltsSvg = belts.map(function (b) {
+          return '<line x1="68" y1="' + b[0] + '" x2="296" y2="' + b[0] + '" stroke="' + b[2] + '" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+            '<circle cx="182" cy="' + b[0] + '" r="4" fill="' + b[2] + '"/>' +
+            '<text x="312" y="' + (b[0] + 4) + '" font-size="11" font-weight="700" fill="' + b[2] + '">' + b[1] + '</text>';
+        }).join('');
+        return '<rect x="4" y="4" width="552" height="312" rx="14" fill="var(--surface)" stroke="var(--border)"/>' +
+          '<text x="280" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--sub-dia-li)">7 ĐAI KHÍ ÁP &amp; 3 LOẠI GIÓ THƯỜNG XUYÊN (LỆCH CÔ-RI-Ô-LÍT)</text>' +
+          '<circle cx="182" cy="168" r="122" fill="var(--surface-soft)" stroke="var(--sub-dia-li)" stroke-width="2"/>' + beltsSvg +
+          '<path d="M214 62 Q196 74 166 84" stroke="var(--muted)" stroke-width="2.5" fill="none" marker-end="url(#arM)"/>' +
+          '<path d="M138 124 Q170 112 204 100" stroke="var(--ok)" stroke-width="2.8" fill="none" marker-end="url(#arG)"/>' +
+          '<path d="M226 138 Q192 150 154 160" stroke="var(--active-beacon)" stroke-width="3" fill="none" marker-end="url(#arR)"/>' +
+          '<path d="M226 198 Q192 186 154 176" stroke="var(--active-beacon)" stroke-width="3" fill="none" marker-end="url(#arR)"/>' +
+          '<path d="M138 212 Q170 224 204 236" stroke="var(--ok)" stroke-width="2.8" fill="none" marker-end="url(#arG)"/>' +
+          '<path d="M214 274 Q196 262 166 252" stroke="var(--muted)" stroke-width="2.5" fill="none" marker-end="url(#arM)"/>' +
+          '<defs><marker id="arR" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="var(--active-beacon)"/></marker>' +
+          '<marker id="arG" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="var(--ok)"/></marker>' +
+          '<marker id="arM" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="var(--muted)"/></marker></defs>' +
+          '<rect x="18" y="294" width="524" height="18" rx="6" fill="var(--surface-soft)"/>' +
+          '<text x="280" y="307" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">🔴 Đỏ: Gió Mậu dịch (30°→0°) · 🟢 Xanh lá: Gió Tây ôn đới (30°→60°) · ⚫ Xám: Gió Đông cực (90°→60°)</text>';
+      }
+
+      function buildClimateChartSvg(st) {
+        var x0 = 64, y0 = 266, w = 432, h = 200;
+        var grid = [0, 10, 20, 30, 40].map(function (t) {
+          var y = y0 - (t / st.tMaxAxis) * h, p = Math.round((t / st.tMaxAxis) * st.pMaxAxis);
+          return '<line x1="' + x0 + '" y1="' + y + '" x2="' + (x0 + w) + '" y2="' + y + '" stroke="var(--border)" stroke-dasharray="3 3"/>' +
+            '<text x="' + (x0 - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--active-beacon)">' + t + '°</text>' +
+            '<text x="' + (x0 + w + 8) + '" y="' + (y + 4) + '" font-size="10.5" font-weight="700" fill="var(--sub-dia-li)">' + p + '</text>';
+        }).join('');
+        var bars = st.rains.map(function (r, i) {
+          var cx = x0 + 18 + i * 36, bh = Math.round((r / st.pMaxAxis) * h);
+          return '<rect x="' + (cx - 10) + '" y="' + (y0 - bh) + '" width="20" height="' + bh + '" rx="3" fill="var(--sub-dia-li)" opacity="0.72"/>' +
+            '<text x="' + cx + '" y="' + (y0 + 16) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">T' + (i + 1) + '</text>';
+        }).join('');
+        var pts = st.temps.map(function (t, i) { return (x0 + 18 + i * 36) + ',' + Math.round(y0 - (t / st.tMaxAxis) * h); }).join(' ');
+        var dots = st.temps.map(function (t, i) {
+          return '<circle cx="' + (x0 + 18 + i * 36) + '" cy="' + Math.round(y0 - (t / st.tMaxAxis) * h) + '" r="4" fill="var(--active-beacon)" stroke="var(--surface)" stroke-width="1.5"/>';
+        }).join('');
+        return '<rect x="4" y="4" width="552" height="312" rx="14" fill="var(--surface)" stroke="var(--border)"/>' +
+          '<text x="280" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--sub-dia-li)">' + st.name + '</text>' +
+          '<text x="280" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">T TB năm = ' + st.avgT + ' · Tổng lượng mưa P = ' + st.totalP + ' · Biên độ nhiệt = ' + st.amp + '</text>' +
+          '<text x="' + (x0 - 8) + '" y="56" text-anchor="end" font-size="10.5" font-weight="800" fill="var(--active-beacon)">°C</text>' +
+          '<text x="' + (x0 + w + 8) + '" y="56" font-size="10.5" font-weight="800" fill="var(--sub-dia-li)">mm</text>' + grid + bars +
+          '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + w) + '" y2="' + y0 + '" stroke="var(--ink)" stroke-width="1.6"/>' +
+          '<line x1="' + x0 + '" y1="66" x2="' + x0 + '" y2="' + y0 + '" stroke="var(--active-beacon)" stroke-width="2"/>' +
+          '<line x1="' + (x0 + w) + '" y1="66" x2="' + (x0 + w) + '" y2="' + y0 + '" stroke="var(--sub-dia-li)" stroke-width="2"/>' +
+          '<polyline points="' + pts + '" fill="none" stroke="var(--active-beacon)" stroke-width="2.8" stroke-linejoin="round"/>' + dots +
+          '<text x="280" y="304" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">🔴 Đường đỏ: Nhiệt độ (gióng trái °C) · 🔵 Cột xanh: Lượng mưa (gióng phải mm)</text>';
+      }
+
+      function renderLab(mode) {
+        curMode = mode;
+        visited[mode] = true;
+        var svg = document.getElementById('dia4LabSvg'), ro = document.getElementById('dia4LabReadout'), pr = document.getElementById('dia4LabProgress');
+        if (!svg || !ro) return;
+        if (mode === 0) {
+          svg.innerHTML = buildWindGlobeSvg();
+          ro.innerHTML =
+            '<div><strong>🌬️ Quy luật gốc:</strong> Gió luôn thổi từ <strong>Áp cao (+) → Áp thấp (−)</strong> và bị lực Cô-ri-ô-lít làm lệch (BBC lệch phải, NBC lệch trái).</div>' +
+            '<div><strong>🔴 Gió Mậu dịch (Tín phong):</strong> 30° → 0° (BBC: Đông Bắc · NBC: Đông Nam), thổi ổn định quanh năm.</div>' +
+            '<div><strong>🟢 Gió Tây ôn đới:</strong> 30° → 60° (BBC: Tây Nam · NBC: Tây Bắc), ấm ẩm và gây mưa.</div>' +
+            '<div><strong>⚫ Gió Đông cực:</strong> 90° → 60° (BBC: Đông Bắc · NBC: Đông Nam), khô và lạnh.</div>';
+        } else {
+          var st = STATIONS[mode];
+          svg.innerHTML = buildClimateChartSvg(st);
+          ro.innerHTML =
+            '<div><strong>🌡️ Tháng nóng / lạnh nhất:</strong> ' + st.maxT + ' · ' + st.minT + ' (Biên độ: <strong>' + st.amp + '</strong>)</div>' +
+            '<div><strong>🌧️ Mùa mưa &amp; Tổng mưa:</strong> ' + st.rainSeason + ' (<strong>' + st.totalP + '</strong>)</div>' +
+            '<div><strong>🧭 Nhận diện nhanh:</strong> ' + st.zone + '</div>' +
+            '<div><strong>🔑 Chốt sư phạm:</strong> ' + st.note + '</div>';
+        }
+        document.querySelectorAll('#dia4ModeBtns [data-mode]').forEach(function (b) {
+          var on = parseInt(b.getAttribute('data-mode'), 10) === mode;
+          b.className = (on ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] justify-start text-left';
+        });
+        var doneCount = Object.keys(visited).length;
+        if (pr) pr.textContent = doneCount >= 4 ? '✅ Xuất sắc! Khải đã khám phá đủ 4/4 mô phỏng khí hậu & biểu đồ (đã lưu tiến độ Lab).' : ('Đã khám phá: ' + doneCount + ' / 4 chế độ (bấm đủ 4 chế độ để mở dấu ✅ Lab).');
+        if (doneCount >= 4 && window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+          window.SubjectProgress.markTaskDone('dia-ch04-lab', true);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+      }
+
+      window.ChapterEngine.init({
+        id: 'dia-ch04',
+        code: 'Địa lí · Chương 4',
+        title: 'Khí hậu & Biến đổi khí hậu',
+        principleTitle: 'Nguyên lý gốc Chương 4: Gió thổi từ áp cao về áp thấp, nhiệt ẩm tạo nên khí hậu',
+        principle: 'Mặt Trời sưởi nóng mặt đất theo <strong>góc chiếu vĩ độ</strong>, tạo sự chênh lệch nhiệt – áp khiến <strong>gió luôn thổi từ áp cao về áp thấp</strong>, kéo hơi nước bốc lên ngưng tụ thành <strong>mây và mưa</strong>, định hình nên <strong>5 đới khí hậu</strong> trên Trái Đất.',
+        ttsSummary: 'Địa lí lớp 6, Chương 4: Khí hậu và biến đổi khí hậu. Nguyên lý gốc: gió thổi từ áp cao về áp thấp, nhiệt ẩm tạo nên khí hậu. Chương gồm 4 bài: lớp vỏ khí 3 tầng cùng 7 đai khí áp và 3 gió thường xuyên; nhiệt độ không khí, quá trình tạo mây mưa và phân bố mưa; phân biệt thời tiết với khí hậu, 5 đới khí hậu và ứng phó biến đổi khí hậu; và thực hành đọc biểu đồ nhiệt độ lượng mưa.',
+        bridge: {
+          prev: { href: 'dia-chuong-03-cau-tao-dia-hinh.html#ly-thuyet', label: 'Ch.3 · Cấu tạo & Địa hình' },
+          why: 'Mây, mưa và nhiệt độ ở Chương 4 chính là động cơ vận hành Vòng tuần hoàn nước, sông ngòi và đại dương ở Chương 5.',
+          next: { href: 'dia-chuong-05-nuoc-trai-dat.html#ly-thuyet', label: 'Ch.5 · Nước trên Trái Đất' }
+        },
+        lessons: (window.LSDL6_CHAPTER_LESSONS && window.LSDL6_CHAPTER_LESSONS['dia-ch04']) || [],
+        formulaHeading: '🙈 Bảng Hệ thống Cốt lõi Chương 4 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Nội dung trọng tâm', 'Thông số / Quy luật chuẩn SGK', 'Mẹo nhớ siêu tốc'],
+        formulaTable: [
+          ['Thành phần không khí', '78% Nitơ · 21% Ô-xi · 1% hơi nước, CO₂ và khí khác', 'Ô-xi hô hấp; Hơi nước sinh mây mưa; CO₂ giữ nhiệt'],
+          ['3 tầng khí quyển', 'Đối lưu (0–16 km: mây mưa, lên 100 m −0,6°C) · Bình lưu (→50 km: ô-dôn) · Các tầng cao (&gt;50 km)', 'Đối lưu = Thời tiết · Bình lưu = Ô-dôn chắn tia cực tím'],
+          ['7 đai áp &amp; 3 gió chính', 'Áp thấp 0° &amp; 60°; Áp cao 30° &amp; 90° · Mậu dịch (30→0), Tây ôn đới (30→60), Đông cực (90→60)', 'Khí áp TB mặt biển: 1 013 mb · Gió luôn Cao (+) → Thấp (−)'],
+          ['Dụng cụ đo khí tượng', 'Nhiệt kế (°C, lều trắng cao 1,5 m) · Khí áp kế (mb) · Ẩm kế (%) · Vũ kế (mm)', 'Đo nhiệt 4 lần/ngày ở VN: 1h, 7h, 13h, 19h'],
+          ['5 đới khí hậu', '1 Nóng (≥20°C, 1000–2000+mm) · 2 Ôn hoà (&lt;20°C, 4 mùa) · 2 Lạnh (mọi tháng &lt;10°C, &lt;500mm)', 'Đới nóng: Mậu dịch · Ôn hoà: Tây ôn đới · Lạnh: Đông cực'],
+          ['Biểu đồ Nhiệt – Mưa', 'Trục trái + Đường đỏ (°C) · Trục phải + Cột xanh (mm) · Biên độ = T max − T min', 'Đỉnh đỏ T6–T8 = Bắc Bán Cầu · Võng T6–T7 = Nam Bán Cầu']
+        ],
+        traps: [
+          { title: 'Bẫy 1 · Nhầm tầng đối lưu với tầng bình lưu', wrong: 'Cho rằng lớp ô-dôn nằm ở tầng đối lưu hoặc mây mưa xuất hiện ở tầng bình lưu.', right: '<strong>Tầng đối lưu</strong> (dưới cùng) tạo mây, mưa, sấm sét; <strong>Tầng bình lưu</strong> (tầng giữa) có lớp <strong>ô-dôn</strong> bảo vệ Trái Đất khỏi tia cực tím.' },
+          { title: 'Bẫy 2 · Quên đổi dấu trừ khi tính biên độ nhiệt có số âm', wrong: 'Tính biên độ nhiệt Tích-xi (8°C và −30°C) bằng 30 − 8 = 22°C.', right: 'Phải lấy T cao nhất trừ T thấp nhất: <strong>8 − (−30) = 38°C</strong>; Xơ-un: <strong>26 − (−2) = 28°C</strong>.' },
+          { title: 'Bẫy 3 · Dùng lẫn lộn Thời tiết với Khí hậu', wrong: 'Nói "Khí hậu chiều nay có mưa dông" hoặc đếm chỉ có 3 đới khí hậu trên Trái Đất.', right: '<strong>Thời tiết</strong> = ngắn hạn, luôn đổi; <strong>Khí hậu</strong> = quy luật nhiều năm. Toàn cầu có <strong>5 đới khí hậu</strong> (1 nóng, 2 ôn hoà, 2 lạnh).' }
+        ],
+        essays: [
+          {
+            id: 'dia4-es1', badge: 'Bài 15 · Trọng tâm SGK',
+            title: 'Trình bày đặc điểm chính của tầng đối lưu, tầng bình lưu và giải thích vì sao 3 loại gió thường xuyên không thổi thẳng Bắc – Nam.',
+            hint: 'Chia 2 ý rõ ràng: (1) So sánh 2 tầng về độ cao, nhiệt độ, chuyển động, đặc trưng; (2) Nêu lực Cô-ri-ô-lít ở BBC và NBC.',
+            steps: [
+              '<strong>Bước 1 — Tầng đối lưu (0 đến 8–16 km):</strong> Nhiệt độ giảm theo độ cao (lên 100 m giảm 0,6°C), không khí chuyển động thẳng đứng, là nơi sinh ra mọi hiện tượng thời tiết (mây, mưa, sấm sét, cầu vồng).',
+              '<strong>Bước 2 — Tầng bình lưu (8–16 km đến 50 km):</strong> Nhiệt độ tăng theo độ cao, không khí chuyển động ngang, có lớp ô-dôn hấp thụ phần lớn bức xạ cực tím bảo vệ sự sống.',
+              '<strong>Bước 3 — Vì sao gió lệch hướng:</strong> Do Trái Đất tự quay quanh trục sinh ra lực Cô-ri-ô-lít làm gió lệch về bên phải ở Bán cầu Bắc và bên trái ở Bán cầu Nam, nên không thổi thẳng Bắc – Nam.'
+            ]
+          },
+          {
+            id: 'dia4-es2', badge: 'Bài 16–17 · Ứng dụng thực tế',
+            title: 'Mô tả quá trình hình thành mây, mưa và nêu 3 biểu hiện cùng 4 biện pháp giảm nhẹ biến đổi khí hậu của học sinh lớp 6.',
+            hint: 'Đi theo chuỗi Bốc hơi → Bão hoà (100%) → Ngưng tụ thành mây → Hạt nặng rơi thành mưa; sau đó nêu biểu hiện và hành động cụ thể.',
+            steps: [
+              '<strong>Bước 1 — Hình thành mây, mưa:</strong> Nước từ biển, sông, hồ, đất bốc hơi và sinh vật thoát hơi cung cấp ẩm cho không khí → khi bão hoà (100%) mà tiếp tục thêm ẩm hoặc bị lạnh đi, hơi nước ngưng tụ thành hạt nước nhỏ nhẹ tập hợp thành <strong>mây</strong> → hạt nước lớn dần đủ nặng rơi xuống thành <strong>mưa</strong>.',
+              '<strong>Bước 2 — Biểu hiện biến đổi khí hậu:</strong> Nóng lên toàn cầu (băng tan ở cực), mực nước biển dâng, gia tăng thiên tai khí tượng thuỷ văn cực đoan (hạn hán, bão mạnh, lũ lụt).',
+              '<strong>Bước 3 — 4 hành động giảm nhẹ khí nhà kính:</strong> Tiết kiệm điện – nước, đi xe đạp/xe buýt công cộng, hạn chế túi ni-lông, tích cực trồng cây xanh bảo vệ rừng và tuyên truyền cộng đồng.'
+            ]
+          },
+          {
+            id: 'dia4-es3', badge: 'Bài 18 · Vận dụng 9–10đ', level: 'adv',
+            title: 'So sánh đặc điểm nhiệt độ, lượng mưa và đới khí hậu của 3 trạm thực hành SGK: Tích-xi, Xơ-un và Ma-ni-la.',
+            hint: 'Dùng chuẩn 4 tiêu chí cho mỗi trạm: T TB năm, T cao/thấp nhất &amp; biên độ, Tổng lượng mưa P, và kết luận đới khí hậu.',
+            steps: [
+              '<strong>Bước 1 — Tích-xi (Đới lạnh · Bắc Châu Á):</strong> T = −12,8°C, P = 321 mm; T max ~8°C (T7–8), T min ~−30°C (T1), biên độ rất lớn (~38°C); lạnh quanh năm, mưa rất ít.',
+              '<strong>Bước 2 — Xơ-un (Đới ôn hoà · Đông Châu Á):</strong> T = 13,3°C, P = 1 373 mm; T max ~26°C (T8), T min ~−2°C (T1), biên độ ~28°C; 4 mùa rõ rệt, mưa tập trung mạnh vào T7–T8 (~390 mm).',
+              '<strong>Bước 3 — Ma-ni-la (Đới nóng · Đông Nam Á):</strong> T = 27,3°C, P = 2 047 mm; nóng quanh năm (25–29°C), biên độ nhỏ (~4°C); mưa rất lớn, tập trung từ T6–T10 (đỉnh T8 ~440 mm).'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 15 · Khí quyển', q: 'Thành phần chiếm tỉ lệ lớn nhất và lớn thứ hai trong không khí gần bề mặt Trái Đất là:', opts: ['78% Ô-xi và 21% Nitơ', '78% Nitơ và 21% Ô-xi', '78% Hơi nước và 21% Các-bô-níc', '50% Nitơ và 50% Ô-xi'], ans: 1, exp: 'Không khí gần mặt đất gồm 78% Nitơ, 21% Ô-xi và 1% hơi nước, khí các-bô-níc và các khí khác.' },
+          { tag: 'Bài 15 · Gió hành tinh', q: 'Gió Mậu dịch (Tín phong) thổi thường xuyên từ đai khí áp nào về đai khí áp nào?', opts: ['Áp cao cực (90°) → Áp thấp ôn đới (60°)', 'Áp cao cận chí tuyến (30°) → Áp thấp ôn đới (60°)', 'Áp cao cận chí tuyến (30°) → Áp thấp Xích đạo (0°)', 'Áp thấp Xích đạo (0°) → Áp cao cận chí tuyến (30°)'], ans: 2, exp: 'Gió Mậu dịch thổi ổn định từ Áp cao cận chí tuyến (30°) về Áp thấp Xích đạo (0°).' },
+          { tag: 'Bài 16 · Nhiệt độ', q: 'Ở Trạm Láng (Hà Nội), 4 lần đo nhiệt độ trong ngày lần lượt là 27°C, 27°C, 32°C và 30°C. Nhiệt độ trung bình ngày hôm đó là:', opts: ['28°C', '29°C', '30°C', '31°C'], ans: 1, exp: 'Nhiệt độ trung bình ngày = (27 + 27 + 32 + 30) : 4 = 116 : 4 = 29°C.' },
+          { tag: 'Bài 17 · Đới khí hậu', q: 'Đới khí hậu nào có nhiệt độ trung bình năm không thấp hơn 20°C, mưa 1 000 đến trên 2 000 mm và chịu ảnh hưởng gió Mậu dịch?', opts: ['Đới lạnh', 'Đới ôn hoà', 'Đới nóng (nhiệt đới)', 'Vùng cực Bắc'], ans: 2, exp: 'Đới nóng nằm giữa 2 chí tuyến (23°27′B – 23°27′N), nóng quanh năm ≥ 20°C và có gió Mậu dịch.' },
+          { tag: 'Bài 18 · Đổi bối cảnh', q: 'Quan sát biểu đồ khí hậu thành phố Xít-ni thấy đường nhiệt độ màu đỏ cao nhất vào tháng 1 (22,8°C) và võng thấp nhất vào tháng 7 (12,2°C). Điều đó chứng tỏ Xít-ni nằm ở:', opts: ['Bán cầu Bắc', 'Bán cầu Nam', 'Đới lạnh vùng cực', 'Đúng đường Xích đạo'], ans: 1, exp: 'Đường nhiệt độ cao vào tháng 12–2 và võng thấp vào tháng 6–7 là dấu hiệu đặc trưng của Bán cầu Nam.' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('#dia4ModeBtns [data-mode]').forEach(function (btn) {
+            btn.addEventListener('click', function () { renderLab(parseInt(btn.getAttribute('data-mode'), 10)); });
+          });
+          renderLab(0);
+        },
+        onLabShow: function () { renderLab(curMode); }
+      });
+    })();
+  </script>
+</body>
+</html>

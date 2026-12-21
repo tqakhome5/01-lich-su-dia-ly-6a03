@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
+  <title>Địa lí 6 · Chương 7: Con người và thiên nhiên (Bài 27–30) — Lớp 6A03</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page antialiased" data-subject="dia-li">
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">🏠 Bản đồ tổng</a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="khtn-star-pill">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="copyLinkBtn" onclick="copyShareLink()" type="button" class="khtn-icon-btn">🔗 <span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1 w-full">
+    <section id="panel-ly-thuyet" class="space-y-6">
+      <div id="chTheoryMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 PHÒNG LAB SVG TƯƠNG TÁC · ĐỊA LÍ CHƯƠNG 7 (ADAPTIVE DUAL-AXIS)</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Máy tính Mật độ Dân số &amp; Đồng hồ Phát triển Bền vững</h2>
+        <p class="text-base khtn-muted">Khải bấm chọn 4 vùng đất để xem mật độ dân cư trên lưới 1 km² biến đổi tức thì, rồi kéo thanh hành động bảo vệ thiên nhiên để xem kim Đồng hồ Sinh thái đổi màu nhé!</p>
+      </div>
+
+      <div class="khtn-surface p-4 sm:p-5">
+        <div class="khtn-lab-split">
+          <div class="space-y-3">
+            <div class="khtn-svg-canvas">
+              <svg id="dia7LabSvg" viewBox="0 0 560 320" class="w-full h-auto" role="img" aria-label="Mô phỏng lưới mật độ dân số 1 km vuông và đồng hồ cân bằng sinh thái"></svg>
+            </div>
+            <div id="dia7LabProgress" class="text-sm font-bold khtn-muted">Khám phá: 1/4 vùng · Hãy thử đủ 4 vùng và kéo thanh Bền vững để mở dấu ✅ Lab.</div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🗺️ Chọn 1 trong 4 vùng để tính Mật độ Dân số</div>
+            <div id="dia7RegionBtns" class="grid grid-cols-1 gap-2">
+              <button type="button" data-region="0" class="khtn-cta min-h-[44px] justify-start text-left">🌾 Đồng bằng sông Hồng (Đông đúc)</button>
+              <button type="button" data-region="1" class="khtn-cta-subtle min-h-[44px] justify-start text-left">🏔️ Tây Nguyên (Trung bình)</button>
+              <button type="button" data-region="2" class="khtn-cta-subtle min-h-[44px] justify-start text-left">🏜️ Hoang mạc Sa-ha-ra (Cực thưa)</button>
+              <button type="button" data-region="3" class="khtn-cta-subtle min-h-[44px] justify-start text-left">🏙️ Siêu đô thị Tô-ky-ô (37,5 triệu dân)</button>
+            </div>
+            <div class="khtn-surface-soft p-3.5 rounded-xl space-y-2">
+              <div class="flex items-center justify-between gap-2 text-sm font-extrabold">
+                <span>🌱 Hành động bảo vệ thiên nhiên</span>
+                <span id="dia7EcoVal" class="khtn-nums" style="color: var(--ok);">75 / 100</span>
+              </div>
+              <input id="dia7EcoSlider" type="range" min="0" max="100" value="75" aria-label="Mức độ trồng rừng, 3R và năng lượng sạch" class="w-full accent-sky-700 min-h-[44px] cursor-pointer" />
+              <div class="flex justify-between text-sm khtn-muted"><span>⚠️ Khai thác quá mức</span><span>🌿 Trồng rừng &amp; 3R</span></div>
+            </div>
+            <div id="dia7LabReadout" class="khtn-lab-readout space-y-1.5 text-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6">
+      <div id="chEssayMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden space-y-6">
+      <div id="chQuizMount" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/dia-ch07-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var REGIONS = [
+        { name: 'Đồng bằng sông Hồng', pop: 22900000, area: 21260, popTxt: '22,9 triệu người', areaTxt: '21 260 km²', dots: 42, level: 'Đông đúc', note: 'Đất phù sa màu mỡ, bằng phẳng, lịch sử khai thác lâu đời và kinh tế phát triển.' },
+        { name: 'Tây Nguyên', pop: 5900000, area: 54500, popTxt: '5,9 triệu người', areaTxt: '54 500 km²', dots: 12, level: 'Trung bình', note: 'Cao nguyên đất đỏ ba-dan rộng lớn, đồi núi xen kẽ, dân cư thưa hơn vùng đồng bằng.' },
+        { name: 'Hoang mạc Sa-ha-ra', pop: 2500000, area: 9200000, popTxt: '2,5 triệu người', areaTxt: '9 200 000 km²', dots: 2, level: 'Cực thưa (&lt; 5)', note: 'Khí hậu khô hạn cực đoan, thiếu nước ngọt và giao thông rất khó khăn.' },
+        { name: 'Siêu đô thị Tô-ky-ô', pop: 37500000, area: 13572, popTxt: '37,5 triệu người', areaTxt: '13 572 km²', dots: 64, level: 'Siêu đô thị số 1', note: 'Vùng đô thị đông dân nhất thế giới năm 2018 (Nhật Bản), trung tâm kinh tế khổng lồ.' }
+      ];
+
+      var curReg = 0, ecoVal = 75, visited = { 0: true }, movedSlider = false;
+
+      function fmtDensity(r) {
+        var d = r.pop / r.area;
+        return d < 1 ? d.toFixed(1).replace('.', ',') : Math.round(d).toLocaleString('vi-VN');
+      }
+
+      function renderLab() {
+        var r = REGIONS[curReg];
+        var svg = document.getElementById('dia7LabSvg');
+        var ro = document.getElementById('dia7LabReadout');
+        var pr = document.getElementById('dia7LabProgress');
+        var ev = document.getElementById('dia7EcoVal');
+        if (!svg || !ro) return;
+
+        var densStr = fmtDensity(r);
+        var dotSvg = '';
+        for (var i = 0; i < r.dots; i++) {
+          var col = i % 8, row = Math.floor(i / 8);
+          var cx = 42 + col * 24 + ((row % 2) * 5);
+          var cy = 68 + row * 19;
+          dotSvg += '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="' + (curReg === 3 ? 'var(--active-beacon)' : 'var(--sub-dia-li)') + '" opacity="0.9"/>';
+        }
+
+        var angle = -90 + (ecoVal * 1.8);
+        var ecoColor = ecoVal >= 65 ? 'var(--ok)' : (ecoVal >= 35 ? 'var(--sub-nangcao)' : 'var(--active-beacon)');
+        var ecoTitle = ecoVal >= 65 ? 'PHÁT TRIỂN BỀN VỮNG' : (ecoVal >= 35 ? 'NGUY CƠ MẤT CÂN BẰNG' : 'BÁO ĐỘNG SUY THOÁI');
+        var ecoDesc = ecoVal >= 65
+          ? 'Trồng rừng, năng lượng sạch &amp; 3R giúp phục hồi sinh thái, giữ tài nguyên cho tương lai.'
+          : (ecoVal >= 35
+            ? 'Khai thác hơi quá mức — cần tăng tiết kiệm tài nguyên và giảm rác thải ngay!'
+            : 'Khai thác kiệt quệ &amp; xả thải bừa bãi gây ô nhiễm không khí, nước, đất nghiêm trọng!');
+
+        svg.innerHTML =
+          '<rect x="4" y="4" width="552" height="312" rx="14" fill="var(--surface)" stroke="var(--border)"/>' +
+          '<rect x="16" y="16" width="246" height="246" rx="12" fill="var(--surface-soft)" stroke="var(--border)"/>' +
+          '<text x="139" y="37" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--sub-dia-li)">LƯỚI MẬT ĐỘ DÂN CƯ (1 km²)</text>' +
+          '<rect x="28" y="48" width="222" height="168" rx="10" fill="var(--surface)" stroke="var(--sub-dia-li)" stroke-dasharray="4 3"/>' +
+          dotSvg +
+          '<text x="139" y="236" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">' + densStr + ' người/km² · ' + r.level + '</text>' +
+          '<text x="139" y="253" text-anchor="middle" font-size="10.5" fill="var(--muted)">' + r.popTxt + ' ÷ ' + r.areaTxt + '</text>' +
+          '<rect x="276" y="16" width="268" height="246" rx="12" fill="var(--surface-soft)" stroke="var(--border)"/>' +
+          '<text x="410" y="37" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + ecoColor + '">ĐỒNG HỒ CÂN BẰNG SINH THÁI</text>' +
+          '<path d="M318 168 A92 92 0 0 1 364 88" fill="none" stroke="var(--active-beacon)" stroke-width="14" stroke-linecap="round"/>' +
+          '<path d="M372 84 A92 92 0 0 1 448 84" fill="none" stroke="var(--sub-nangcao)" stroke-width="14" stroke-linecap="round"/>' +
+          '<path d="M456 88 A92 92 0 0 1 502 168" fill="none" stroke="var(--ok)" stroke-width="14" stroke-linecap="round"/>' +
+          '<g transform="translate(410,168) rotate(' + angle + ')">' +
+            '<line x1="0" y1="8" x2="0" y2="-74" stroke="' + ecoColor + '" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<circle cx="0" cy="0" r="8" fill="' + ecoColor + '"/>' +
+          '</g>' +
+          '<text x="410" y="206" text-anchor="middle" font-size="15" font-weight="800" fill="' + ecoColor + '">' + ecoVal + ' / 100 điểm xanh</text>' +
+          '<text x="410" y="228" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + ecoColor + '">' + ecoTitle + '</text>' +
+          '<text x="318" y="185" text-anchor="middle" font-size="10" fill="var(--active-beacon)">Cạn kiệt</text>' +
+          '<text x="502" y="185" text-anchor="middle" font-size="10" fill="var(--ok)">Bền vững</text>' +
+          '<rect x="16" y="272" width="528" height="32" rx="9" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)"/>' +
+          '<text x="280" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">🌍 ' + r.name + ' (' + densStr + ' ng/km²) + Chỉ số xanh ' + ecoVal + '/100 → ' + ecoTitle + '</text>';
+
+        if (ev) { ev.textContent = ecoVal + ' / 100'; ev.style.color = ecoColor; }
+        ro.innerHTML =
+          '<div><strong>📐 Công thức:</strong> ' + r.popTxt + ' ÷ ' + r.areaTxt + ' ≈ <strong>' + densStr + ' người/km²</strong></div>' +
+          '<div><strong>🧭 Lý do phân bố:</strong> ' + r.note + '</div>' +
+          '<div><strong>🌿 Trạng thái sinh thái:</strong> ' + ecoDesc + '</div>';
+
+        document.querySelectorAll('#dia7RegionBtns [data-region]').forEach(function (b) {
+          var on = parseInt(b.getAttribute('data-region'), 10) === curReg;
+          b.className = (on ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] justify-start text-left';
+        });
+
+        var doneCnt = Object.keys(visited).length;
+        var labDone = doneCnt >= 4 && movedSlider;
+        if (pr) {
+          pr.textContent = labDone
+            ? '✅ Tuyệt vời! Khải đã thử đủ 4 vùng mật độ và kiểm tra Đồng hồ Bền vững (đã lưu dấu ✅ Lab).'
+            : ('Khám phá: ' + doneCnt + '/4 vùng' + (movedSlider ? ' · Đã kéo thanh Bền vững ✓' : ' · Hãy kéo thêm thanh Bền vững để mở dấu ✅ Lab.'));
+        }
+        if (labDone && window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+          window.SubjectProgress.markTaskDone('dia-ch07-lab', true);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+      }
+
+      window.ChapterEngine.init({
+        id: 'dia-ch07',
+        code: 'Địa lí · Chương 7',
+        title: 'Con người & Thiên nhiên',
+        principleTitle: 'Nguyên lý gốc Chương 7: Tôn trọng quy luật tự nhiên là chìa khoá phát triển bền vững',
+        principle: 'Con người và thiên nhiên gắn bó hai chiều: dân số tăng nhanh và phân bố theo lợi thế tự nhiên – kinh tế; nếu <strong>khai thác quá mức</strong> sẽ tự hại môi trường sống, còn <strong>bảo vệ tự nhiên &amp; khai thác thông minh</strong> sẽ giữ trọn Trái Đất xanh cho cả hiện tại lẫn tương lai.',
+        ttsSummary: 'Địa lí lớp 6, Chương 7: Con người và thiên nhiên. Nguyên lý gốc: tôn trọng quy luật tự nhiên là chìa khoá phát triển bền vững. Dân số thế giới năm 2018 đạt 7,6 tỉ người và phân bố không đều, đo bằng mật độ dân số lấy số dân chia diện tích. Thiên nhiên và con người tác động qua lại hai chiều; phát triển bền vững là đáp ứng nhu cầu thế hệ hiện tại mà không làm tổn hại thế hệ tương lai thông qua bảo vệ tự nhiên và khai thác thông minh tài nguyên.',
+        bridge: {
+          prev: { href: 'dia-chuong-06-dat-sinh-vat.html#ly-thuyet', label: 'Ch.6 · Đất & Sinh vật' },
+          why: 'Hoàn tất trọn vẹn 7 Chương Địa lí 6 — sẵn sàng quay về Bản đồ Địa lí tổng hợp để rà soát cả năm học!',
+          next: { href: 'ban-do-dia-li-lop-6.html#tong-quan', label: '🌍 Bản đồ tổng 7 Chương Địa lí 6' }
+        },
+        lessons: (window.LSDL6_CHAPTER_LESSONS && window.LSDL6_CHAPTER_LESSONS['dia-ch07']) || [],
+        formulaHeading: '🙈 Bảng Hệ thống Cốt lõi Chương 7 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Nội dung trọng tâm', 'Công thức / Quy tắc chuẩn SGK', 'Số liệu & Mẹo nhớ nhanh'],
+        formulaTable: [
+          ['Dân số thế giới (2018)', '7,6 tỉ dân · tăng nhanh, thời gian tăng +1 tỉ dân rút ngắn (123 năm → 12 năm)', 'TQ + Ấn Độ = 36% (&gt; 2,8 tỉ)'],
+          ['Mật độ dân số', 'Mật độ = Số dân ÷ Diện tích (đơn vị: người/km²)', 'TB thế giới 2018: 56 ng/km² · Châu Á: 142'],
+          ['Siêu đô thị', 'Đô thị có số dân từ 10 triệu người trở lên (nhiều nhất ở châu Á)', 'Top 3: Tô-ky-ô (37,5), Niu Đê-li (28,5), Thượng Hải (25,6)'],
+          ['Tác động 2 chiều', 'Thiên nhiên chi phối đời sống &amp; sản xuất (rõ nhất: nông nghiệp); người gây ô nhiễm vs cải tạo', '4 dạng rác: bụi, khí, lỏng, rắn · Thuỵ Điển trồng 1–3 cây'],
+          ['Phát triển bền vững', 'Đáp ứng nhu cầu thế hệ hiện tại, không làm tổn hại nhu cầu thế hệ tương lai', 'Khoáng sản: tiết kiệm · Đất–SV: tái tạo · Nước–Khí: tránh ô nhiễm'],
+          ['Thực hành Bài 30', '4 chủ đề (Nguồn lợi · Ô nhiễm · Thiên tai · Bảo vệ) · 5 bước · Báo cáo 3 phần', '3 nguồn: Sách/mạng · Thực tế · Phỏng vấn dân']
+        ],
+        traps: [
+          { title: 'Bẫy 1 · Quên đổi đơn vị khi tính Mật độ dân số', wrong: 'Lấy thẳng số dân đơn vị "triệu người" chia cho km² mà không đổi ra "người".', right: 'Luôn đổi <strong>triệu người → người</strong> (nhân 1 000 000) trước khi chia cho diện tích (km²) để ra đúng <strong>người/km²</strong>.' },
+          { title: 'Bẫy 2 · Nhầm ngành sản xuất chịu tác động rõ nhất & siêu đô thị', wrong: 'Nghĩ công nghiệp chịu tác động rõ nhất, hoặc thành phố trên 5 triệu dân là siêu đô thị.', right: '<strong>Nông nghiệp</strong> chịu ảnh hưởng rõ rệt nhất của tự nhiên; <strong>siêu đô thị</strong> phải từ <strong>10 triệu dân trở lên</strong>.' },
+          { title: 'Bẫy 3 · Hiểu sai Phát triển bền vững là "ngừng khai thác"', wrong: 'Nghĩ bảo vệ tự nhiên nghĩa là cấm hoàn toàn việc sử dụng tài nguyên thiên nhiên.', right: 'Phát triển bền vững là <strong>khai thác thông minh, tiết kiệm, tái tạo</strong> để vừa đáp ứng hôm nay vừa giữ cho thế hệ mai sau.' }
+        ],
+        essays: [
+          {
+            id: 'dia7-es1', badge: 'Bài 27 · Chuẩn SGK',
+            title: 'Trình bày đặc điểm phân bố dân cư trên thế giới và giải thích vì sao có nơi rất đông nhưng có nơi cực kì thưa thớt.',
+            hint: 'Nêu đặc điểm chung (không đều), chỉ rõ nơi đông (&gt; 250) – nơi thưa (&lt; 5) và giải thích bằng 2 nhóm nhân tố tự nhiên + kinh tế – xã hội.',
+            steps: [
+              '<strong>Bước 1 — Đặc điểm chung:</strong> Dân cư thế giới phân bố rất không đều trong không gian và biến động theo thời gian (mật độ trung bình năm 2018 là 56 người/km²).',
+              '<strong>Bước 2 — Khu vực đông dân (&gt; 250 ng/km²):</strong> Tập trung ở đồng bằng châu thổ, ven biển, khí hậu ôn hoà, kinh tế phát triển (Đông Á, Nam Á, Đông Nam Á, Tây Âu, Đông Bắc Hoa Kỳ).',
+              '<strong>Bước 3 — Khu vực thưa dân (&lt; 5 ng/km²):</strong> Ở vùng khí hậu khắc nghiệt (hoang mạc Sa-ha-ra, vùng cực băng giá), núi cao, giao thông khó khăn, kinh tế kém phát triển; châu Nam Cực không có dân thường trú.'
+            ]
+          },
+          {
+            id: 'dia7-es2', badge: 'Bài 28 · Trọng tâm thi',
+            title: 'Phân tích tác động hai chiều giữa thiên nhiên và con người; lấy ví dụ minh hoạ cụ thể.',
+            hint: 'Tách rõ 2 chiều: (1) Thiên nhiên → Đời sống &amp; Sản xuất; (2) Con người → Thiên nhiên (cả tiêu cực lẫn tích cực).',
+            steps: [
+              '<strong>Bước 1 — Thiên nhiên đến đời sống &amp; sản xuất:</strong> Cung cấp không khí, nước, ánh sáng; định hình lối sống (chợ nổi ĐB sông Cửu Long, xe trượt tuyết A-la-xca); chi phối rõ nhất nông nghiệp (hạn hán gây mất mùa), cung cấp khoáng sản cho công nghiệp (than Quảng Ninh), cảnh đẹp cho du lịch (Tràng An).',
+              '<strong>Bước 2 — Tác động tiêu cực của con người:</strong> Khai thác quá mức gây suy thoái đất, sinh vật và cạn kiệt khoáng sản; xả rác thải dạng bụi, khí, lỏng, rắn gây ô nhiễm không khí, nguồn nước và đất.',
+              '<strong>Bước 3 — Tác động tích cực của con người:</strong> Trồng rừng, phủ xanh đồi trọc, cải tạo đất bạc màu thành ruộng phì nhiêu (như quy định chặt 1 cây trồng lại 1–3 cây ở Thuỵ Điển).'
+            ]
+          },
+          {
+            id: 'dia7-es3', badge: 'Bài 29–30 · Vận dụng 9–10đ', level: 'adv',
+            title: 'Thế nào là phát triển bền vững? Nêu cách khai thác thông minh 3 nhóm tài nguyên và 3 hành động cụ thể của học sinh lớp 6.',
+            hint: 'Chốt đúng định nghĩa SGK → 3 nhánh sơ đồ tài nguyên tr. 188 → 3 hành động thực tế theo nguyên tắc 3R.',
+            steps: [
+              '<strong>Bước 1 — Khái niệm:</strong> Phát triển bền vững là sự phát triển đáp ứng nhu cầu của thế hệ hiện tại mà không làm tổn hại đến nhu cầu của các thế hệ tương lai.',
+              '<strong>Bước 2 — Khai thác thông minh 3 nhóm tài nguyên:</strong> Khoáng sản → dùng tiết kiệm, tạo vật liệu thay thế; Đất &amp; sinh vật → vừa sử dụng vừa khôi phục, tái tạo; Năng lượng mặt trời, không khí, nước → tránh làm ô nhiễm, giảm chất lượng.',
+              '<strong>Bước 3 — Hành động tuổi 11:</strong> Thực hành 3R (giảm túi ni-lông, mang bình nước cá nhân, phân loại rác), tiết kiệm điện – nước ở nhà và trường học, tham gia trồng và chăm sóc cây xanh.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 27 · Công thức', q: 'Một vùng rộng 4 000 km² có 2 triệu dân sinh sống. Mật độ dân số của vùng đó là bao nhiêu?', opts: ['50 người/km²', '500 người/km²', '800 người/km²', '2 000 người/km²'], ans: 1, exp: 'Đổi 2 triệu = 2 000 000 người → Mật độ = 2 000 000 ÷ 4 000 = 500 người/km².' },
+          { tag: 'Bài 27 · Siêu đô thị', q: 'Theo bảng số liệu năm 2018 trong SGK, thành phố nào đông dân nhất thế giới (37,5 triệu người)?', opts: ['Niu Đê-li (Ấn Độ)', 'Thượng Hải (Trung Quốc)', 'Tô-ky-ô (Nhật Bản)', 'Xao Pao-lô (Bra-xin)'], ans: 2, exp: 'Tô-ky-ô (Nhật Bản) đứng số 1 thế giới năm 2018 với 37,5 triệu dân.' },
+          { tag: 'Bài 28 · Hai chiều', q: 'Hành động nào sau đây là tác động TÍCH CỰC của con người đối với thiên nhiên?', opts: ['Khai thác khoáng sản ồ ạt không kiểm soát', 'Xả khói bụi nhà máy trực tiếp ra khí quyển', 'Trồng rừng, phủ xanh đồi núi và cải tạo đất bạc màu', 'Đổ rác thải nhựa ra bãi đất ven sông'], ans: 2, exp: 'Trồng rừng, phủ xanh đồi núi và cải tạo đất giúp phục hồi hệ sinh thái và giữ môi trường trong lành.' },
+          { tag: 'Bài 29 · Bền vững', q: 'Với nhóm tài nguyên đất trồng và động, thực vật, cách khai thác thông minh theo SGK là gì?', opts: ['Vừa sử dụng vừa khôi phục, tái tạo', 'Khai thác sạch rồi bỏ hoang', 'Không bao giờ sử dụng đất để trồng trọt', 'Chôn lấp rác nhựa xuống đất'], ans: 0, exp: 'Đất trồng và sinh vật là tài nguyên có thể tái tạo nên cần vừa sử dụng hợp lí vừa khôi phục, tái tạo.' },
+          { tag: 'Vận dụng · Đổi bối cảnh', q: 'Một huyện ven biển muốn làm điện sạch không gây khói bụi và giữ bờ biển xanh cho thế hệ sau. Giải pháp nào chuẩn tinh thần Phát triển bền vững nhất?', opts: ['Phá hết rừng ngập mặn xây nhà máy đốt than', 'Lắp điện gió – điện mặt trời kết hợp trồng rừng ngập mặn chắn sóng', 'Xả toàn bộ nước thải công nghiệp thẳng ra biển', 'Khai thác cát ven biển không giới hạn'], ans: 1, exp: 'Dùng năng lượng tái tạo sạch kết hợp phục hồi rừng ngập mặn vừa đáp ứng nhu cầu điện hôm nay vừa bảo vệ sinh thái cho tương lai.' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('#dia7RegionBtns [data-region]').forEach(function (btn) {
+            btn.addEventListener('click', function () { curReg = parseInt(btn.getAttribute('data-region'), 10); visited[curReg] = true; renderLab(); });
+          });
+          var slider = document.getElementById('dia7EcoSlider');
+          if (slider) slider.addEventListener('input', function () { ecoVal = parseInt(slider.value, 10); movedSlider = true; renderLab(); });
+          renderLab();
+        },
+        onLabShow: function () { renderLab(); }
+      });
+    })();
+  </script>
+</body>
+</html>

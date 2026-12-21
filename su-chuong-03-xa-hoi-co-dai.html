@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
+  <title>Lịch sử · Chương 3: Xã hội cổ đại (Bài 7–10) — Lịch sử &amp; Địa lí 6</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <style>
+    .civ-zone { cursor: pointer; transition: opacity 180ms ease, stroke-width 180ms ease; }
+    .civ-zone.is-dim { opacity: 0.42; }
+    .civ-zone.is-hot { opacity: 1; }
+  </style>
+</head>
+<body class="khtn-page antialiased" data-subject="lich-su">
+
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">🏠 Bản đồ tổng</a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="khtn-star-pill">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="copyLinkBtn" onclick="copyShareLink('copyLinkBtn')" type="button" class="khtn-icon-btn">🔗 <span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1 w-full">
+
+    <section id="panel-ly-thuyet" class="space-y-6">
+      <div id="chTheoryMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-masthead space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 PHÒNG LAB SVG · BẢN ĐỒ 5 TRUNG TÂM VĂN MINH CỔ ĐẠI</div>
+          <span id="labProgressTag" class="khtn-star-pill">🧭 Đã khám phá 1 / 5 trung tâm</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">So sánh Trực quan: Sông lớn Phương Đông ↔ Biển cả Phương Tây</h2>
+        <p class="text-base khtn-muted">Khải bấm chọn từng trung tâm bên phải (hoặc chạm thẳng vào vùng trên bản đồ) để thấy ngay địa lí định hình kinh tế, nhà nước và di sản ra sao!</p>
+      </div>
+
+      <div class="khtn-surface p-4 sm:p-5">
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="civMapSvg" viewBox="0 0 580 330" class="w-full h-auto" role="img" aria-label="Bản đồ tương tác 5 trung tâm văn minh cổ đại phương Đông và phương Tây">
+              <rect x="4" y="4" width="572" height="322" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" />
+              <rect x="14" y="14" width="224" height="24" rx="8" fill="var(--sub-dia-li-soft)" />
+              <text x="126" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--sub-dia-li)">PHƯƠNG TÂY · VEN ĐỊA TRUNG HẢI</text>
+              <rect x="246" y="14" width="320" height="24" rx="8" fill="var(--sub-lich-su-soft)" />
+              <text x="406" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--sub-lich-su)">PHƯƠNG ĐÔNG · LƯU VỰC SÔNG LỚN</text>
+
+              <!-- Biển Địa Trung Hải -->
+              <path d="M 20 112 Q 95 92, 185 114 Q 218 128, 198 158 Q 112 164, 24 146 Z" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="1.4" stroke-dasharray="4 3" />
+              <text x="110" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sub-dia-li)">Biển Địa Trung Hải</text>
+
+              <!-- 5. Hy Lạp & La Mã -->
+              <g id="zone-hylaplama" class="civ-zone" data-civ="hylaplama">
+                <path d="M 38 72 L 96 66 L 116 106 L 78 112 L 42 98 Z" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2" />
+                <path d="M 122 68 L 194 64 L 202 108 L 136 112 Z" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2" />
+                <circle cx="76" cy="90" r="5" fill="var(--sub-dia-li)" />
+                <circle cx="164" cy="90" r="5" fill="var(--sub-dia-li)" />
+                <text x="118" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">⚓ La Mã · Hy Lạp</text>
+              </g>
+
+              <!-- 1. Ai Cập -->
+              <g id="zone-aicap" class="civ-zone" data-civ="aicap">
+                <rect x="148" y="176" width="112" height="94" rx="14" fill="var(--sub-nangcao-soft)" stroke="var(--sub-nangcao)" stroke-width="2" />
+                <path d="M 204 176 C 214 204, 196 234, 206 270" fill="none" stroke="var(--sub-dia-li)" stroke-width="4.5" stroke-linecap="round" />
+                <text x="204" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">🏺 Ai Cập</text>
+                <text x="204" y="258" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sub-dia-li)">Sông Nin</text>
+              </g>
+
+              <!-- 2. Lưỡng Hà -->
+              <g id="zone-luongha" class="civ-zone" data-civ="luongha">
+                <rect x="266" y="88" width="112" height="92" rx="14" fill="var(--sub-tap2-soft)" stroke="var(--ok)" stroke-width="2" />
+                <path d="M 294 114 C 314 134, 326 150, 354 172" fill="none" stroke="var(--sub-dia-li)" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M 314 108 C 334 128, 344 146, 362 170" fill="none" stroke="var(--sub-dia-li)" stroke-width="3.2" stroke-linecap="round" />
+                <text x="322" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">🏛️ Lưỡng Hà</text>
+                <text x="322" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="var(--sub-dia-li)">Ơ-phơ-rát · Ti-gơ-rơ</text>
+              </g>
+
+              <!-- 3. Ấn Độ -->
+              <g id="zone-ando" class="civ-zone" data-civ="ando">
+                <path d="M 380 156 L 474 156 L 444 274 L 408 274 Z" fill="var(--sub-lich-su-soft)" stroke="var(--sub-lich-su)" stroke-width="2" />
+                <path d="M 396 174 C 400 198, 396 218, 404 238" fill="none" stroke="var(--sub-dia-li)" stroke-width="3" stroke-linecap="round" />
+                <path d="M 424 174 C 440 192, 448 206, 460 220" fill="none" stroke="var(--sub-dia-li)" stroke-width="3" stroke-linecap="round" />
+                <text x="427" y="174" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">🕌 Ấn Độ</text>
+                <text x="427" y="256" text-anchor="middle" font-size="10" font-weight="700" fill="var(--sub-dia-li)">S. Ấn · S. Hằng</text>
+              </g>
+
+              <!-- 4. Trung Quốc -->
+              <g id="zone-trungquoc" class="civ-zone" data-civ="trungquoc">
+                <rect x="444" y="56" width="120" height="92" rx="14" fill="var(--sub-lich-su-soft)" stroke="var(--active-beacon)" stroke-width="2" />
+                <path d="M 456 96 Q 504 82, 552 96" fill="none" stroke="var(--sub-dia-li)" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M 456 124 Q 506 112, 554 126" fill="none" stroke="var(--sub-dia-li)" stroke-width="3.5" stroke-linecap="round" />
+                <text x="504" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">🐉 Trung Quốc</text>
+                <text x="504" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="var(--sub-dia-li)">Hoàng Hà · Trường Giang</text>
+              </g>
+
+              <!-- Hộp biểu tượng công trình tiêu biểu đổi động -->
+              <rect x="16" y="184" width="122" height="128" rx="12" fill="var(--surface-soft)" stroke="var(--page-accent)" stroke-width="1.8" />
+              <text x="77" y="203" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--page-accent)">CÔNG TRÌNH TIÊU BIỂU</text>
+              <g id="labMonumentBox" transform="translate(29, 214)"></g>
+              <text id="labMonumentLabel" x="77" y="299" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">Kim tự tháp Kê-ốp (147 m)</text>
+
+              <!-- Dải chốt quy luật ở đáy SVG -->
+              <rect x="150" y="284" width="414" height="30" rx="9" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.2" />
+              <text id="labAxisSummary" x="357" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Phương Đông: Ven sông lớn → Nông nghiệp → Nhà nước quân chủ chuyên chế</text>
+            </svg>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="space-y-2">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">Chọn 1 trong 5 trung tâm văn minh:</div>
+              <div id="labCivBtns" class="flex flex-wrap gap-2">
+                <button type="button" data-civ-btn="aicap" class="khtn-cta min-h-[44px]">🏺 Ai Cập</button>
+                <button type="button" data-civ-btn="luongha" class="khtn-cta-subtle min-h-[44px]">🏛️ Lưỡng Hà</button>
+                <button type="button" data-civ-btn="ando" class="khtn-cta-subtle min-h-[44px]">🕌 Ấn Độ</button>
+                <button type="button" data-civ-btn="trungquoc" class="khtn-cta-subtle min-h-[44px]">🐉 Trung Quốc</button>
+                <button type="button" data-civ-btn="hylaplama" class="khtn-cta-subtle min-h-[44px]">⚓ Hy Lạp &amp; La Mã</button>
+              </div>
+            </div>
+
+            <div id="labReadout" class="khtn-lab-readout space-y-2.5"></div>
+            <button id="labTtsBtn" type="button" class="khtn-cta-subtle min-h-[44px] w-full">🔊 Nghe giới thiệu trung tâm này</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6">
+      <div id="chEssayMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden space-y-5">
+      <div id="chQuizMount" class="space-y-5"></div>
+    </section>
+
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/su-ch03-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var ext = window.LSDL6_SU_CH03_EXT || {};
+      var centers = ext.labCenters || {};
+      var currentCiv = 'aicap';
+      var seenCivs = { aicap: true };
+
+      function stripTags(s) {
+        return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function selectCiv(key) {
+        var c = centers[key];
+        if (!c) return;
+        currentCiv = key;
+        seenCivs[key] = true;
+
+        document.querySelectorAll('[data-civ-btn]').forEach(function (btn) {
+          var active = btn.getAttribute('data-civ-btn') === key;
+          btn.className = (active ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px]';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('#civMapSvg .civ-zone').forEach(function (z) {
+          var hot = z.getAttribute('data-civ') === key;
+          z.classList.toggle('is-hot', hot);
+          z.classList.toggle('is-dim', !hot);
+        });
+
+        var mBox = document.getElementById('labMonumentBox');
+        var mLbl = document.getElementById('labMonumentLabel');
+        var axEl = document.getElementById('labAxisSummary');
+        var rdEl = document.getElementById('labReadout');
+        var prEl = document.getElementById('labProgressTag');
+
+        if (mBox) mBox.innerHTML = c.monumentSvg || '';
+        if (mLbl) mLbl.textContent = stripTags(c.monumentLabel);
+        if (axEl) {
+          axEl.textContent = key === 'hylaplama'
+            ? 'Phương Tây: Biển Địa Trung Hải → Thủ công & Hải thương → Dân chủ A-ten / Đế chế La Mã'
+            : 'Phương Đông: Ven sông lớn → Nông nghiệp → Nhà nước quân chủ chuyên chế';
+        }
+        if (rdEl) {
+          rdEl.innerHTML =
+            '<div class="text-sm font-extrabold" style="color: var(--page-accent);">' + c.group + '</div>' +
+            '<h3 class="text-lg font-extrabold">' + c.name + '</h3>' +
+            '<p class="text-base"><strong>🗺️ Địa lí:</strong> ' + c.geo + '</p>' +
+            '<p class="text-base"><strong>🌾 Kinh tế:</strong> ' + c.econ + '</p>' +
+            '<p class="text-base"><strong>👑 Nhà nước:</strong> ' + c.state + '</p>' +
+            '<p class="text-base"><strong>✨ Di sản tới nay:</strong> ' + c.legacy + '</p>';
+        }
+
+        var count = Object.keys(seenCivs).length;
+        if (prEl) {
+          prEl.textContent = count >= 5 ? '✅ Đã khám phá trọn 5 / 5 trung tâm!' : ('🧭 Đã khám phá ' + count + ' / 5 trung tâm');
+        }
+        if (count >= 5 && window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+          window.SubjectProgress.markTaskDone('su-ch03-lab', true);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+      }
+
+      function initLab() {
+        document.querySelectorAll('[data-civ-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () { selectCiv(btn.getAttribute('data-civ-btn')); });
+        });
+        document.querySelectorAll('#civMapSvg .civ-zone').forEach(function (z) {
+          z.addEventListener('click', function () { selectCiv(z.getAttribute('data-civ')); });
+        });
+        var ttsBtn = document.getElementById('labTtsBtn');
+        if (ttsBtn) {
+          ttsBtn.addEventListener('click', function () {
+            var c = centers[currentCiv];
+            if (c && window.startTTS) {
+              var text = stripTags(c.name) + '. ' + c.group + '. Địa lí: ' + stripTags(c.geo) + ' Kinh tế: ' + stripTags(c.econ) + ' Nhà nước: ' + stripTags(c.state) + ' Di sản còn dùng tới nay: ' + stripTags(c.legacy);
+              window.startTTS('su3-lab-' + currentCiv, stripTags(c.name), text);
+            }
+          });
+        }
+        selectCiv('aicap');
+      }
+
+      /* Đồng bộ SubjectProgress & khởi chạy ChapterEngine v4.2 */
+      window.ChapterEngine.init({
+        id: 'su-ch03',
+        code: 'Lịch sử · Chương 3',
+        title: 'Xã hội cổ đại',
+        principleTitle: 'Nguyên lý gốc Chương 3: Địa lí sông lớn hay biển cả định hình cả nền văn minh',
+        principle: 'Ở <strong>phương Đông</strong> (Ai Cập, Lưỡng Hà, Ấn Độ, Trung Quốc), phù sa của những dòng sông lớn nuôi dưỡng nông nghiệp và đòi hỏi trị thuỷ tập trung nên hình thành <strong>nhà nước quân chủ chuyên chế</strong>. Ngược lại, ở <strong>phương Tây</strong> (Hy Lạp, La Mã), biển Địa Trung Hải với nhiều hải cảng thúc đẩy thủ công nghiệp – thương mại biển, tạo nên <strong>thành bang dân chủ A-ten</strong> và <strong>Đế chế La Mã</strong>.',
+        ttsSummary: 'Chương 3 Lịch sử lớp 6: Xã hội cổ đại. Nguyên lý gốc là địa lí sông lớn hay biển cả định hình cả nền văn minh. Bốn nền văn minh phương Đông gồm Ai Cập bên sông Nin, Lưỡng Hà giữa Ơ-phơ-rát và Ti-gơ-rơ, Ấn Độ bên sông Ấn và sông Hằng, Trung Quốc bên Hoàng Hà và Trường Giang đều mạnh nông nghiệp và theo quân chủ chuyên chế. Còn Hy Lạp và La Mã ven Địa Trung Hải giàu hải cảng mạnh thủ công nghiệp, thương mại biển, lập thành bang dân chủ A-ten và Đế chế La Mã.',
+        bridge: {
+          prev: { href: 'su-chuong-02-xa-hoi-nguyen-thuy.html#ly-thuyet', label: 'Ch.2 · Xã hội nguyên thuỷ' },
+          why: '4 nền văn minh cổ đại phương Đông (đặc biệt Ấn Độ và Trung Quốc) đã giao lưu mạnh mẽ với Đông Nam Á ở Chương 4.',
+          next: { href: 'su-chuong-04-dong-nam-a.html#ly-thuyet', label: 'Ch.4 · Đông Nam Á (đến TK X)' }
+        },
+        lessons: (window.LSDL6_CHAPTER_LESSONS && window.LSDL6_CHAPTER_LESSONS['su-ch03']) || [],
+        formulaHeading: '🙈 Bảng So sánh 6 Quốc gia Cổ đại — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Trung tâm văn minh', 'Địa lí & Tổ chức Nhà nước', 'Thành tựu nổi bật còn dùng tới nay'],
+        formulaTable: ext.formulaTable || [],
+        traps: ext.traps || [],
+        essays: ext.essays || [],
+        quiz: ext.quiz || [],
+        onLabInit: initLab,
+        onLabShow: function () { selectCiv(currentCiv); }
+      });
+    })();
+  </script>
+</body>
+</html>

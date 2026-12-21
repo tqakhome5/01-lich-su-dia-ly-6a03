@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
+  <title>Lịch sử 6 · Chương 2: Xã hội nguyên thuỷ (Bài 4–6) — Lớp 6A03</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page antialiased" data-subject="lich-su">
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">🏠 Bản đồ tổng</a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="khtn-star-pill">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="copyLinkBtn" onclick="copyShareLink()" type="button" class="khtn-icon-btn">🔗 <span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1 w-full">
+    <section id="panel-ly-thuyet" class="space-y-6">
+      <div id="chTheoryMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 PHÒNG LAB SVG TƯƠNG TÁC · CHƯƠNG 2 (ADAPTIVE DUAL-AXIS)</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Cỗ máy Tiến hoá: Công cụ → Đời sống &amp; Xã hội</h2>
+        <p class="text-base khtn-muted">Khải bấm lần lượt 4 chặng tiến hoá để thấy ngay công cụ, tổ chức xã hội, năng suất lao động và dấu tích Việt Nam thay đổi trong cùng một khung hình!</p>
+      </div>
+
+      <div class="khtn-surface p-4 sm:p-5">
+        <div class="khtn-lab-split">
+          <div class="space-y-3">
+            <div class="khtn-svg-canvas">
+              <svg id="ch2LabSvg" viewBox="0 0 560 320" class="w-full h-auto" role="img" aria-label="Mô phỏng tiến hoá công cụ, tổ chức xã hội và năng suất lao động"></svg>
+            </div>
+            <div id="ch2LabProgress" class="text-sm font-bold khtn-muted">Đã khám phá: 1 / 4 chặng (bấm đủ 4 chặng để mở dấu ✅ Lab).</div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🎛️ Chọn chặng tiến hoá để quan sát</div>
+            <div id="ch2StageBtns" class="grid grid-cols-1 gap-2">
+              <button type="button" data-stage="0" class="khtn-cta min-h-[44px] justify-start text-left">1. Vượn người (6–5 triệu năm)</button>
+              <button type="button" data-stage="1" class="khtn-cta-subtle min-h-[44px] justify-start text-left">2. Người tối cổ · Đá cũ (4 triệu – 15 vạn)</button>
+              <button type="button" data-stage="2" class="khtn-cta-subtle min-h-[44px] justify-start text-left">3. Người tinh khôn · Đá mới (15 vạn – 4 000)</button>
+              <button type="button" data-stage="3" class="khtn-cta-subtle min-h-[44px] justify-start text-left">4. Thời đại Kim loại · Đồng &amp; Sắt (4 000 – CN)</button>
+            </div>
+            <div id="ch2LabReadout" class="khtn-lab-readout space-y-2 text-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6">
+      <div id="chEssayMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden space-y-6">
+      <div id="chQuizMount" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/su-ch02-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var STAGES = [
+        {
+          short: '1. Vượn người', era: '6 – 5 triệu năm trước',
+          tool: 'Cành cây, hòn đá tự nhiên (chưa chế tạo)', society: 'Bầy đàn tự nhiên trong rừng',
+          life: 'Đi lom khom bằng tứ chi, hái quả, kiếm ăn hoàn toàn phụ thuộc tự nhiên.',
+          vn: 'Di cốt Vượn người ở Mi-an-ma &amp; In-đô-nê-xi-a (~5 triệu năm).',
+          power: 12, powerNote: '12% · Phụ thuộc hoàn toàn vào tự nhiên',
+          takeaway: 'Chưa có công cụ chế tạo nên chưa có xã hội loài người — đây là điểm xuất phát tiến hoá.',
+          toolSvg: '<ellipse cx="110" cy="148" rx="34" ry="20" fill="var(--muted)" opacity="0.55"/><path d="M56 176 Q105 142 162 126" stroke="var(--sub-lich-su)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M122 138 L142 120" stroke="var(--ok)" stroke-width="4" stroke-linecap="round"/><text x="110" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Hòn đá &amp; cành cây tự nhiên</text>',
+          socSvg: '<circle cx="315" cy="140" r="10" fill="var(--muted)" opacity="0.65"/><circle cx="348" cy="152" r="10" fill="var(--muted)" opacity="0.65"/><circle cx="386" cy="136" r="10" fill="var(--muted)" opacity="0.65"/><circle cx="422" cy="154" r="10" fill="var(--muted)" opacity="0.65"/><text x="372" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Sống theo bầy đàn hoang dã</text>'
+        },
+        {
+          short: '2. Đá cũ', era: '4 triệu – 15 vạn năm trước',
+          tool: 'Rìu đá ghè đẽo thô sơ, lửa, cung tên', society: 'Bầy người nguyên thuỷ (vài ba chục người)',
+          life: 'Sống hang động, săn bắt – hái lượm, phân công nam–nữ, làm vòng vỏ ốc, vẽ tranh hang đá.',
+          vn: 'An Khê (~80 vạn), Thẩm Khuyên – Thẩm Hai (~40 vạn), Núi Đọ, Xuân Lộc, Sơn Vi.',
+          power: 34, powerNote: '34% · Biết chế tạo công cụ &amp; tạo ra lửa',
+          takeaway: 'Biết ghè đá &amp; tạo lửa giúp Người tối cổ thoát khỏi thế giới động vật và lập Bầy người có tổ chức.',
+          toolSvg: '<polygon points="88,118 124,114 138,148 118,176 80,170 72,142" fill="var(--muted)" opacity="0.4" stroke="var(--ink)" stroke-width="2"/><path d="M90 130 L122 138 M84 152 L116 156" stroke="var(--ink)" stroke-width="1.5"/><path d="M150 172 Q144 148 158 130 Q164 146 172 136 Q180 156 164 174 Z" fill="var(--active-beacon)" opacity="0.85"/><text x="122" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Rìu đá ghè đẽo + Lửa</text>',
+          socSvg: '<circle cx="372" cy="146" r="42" fill="var(--sub-lich-su-soft)" stroke="var(--sub-lich-su)" stroke-dasharray="5 3"/><circle cx="372" cy="134" r="9" fill="var(--sub-lich-su)"/><circle cx="350" cy="156" r="7" fill="var(--ink)" opacity="0.75"/><circle cx="372" cy="162" r="7" fill="var(--ink)" opacity="0.75"/><circle cx="394" cy="156" r="7" fill="var(--ink)" opacity="0.75"/><text x="372" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--sub-lich-su)">Bầy người nguyên thuỷ (có người đứng đầu)</text>'
+        },
+        {
+          short: '3. Đá mới', era: '15 vạn – 4 000 năm trước',
+          tool: 'Rìu đá mài lưỡi sắc, đồ gốm, khung dệt vải', society: 'Công xã thị tộc (2–3 thế hệ, bình đẳng)',
+          life: 'Trồng rau – lúa, chăn nuôi gia súc, làm gốm, dệt vải, chôn người chết, thờ thần linh.',
+          vn: 'Hoà Bình, Bắc Sơn (rìu mài lưỡi), Quỳnh Văn (gốm), Bàu Tró, Hạ Long, hang Đồng Nội.',
+          power: 68, powerNote: '68% · Chủ động trồng trọt, chăn nuôi, làm gốm',
+          takeaway: 'Công cụ đá mài + nông nghiệp giúp con người làm chủ nguồn thức ăn trong Công xã thị tộc.',
+          toolSvg: '<path d="M72 118 L112 118 L120 174 Q92 184 64 174 Z" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2.2"/><path d="M67 166 Q92 178 117 166" stroke="var(--ok)" stroke-width="3" fill="none"/><path d="M142 132 Q132 152 142 174 L174 174 Q184 152 174 132 Z" fill="var(--sub-lich-su-soft)" stroke="var(--sub-lich-su)" stroke-width="2"/><ellipse cx="158" cy="132" rx="16" ry="5" fill="var(--surface)" stroke="var(--sub-lich-su)" stroke-width="2"/><text x="122" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Rìu mài lưỡi sắc + Đồ gốm</text>',
+          socSvg: '<circle cx="372" cy="146" r="44" fill="var(--surface)" stroke="var(--ok)" stroke-width="2.2"/><circle cx="348" cy="136" r="8" fill="var(--ok)"/><circle cx="372" cy="126" r="8" fill="var(--ok)"/><circle cx="396" cy="136" r="8" fill="var(--ok)"/><circle cx="356" cy="162" r="8" fill="var(--ok)"/><circle cx="388" cy="162" r="8" fill="var(--ok)"/><text x="372" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">Công xã thị tộc (Làm chung – Hưởng chung)</text>'
+        },
+        {
+          short: '4. Kim loại', era: '4 000 năm trước – Công nguyên',
+          tool: 'Đồng đỏ → Đồng thau → Sắt (cày, rìu lưỡi xéo, giáo)', society: 'Gia đình phụ hệ · Tư hữu · Phân hoá giàu – nghèo',
+          life: 'Khai hoang ven sông lớn, thủ công tách riêng, tạo của cải dư thừa → xã hội nguyên thuỷ tan rã.',
+          vn: 'Phùng Nguyên → Đồng Đậu → Gò Mun (→ Đông Sơn), Tiền Sa Huỳnh, Đồng Nai.',
+          power: 100, powerNote: '100% · Năng suất vọt cao → Có của cải dư thừa!',
+          takeaway: 'Kim loại tạo sản phẩm dư thừa → tư hữu &amp; phân hoá giàu nghèo → mở cửa sang Nhà nước cổ đại!',
+          toolSvg: '<path d="M74 120 L108 120 L126 168 L62 178 Z" fill="var(--sub-lich-su-soft)" stroke="var(--sub-lich-su)" stroke-width="2.5"/><path d="M62 178 L126 168" stroke="var(--active-beacon)" stroke-width="3.5"/><path d="M148 176 L160 118 L172 176 L160 162 Z" fill="var(--sub-dia-li-soft)" stroke="var(--sub-dia-li)" stroke-width="2.2"/><text x="122" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--sub-lich-su)">Rìu lưỡi xéo đồng &amp; Giáo kim loại</text>',
+          socSvg: '<rect x="302" y="114" width="54" height="62" rx="8" fill="var(--sub-lich-su-soft)" stroke="var(--active-beacon)" stroke-width="2"/><text x="329" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="var(--active-beacon)">GIÀU</text><text x="329" y="156" text-anchor="middle" font-size="10" fill="var(--ink)">Tư hữu</text><rect x="386" y="142" width="54" height="34" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><text x="413" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">NGHÈO</text><path d="M362 146 L380 146" stroke="var(--active-beacon)" stroke-width="2" stroke-dasharray="3 2"/><text x="372" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--active-beacon)">Phân hoá giai cấp → XH nguyên thuỷ tan rã</text>'
+        }
+      ];
+
+      var labCur = 0;
+      var visited = { 0: true };
+
+      function renderLab(idx) {
+        labCur = idx;
+        visited[idx] = true;
+        var st = STAGES[idx];
+        var svg = document.getElementById('ch2LabSvg');
+        var ro = document.getElementById('ch2LabReadout');
+        var pr = document.getElementById('ch2LabProgress');
+        if (!svg || !ro) return;
+
+        var barW = Math.round(3.6 * st.power);
+        var stepsSvg = STAGES.map(function (s, i) {
+          var cx = 68 + i * 142;
+          var active = i === idx;
+          return '<circle cx="' + cx + '" cy="36" r="' + (active ? 11 : 8) + '" fill="' + (active ? 'var(--active-beacon)' : (i < idx ? 'var(--ok)' : 'var(--border)')) + '"/>' +
+            '<text x="' + cx + '" y="62" text-anchor="middle" font-size="11" font-weight="' + (active ? '800' : '600') + '" fill="' + (active ? 'var(--active-beacon)' : 'var(--muted)') + '">' + s.short + '</text>';
+        }).join('');
+
+        svg.innerHTML =
+          '<rect x="4" y="4" width="552" height="312" rx="14" fill="var(--surface)" stroke="var(--border)"/>' +
+          '<line x1="68" y1="36" x2="494" y2="36" stroke="var(--border)" stroke-width="3"/>' + stepsSvg +
+          '<rect x="18" y="80" width="212" height="132" rx="12" fill="var(--surface-soft)" stroke="var(--border)"/>' +
+          '<text x="124" y="100" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--sub-lich-su)">CÔNG CỤ LAO ĐỘNG</text>' + st.toolSvg +
+          '<rect x="244" y="80" width="298" height="132" rx="12" fill="var(--surface-soft)" stroke="var(--border)"/>' +
+          '<text x="393" y="100" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--sub-dia-li)">TỔ CHỨC XÃ HỘI</text>' + st.socSvg +
+          '<text x="20" y="238" font-size="12" font-weight="800" fill="var(--ink)">Năng suất lao động:</text>' +
+          '<rect x="158" y="225" width="360" height="18" rx="9" fill="var(--surface-soft)" stroke="var(--border)"/>' +
+          '<rect x="158" y="225" width="' + barW + '" height="18" rx="9" fill="' + (idx === 3 ? 'var(--active-beacon)' : 'var(--ok)') + '"/>' +
+          '<text x="158" y="262" font-size="11.5" font-weight="700" fill="var(--ink)">' + st.powerNote + '</text>' +
+          '<rect x="18" y="274" width="524" height="30" rx="9" fill="var(--sub-lich-su-soft)" stroke="var(--sub-lich-su)"/>' +
+          '<text x="280" y="294" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">🇻🇳 Dấu tích tiêu biểu: ' + st.vn + '</text>';
+
+        ro.innerHTML = '<div><strong>⏳ Niên đại:</strong> ' + st.era + '</div><div><strong>🪓 Công cụ:</strong> ' + st.tool + '</div><div><strong>👥 Xã hội:</strong> ' + st.society + '</div><div><strong>🌿 Đời sống:</strong> ' + st.life + '</div><div><strong>🔑 Chốt quy luật:</strong> ' + st.takeaway + '</div>';
+
+        document.querySelectorAll('#ch2StageBtns [data-stage]').forEach(function (b) {
+          var on = parseInt(b.getAttribute('data-stage'), 10) === idx;
+          b.className = (on ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] justify-start text-left';
+        });
+
+        var doneCount = Object.keys(visited).length;
+        if (pr) pr.textContent = doneCount >= 4 ? '✅ Tuyệt vời! Khải đã khám phá đủ 4/4 chặng tiến hoá (đã lưu tiến độ Lab).' : ('Đã khám phá: ' + doneCount + ' / 4 chặng (bấm đủ 4 chặng để mở dấu ✅ Lab).');
+        if (doneCount >= 4 && window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+          window.SubjectProgress.markTaskDone('su-ch02-lab', true);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+      }
+
+      window.ChapterEngine.init({
+        id: 'su-ch02',
+        code: 'Lịch sử · Chương 2',
+        title: 'Xã hội nguyên thuỷ',
+        principleTitle: 'Nguyên lý gốc Chương 2: Công cụ quyết định bước nhảy của xã hội',
+        principle: 'Công cụ lao động tiến hoá đến đâu thì đời sống và tổ chức xã hội đổi thay đến đó: <strong>Đá ghè đẽo</strong> → Bầy người săn bắt hái lượm; <strong>Đá mài</strong> → Công xã thị tộc trồng trọt chăn nuôi; <strong>Kim loại</strong> → Của cải dư thừa, tư hữu, phân hoá giàu nghèo và xã hội nguyên thuỷ tan rã.',
+        ttsSummary: 'Lịch sử lớp 6, Chương 2: Xã hội nguyên thuỷ. Nguyên lý gốc: công cụ lao động quyết định bước nhảy của xã hội. Từ Vượn người tiến hoá thành Người tối cổ dùng đá ghè đẽo lập Bầy người nguyên thuỷ, sang Người tinh khôn dùng đá mài trồng trọt chăn nuôi lập Công xã thị tộc, tới khi kim loại đồng và sắt tạo của cải dư thừa làm phân hoá giàu nghèo khiến xã hội nguyên thuỷ tan rã.',
+        bridge: {
+          prev: { href: 'su-chuong-01-hoc-lich-su.html#ly-thuyet', label: 'Ch.1 · Vì sao học lịch sử?' },
+          why: 'Khi kim loại làm xã hội nguyên thuỷ phân hoá giàu nghèo và tan rã, con người bước thẳng sang thời đại có Nhà nước (Chương 3).',
+          next: { href: 'su-chuong-03-xa-hoi-co-dai.html#ly-thuyet', label: 'Ch.3 · Xã hội cổ đại' }
+        },
+        lessons: (window.LSDL6_CHAPTER_LESSONS && window.LSDL6_CHAPTER_LESSONS['su-ch02']) || [],
+        formulaHeading: '🙈 Bảng Hệ thống Mốc vàng Chương 2 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Giai đoạn / Mốc vàng', 'Đặc điểm cốt lõi chuẩn SGK', 'Dấu tích & Mẹo nhớ nhanh'],
+        formulaTable: [
+          ['3 chặng tiến hoá', 'Vượn người (5–6 triệu) → Người tối cổ (~4 triệu) → Người tinh khôn (~15 vạn năm)', 'ĐNA xưa nhất: Gia-va (~2 triệu); VN xưa nhất: An Khê (~80 vạn)'],
+          ['Bầy người nguyên thuỷ', 'Người tối cổ · Đá cũ: ghè đẽo thô sơ, tạo lửa, cung tên, săn bắt – hái lượm, phân công nam–nữ', 'Răng: Thẩm Khuyên, Thẩm Hai; Đá: An Khê, Núi Đọ, Xuân Lộc, Sơn Vi'],
+          ['Công xã thị tộc', 'Người tinh khôn · Đá mới: mài đá, trồng rau–lúa, chăn nuôi, làm gốm, dệt vải; 2–3 thế hệ bình đẳng', 'Hoà Bình, Bắc Sơn (rìu mài lưỡi), Quỳnh Văn (gốm), hang Đồng Nội'],
+          ['3 mốc Kim loại', 'Đồng đỏ (~3500 TCN) → Đồng thau (~2000 TCN) → Sắt (cuối TNK II – đầu TNK I TCN)', 'Cày + chuyên môn hoá → Dư thừa → Phụ hệ + Tư hữu → Phân hoá'],
+          ['Phương Đông đặc biệt', 'Phân hoá sớm nhưng KHÔNG triệt để, vẫn giữ nhiều tập tục công xã nguyên thuỷ', 'Nhớ 2 từ khoá: sống ven sông lớn → làm thuỷ lợi &amp; chống ngoại xâm'],
+          ['Đồ đồng Việt Nam', 'Bắc Bộ: Phùng Nguyên (2000) → Đồng Đậu (1500) → Gò Mun (1000 TCN); Trung: Tiền Sa Huỳnh; Nam: Đồng Nai', 'Gò Mun: đồng &gt; 1/2, rìu lưỡi xéo → mở đường sang Đông Sơn &amp; quốc gia cổ']
+        ],
+        traps: [
+          { title: 'Bẫy 1 · Nhầm nơi tìm răng hoá thạch với công cụ đá ở Việt Nam', wrong: 'Nghĩ An Khê hoặc Núi Đọ tìm thấy răng hoá thạch Người tối cổ.', right: '<strong>Thẩm Khuyên, Thẩm Hai (Lạng Sơn)</strong> = răng hoá thạch (~40 vạn năm). <strong>An Khê (Gia Lai ~80 vạn năm), Núi Đọ (Thanh Hoá), Xuân Lộc (Đồng Nai)</strong> = công cụ đá ghè đẽo.' },
+          { title: 'Bẫy 2 · Nhầm thứ tự kim loại & văn hoá đồ đồng', wrong: 'Ghi sắt có trước đồng, hoặc đảo lộn thứ tự Phùng Nguyên – Đồng Đậu – Gò Mun.', right: 'Kim loại: <strong>Đồng đỏ (3500) → Đồng thau (2000) → Sắt</strong>. Đồ đồng Bắc Bộ: <strong>Phùng – Đồng – Gò</strong> (2000 → 1500 → 1000 TCN).' },
+          { title: 'Bẫy 3 · Cho rằng xã hội nguyên thuỷ mọi nơi tan rã giống nhau', wrong: 'Nghĩ phương Đông cũng phân hoá triệt để như phương Tây.', right: 'Phương Đông (Ai Cập, Lưỡng Hà, Trung Quốc) sống ven sông lớn, cần liên kết <strong>làm thuỷ lợi và chống ngoại xâm</strong> nên phân hoá sớm nhưng <strong>không triệt để</strong>.' }
+        ],
+        essays: [
+          {
+            id: 'su2-es1', badge: 'Bài 4 · Chuẩn SGK',
+            title: 'Bằng chứng nào chứng tỏ Đông Nam Á và Việt Nam là nơi diễn ra quá trình tiến hoá từ Vượn người thành người từ rất sớm?',
+            hint: 'Chia 2 phần rõ ràng: (1) Đông Nam Á (Gia-va, Mi-an-ma, hang Ni-a...); (2) Việt Nam (răng Thẩm Khuyên–Thẩm Hai &amp; công cụ đá An Khê, Núi Đọ, Xuân Lộc).',
+            steps: [
+              '<strong>Bước 1 — Tại Đông Nam Á:</strong> Phát hiện di cốt Vượn người (~5 triệu năm) ở Mi-an-ma, In-đô-nê-xi-a; hoá thạch Người tối cổ xưa nhất ĐNA ở đảo Gia-va (~2 triệu năm); công cụ đá và di cốt ở Thái Lan, Phi-líp-pin, Ma-lai-xi-a (sọ Người tinh khôn hang Ni-a ~4 vạn năm).',
+              '<strong>Bước 2 — Tại Việt Nam:</strong> Tìm thấy răng hoá thạch Người tối cổ ở hang Thẩm Khuyên, Thẩm Hai (Lạng Sơn, ~40 vạn năm) và công cụ đá ghè đẽo ở An Khê (Gia Lai, trên 3 000 hiện vật ~80 vạn năm — cổ xưa nhất VN), Núi Đọ (Thanh Hoá), Xuân Lộc – An Lộc (Đồng Nai).',
+              '<strong>Bước 3 — Kết luận:</strong> Khẳng định Đông Nam Á và Việt Nam là một trong những nơi con người xuất hiện và tiến hoá liên tục từ rất sớm.'
+            ]
+          },
+          {
+            id: 'su2-es2', badge: 'Bài 5 · Trọng tâm thi',
+            title: 'Nêu vai trò của lao động và chỉ ra 3 điểm tiến bộ của Người tinh khôn so với Người tối cổ.',
+            hint: 'Nêu 3 vai trò của lao động (cơ thể – xã hội – công cụ), rồi chốt 3 điểm tiến bộ (công cụ &amp; nông nghiệp – tinh thần – công xã thị tộc).',
+            steps: [
+              '<strong>Bước 1 — Vai trò của lao động:</strong> Giúp hoàn thiện cơ thể và bàn tay thành Người tinh khôn; gắn kết con người lập tổ chức xã hội; thúc đẩy sáng tạo công cụ và phương thức sản xuất mới.',
+              '<strong>Bước 2 — Tiến bộ về vật chất &amp; tinh thần:</strong> Từ đá ghè đẽo, săn bắt – hái lượm tiến lên <strong>mài đá, trồng trọt, chăn nuôi, làm gốm, dệt vải</strong>; biết làm trang sức tinh tế, nặn/tạc tượng, chôn người chết và thờ thần linh.',
+              '<strong>Bước 3 — Tiến bộ về tổ chức xã hội:</strong> Chuyển từ Bầy người nguyên thuỷ sang <strong>Công xã thị tộc</strong> (2–3 thế hệ cùng dòng máu, bình đẳng, làm chung – hưởng chung) và liên kết thành bộ lạc.'
+            ]
+          },
+          {
+            id: 'su2-es3', badge: 'Bài 6 · Vận dụng 9–10đ', level: 'adv',
+            title: 'Giải thích vì sao kim loại làm xã hội nguyên thuỷ tan rã và vì sao sự phân hoá ở phương Đông không triệt để?',
+            hint: 'Đi theo mũi tên nhân–quả 4 bước, sau đó tách ý riêng giải thích đặc thù ven sông lớn của phương Đông.',
+            steps: [
+              '<strong>Bước 1 — Bước nhảy kinh tế:</strong> Công cụ kim loại (đồng, sắt) giúp khai hoang, mở rộng trồng trọt, chuyên môn hoá thủ công → năng suất tăng mạnh, tạo ra <strong>của cải dư thừa</strong>.',
+              '<strong>Bước 2 — Phân hoá &amp; tan rã:</strong> Gia đình phụ hệ xuất hiện; một bộ phận chiếm đoạt của cải dư thừa làm của riêng (tư hữu) → phân hoá giàu – nghèo, phá vỡ nguyên tắc làm chung – hưởng chung → xã hội nguyên thuỷ tan rã, xã hội có giai cấp ra đời.',
+              '<strong>Bước 3 — Đặc thù phương Đông:</strong> Cư dân sống ven các con sông lớn cần liên kết cộng đồng để <strong>làm thuỷ lợi và chống ngoại xâm</strong>, nên nhiều tập tục công xã vẫn được bảo lưu → phân hoá sớm nhưng <strong>không triệt để</strong>.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 4 · Dấu tích VN', q: 'Răng hoá thạch của Người tối cổ ở Việt Nam được tìm thấy tại địa danh nào?', opts: ['Núi Đọ (Thanh Hoá)', 'An Khê (Gia Lai)', 'Hang Thẩm Khuyên, Thẩm Hai (Lạng Sơn)', 'Xuân Lộc (Đồng Nai)'], ans: 2, exp: 'Hang Thẩm Khuyên, Thẩm Hai (Lạng Sơn) là nơi tìm thấy răng hoá thạch Người tối cổ; các địa danh còn lại tìm thấy công cụ đá ghè đẽo.' },
+          { tag: 'Bài 5 · Đời sống', q: 'Hoạt động nào giúp Người tinh khôn chủ động tạo ra nguồn thức ăn thay vì hoàn toàn lệ thuộc vào tự nhiên?', opts: ['Chỉ hái lượm quả rừng', 'Trồng trọt (rau, lúa) và chăn nuôi gia súc', 'Sống trong hang động tự nhiên', 'Ghè đẽo rìu đá thô sơ'], ans: 1, exp: 'Biết trồng trọt và chăn nuôi ở thời Đá mới là bước ngoặt giúp con người chủ động nguồn lương thực.' },
+          { tag: 'Bài 6 · Nhân quả', q: 'Nguyên nhân sâu xa dẫn tới sự phân hoá giàu – nghèo và tan rã của xã hội nguyên thuỷ là gì?', opts: ['Sự xuất hiện của công cụ kim loại tạo ra của cải dư thừa', 'Con người không còn sống trong hang động', 'Người tối cổ phát minh ra lửa', 'Các thị tộc biết vẽ tranh trên vách đá'], ans: 0, exp: 'Công cụ kim loại làm năng suất tăng mạnh, sinh ra của cải dư thừa → nảy sinh tư hữu và phân hoá giàu – nghèo.' },
+          { tag: 'Bài 6 · Việt Nam', q: 'Chuỗi nền văn hoá đồ đồng nối tiếp nhau ở Bắc Bộ Việt Nam (mở đường sang văn hoá Đông Sơn) theo đúng thứ tự thời gian là:', opts: ['Đồng Đậu → Phùng Nguyên → Gò Mun', 'Gò Mun → Đồng Đậu → Phùng Nguyên', 'Phùng Nguyên → Đồng Đậu → Gò Mun', 'Tiền Sa Huỳnh → Đồng Nai → Phùng Nguyên'], ans: 2, exp: 'Đúng thứ tự: Phùng Nguyên (2000 TCN) → Đồng Đậu (1500 TCN) → Gò Mun (1000 TCN).' },
+          { tag: 'Vận dụng · Đổi bối cảnh', q: 'Một đoàn khảo cổ đào được mảnh gốm đất nung, rìu đá mài sắc ở phần lưỡi và hạt lúa cháy cạnh nhau. Di chỉ này phản ánh trình độ của giai đoạn nào?', opts: ['Vượn người chưa chế tạo công cụ', 'Người tối cổ · Bầy người nguyên thuỷ (Đá cũ)', 'Người tinh khôn · Công xã thị tộc (Đá mới)', 'Thời đại đồ sắt và công nghiệp'], ans: 2, exp: 'Rìu mài lưỡi, đồ gốm và dấu vết hạt lúa là bộ nhận diện chuẩn của Người tinh khôn thời kì đồ đá mới (Công xã thị tộc).' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('#ch2StageBtns [data-stage]').forEach(function (btn) {
+            btn.addEventListener('click', function () { renderLab(parseInt(btn.getAttribute('data-stage'), 10)); });
+          });
+          renderLab(0);
+        },
+        onLabShow: function () { renderLab(labCur); }
+      });
+    })();
+  </script>
+</body>
+</html>

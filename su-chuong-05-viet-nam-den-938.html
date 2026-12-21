@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="dialy6_theme" />
+  <title>Lịch sử 6 · Chương 5: Việt Nam đến năm 938 — Lớp 6A03</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] } } } };</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page antialiased" data-subject="lich-su">
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link">🏠 Bản đồ tổng</a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="text-sm font-extrabold khtn-nums" style="color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="copyLinkBtn" type="button" onclick="copyShareLink('copyLinkBtn')" class="khtn-icon-btn" title="Sao chép link trang">🔗 <span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1 w-full">
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 PHÒNG LAB SA BÀN LỊCH SỬ SVG · CHƯƠNG 5</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Sa bàn Trận Bạch Đằng 938 &amp; Bản đồ 3 Vương quốc cổ Việt Nam</h2>
+        <p class="text-base khtn-muted">Bấm từng nút điều khiển bên phải để đổi trực tiếp mực nước thuỷ triều, bãi cọc bịt sắt, hướng thuyền chiến Ngô Quyền — Hoằng Tháo, hoặc chuyển sang bản đồ 3 vương quốc cổ trên dải đất hình chữ S!</p>
+      </div>
+      <div class="khtn-lab-split">
+        <div class="khtn-surface p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="ch5LabBadge" class="text-sm font-extrabold" style="color: var(--page-accent);">Pha 1 · Triều lên — Cắm cọc bí mật</span>
+            <span id="ch5LabStat" class="text-sm font-bold khtn-muted khtn-nums">Thuỷ triều: +2,8 m</span>
+          </div>
+          <div class="khtn-svg-canvas">
+            <svg id="ch5LabSvg" viewBox="0 0 560 320" class="w-full h-auto" role="img" aria-label="Sa bàn tương tác Trận Bạch Đằng 938 và 3 Vương quốc cổ"></svg>
+          </div>
+          <div id="ch5LabReadout" class="khtn-lab-readout text-base leading-relaxed"></div>
+        </div>
+        <div class="khtn-surface p-4 sm:p-5 space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-lg font-extrabold">🎛️ Bảng điều khiển Sa bàn</h3>
+            <p class="text-base khtn-muted">Chạm theo thứ tự 1 → 2 → 3 để xem trọn diễn biến Bạch Đằng 938, rồi bấm 4 để đối chiếu 3 Vương quốc cổ.</p>
+          </div>
+          <div class="space-y-2.5" id="ch5LabControls">
+            <button type="button" data-lab-mode="phase1" class="khtn-cta w-full justify-start text-left whitespace-normal leading-snug min-h-[48px]">1. Triều lên · Cắm cọc bí mật</button>
+            <button type="button" data-lab-mode="phase2" class="khtn-cta-subtle w-full justify-start text-left whitespace-normal leading-snug min-h-[48px]">2. Nhử địch vượt bãi cọc</button>
+            <button type="button" data-lab-mode="phase3" class="khtn-cta-subtle w-full justify-start text-left whitespace-normal leading-snug min-h-[48px]">3. Triều rút · Đánh tan quân Nam Hán 938</button>
+            <button type="button" data-lab-mode="kingdoms" class="khtn-cta-subtle w-full justify-start text-left whitespace-normal leading-snug min-h-[48px]">4. Bản đồ 3 Vương quốc cổ (Âu Lạc · Chăm-pa · Phù Nam)</button>
+          </div>
+          <div class="khtn-surface-soft p-3.5 rounded-xl space-y-1.5">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🔑 Chốt Nguyên lý Sa bàn</div>
+            <p id="ch5LabTakeaway" class="text-base leading-relaxed"></p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span id="ch5LabProgress" class="text-sm font-bold khtn-muted khtn-nums">Đã khám phá: 1/4 góc nhìn</span>
+            <button id="ch5LabTts" type="button" class="khtn-cta-subtle min-h-[44px]">🔊 Nghe thuyết minh</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-6"><div id="chQuizMount" class="space-y-6"></div></section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/su-ch05-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var labSeen = { phase1: true };
+      var activeLabMode = 'phase1';
+      var LAB_MODES = {
+        phase1: {
+          badge: 'Pha 1 · Triều lên — Cắm cọc bí mật',
+          stat: 'Thuỷ triều: +2,8 m (Che kín cọc)',
+          readout: '<strong>Chuẩn bị trận địa:</strong> Ngô Quyền lợi dụng cửa sông Bạch Đằng có thuỷ triều lên xuống chênh 2–3 m, sai người đóng ngầm hàng cọc gỗ lớn vạt nhọn đầu bịt sắt. Khi triều dâng cao, mặt sông che kín hoàn toàn bãi cọc.',
+          takeaway: 'Thiên nhiên trở thành đồng minh: hiểu quy luật thuỷ triều Địa lí giúp biến cửa sông thành bẫy thép bất ngờ.',
+          tts: 'Pha 1: Triều lên, cắm cọc bí mật. Ngô Quyền cho đóng ngầm hàng cọc gỗ vạt nhọn đầu bịt sắt tại cửa sông Bạch Đằng. Lúc nước triều dâng cao, cọc nằm hoàn toàn dưới mặt nước nên quân Nam Hán không thể phát hiện.'
+        },
+        phase2: {
+          badge: 'Pha 2 · Nhử địch vượt bãi cọc',
+          stat: 'Thuỷ triều: +2,5 m (Địch sập bẫy)',
+          readout: '<strong>Nghệ thuật nghi binh:</strong> Lúc triều đang cao, Ngô Quyền tung đội thuyền nhẹ ra khiêu chiến rồi giả thua rút ngược vào thượng lưu. Hoằng Tháo hăm hở thúc đoàn chiến thuyền lớn của Nam Hán đuổi theo vượt qua bãi cọc ngầm!',
+          takeaway: 'Dùng thuyền nhẹ thắng thuyền lớn: giữ quyền chủ động để kéo đối phương vào đúng vị trí và đúng thời điểm mình chọn.',
+          tts: 'Pha 2: Nhử địch vượt bãi cọc. Khi nước triều lên cao, Ngô Quyền sai thuyền nhẹ ra khiêu chiến rồi giả thua chạy. Hoằng Tháo mắc mưu, thúc đại quân thuyền lớn tiến sâu vào bên trong vùng cắm cọc.'
+        },
+        phase3: {
+          badge: 'Pha 3 · Triều rút — Đánh tan quân Nam Hán (938)',
+          stat: 'Thuỷ triều: +0,4 m (Cọc nhọn nhô lên!)',
+          readout: '<strong>Tổng phản công quyết định:</strong> Nước triều rút xuống rất gấp, mũi cọc bịt sắt nhô lên đâm thủng và làm lật úp hàng loạt chiến thuyền địch. Quân ta từ thượng lưu và hai bên bờ đổ ra đánh tan tác; Hoằng Tháo bị giết, vua Nam Hán rút quân!',
+          takeaway: 'Chiến thắng Bạch Đằng năm 938 chấm dứt vĩnh viễn hơn 1 000 năm Bắc thuộc, mở ra kỉ nguyên độc lập tự chủ lâu dài.',
+          tts: 'Pha 3: Triều rút, đánh tan quân Nam Hán năm 938. Nước triều rút gấp làm hàng cọc nhọn nhô lên, thuyền địch mắc cọc lật úp rối loạn. Quân Ngô Quyền tổng phản công tiêu diệt Hoằng Tháo, chấm dứt vĩnh viễn thời Bắc thuộc.'
+        },
+        kingdoms: {
+          badge: 'Góc nhìn 4 · Bản đồ 3 Vương quốc cổ Việt Nam',
+          stat: 'Bắc – Trung – Nam cùng toả sáng',
+          readout: '<strong>Bức tranh toàn lãnh thổ:</strong> Miền Bắc có <strong>Văn Lang – Âu Lạc</strong> (Đông Sơn, Cổ Loa); Miền Trung có <strong>Chăm-pa</strong> (Sa Huỳnh, Thánh địa Mỹ Sơn, cảng Đại Chiêm); Miền Nam có <strong>Phù Nam</strong> (văn hoá Óc Eo, cảng thị quốc tế sông Cửu Long).',
+          takeaway: 'Cả 3 quốc gia sơ kì đều góp phần tạo nên bản sắc đa dạng, thống nhất và truyền thống mở cửa giao lưu của lịch sử Việt Nam.',
+          tts: 'Bản đồ 3 Vương quốc cổ trên lãnh thổ Việt Nam: Miền Bắc là Văn Lang và Âu Lạc với trống đồng Đông Sơn và thành Cổ Loa; Miền Trung là Vương quốc Chăm-pa trên nền văn hoá Sa Huỳnh với Thánh địa Mỹ Sơn; Miền Nam là Vương quốc Phù Nam với văn hoá Óc Eo và thương cảng đường biển quốc tế.'
+        }
+      };
+
+      function buildBattleSvg(mode) {
+        var waterY = mode === 'phase3' ? 196 : 132;
+        var stakeTop = 152;
+        var enemyX = mode === 'phase1' ? 430 : (mode === 'phase2' ? 235 : 292);
+        var enemyY = mode === 'phase3' ? 168 : (waterY - 22);
+        var vietX = mode === 'phase1' ? 120 : (mode === 'phase2' ? 92 : 138);
+        var vietY = waterY - 18;
+        var stakes = [255, 282, 309, 336, 363].map(function (sx) {
+          var exposed = mode === 'phase3';
+          return '<g><polygon points="' + (sx - 6) + ',268 ' + (sx + 6) + ',268 ' + (sx + 4) + ',' + (stakeTop + 14) + ' ' + sx + ',' + stakeTop + ' ' + (sx - 4) + ',' + (stakeTop + 14) + '" fill="' + (exposed ? 'var(--active-beacon)' : 'var(--sub-lich-su)') + '" opacity="' + (exposed ? '1' : '0.68') + '"/><polygon points="' + (sx - 4) + ',' + (stakeTop + 14) + ' ' + sx + ',' + stakeTop + ' ' + (sx + 4) + ',' + (stakeTop + 14) + '" fill="var(--ink)"/></g>';
+        }).join('');
+        var enemyRot = mode === 'phase3' ? ' rotate(-18)' : '';
+        var enemyLabel = mode === 'phase3' ? 'Thuyền Nam Hán LẬT!' : 'Quân Nam Hán';
+        var enemyBoat = '<g transform="translate(' + enemyX + ',' + enemyY + ')' + enemyRot + '"><path d="M-44,18 Q0,34 46,18 L36,2 L-38,2 Z" fill="var(--active-beacon)" stroke="var(--ink)" stroke-width="1.5"/><line x1="0" y1="2" x2="2" y2="-34" stroke="var(--ink)" stroke-width="2.5"/><polygon points="2,-32 34,-12 2,-6" fill="var(--surface)" stroke="var(--active-beacon)" stroke-width="1.5"/><text x="0" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="var(--surface)">' + enemyLabel + '</text></g>';
+        var vietBoat = '<g transform="translate(' + vietX + ',' + vietY + ')"><path d="M-34,14 Q0,24 36,14 L26,3 L-26,3 Z" fill="var(--ok)" stroke="var(--ink)" stroke-width="1.5"/><line x1="-2" y1="3" x2="-2" y2="-24" stroke="var(--ink)" stroke-width="2"/><polygon points="-2,-23 20,-13 -2,-6" fill="var(--mm-su-bg)" stroke="var(--sub-lich-su)" stroke-width="1.4"/><text x="0" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--surface)">Ngô Quyền</text></g>';
+        var arrows = mode === 'phase2'
+          ? '<path d="M168,' + (waterY - 26) + ' L122,' + (waterY - 26) + '" stroke="var(--ok)" stroke-width="3" stroke-dasharray="5 3"/><polygon points="124,' + (waterY - 32) + ' 112,' + (waterY - 26) + ' 124,' + (waterY - 20) + '" fill="var(--ok)"/><path d="M365,' + (waterY - 30) + ' L298,' + (waterY - 30) + '" stroke="var(--active-beacon)" stroke-width="3"/><polygon points="300,' + (waterY - 36) + ' 288,' + (waterY - 30) + ' 300,' + (waterY - 24) + '" fill="var(--active-beacon)"/>'
+          : (mode === 'phase3'
+            ? '<path d="M180,140 L248,158" stroke="var(--ok)" stroke-width="3.5"/><polygon points="244,151 258,161 242,164" fill="var(--ok)"/><path d="M295,62 L295,112" stroke="var(--ok)" stroke-width="3.5"/><polygon points="289,110 295,122 301,110" fill="var(--ok)"/><text x="295" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ok)">⚔️ Phục binh hai bờ đổ ra!</text>'
+            : '<text x="280" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">🌊 Nước triều dâng cao che kín bãi cọc ngầm</text>');
+        return '<rect x="0" y="0" width="560" height="320" rx="12" fill="var(--surface)"/><rect x="0" y="0" width="560" height="72" fill="var(--surface-soft)"/>' +
+          '<text x="16" y="24" font-size="12.5" font-weight="800" fill="var(--ink)">◀ Thượng lưu Bạch Đằng (Quân ta)</text>' +
+          '<text x="544" y="24" text-anchor="end" font-size="12.5" font-weight="800" fill="var(--active-beacon)">Cửa biển · Vịnh Hạ Long (Địch) ▶</text>' +
+          '<rect x="0" y="' + waterY + '" width="560" height="' + (268 - waterY) + '" fill="var(--accent-soft)"/><line x1="0" y1="' + waterY + '" x2="560" y2="' + waterY + '" stroke="var(--accent)" stroke-width="2.5"/>' +
+          stakes + '<rect x="0" y="268" width="560" height="52" fill="var(--mm-su-bg)"/><line x1="0" y1="268" x2="560" y2="268" stroke="var(--sub-lich-su)" stroke-width="2"/>' +
+          '<text x="280" y="294" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--sub-lich-su)">ĐÁY SÔNG BẠCH ĐẰNG · BÃI CỌC GỖ VẠT NHỌN ĐẦU BỊT SẮT</text>' +
+          vietBoat + enemyBoat + arrows + '<text x="16" y="' + (waterY + 18) + '" font-size="11.5" font-weight="800" fill="var(--accent)">Mực triều: ' + (mode === 'phase3' ? 'THẤP (+0,4 m)' : 'CAO (+2,8 m)') + '</text>';
+      }
+
+      function buildKingdomsSvg() {
+        return '<rect x="0" y="0" width="560" height="320" rx="12" fill="var(--accent-soft)"/>' +
+          '<path d="M126,28 C165,24 195,42 192,72 C188,98 164,116 176,144 C194,176 218,200 202,238 C186,274 148,296 116,294 C98,292 94,274 114,256 C138,236 154,206 144,174 C132,140 112,116 106,82 C100,52 106,32 126,28 Z" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>' +
+          '<circle cx="148" cy="68" r="24" fill="var(--mm-su-bg)" stroke="var(--sub-lich-su)" stroke-width="2.5"/><text x="148" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--sub-lich-su)">BẮC</text>' +
+          '<circle cx="174" cy="176" r="24" fill="var(--sub-nangcao-soft)" stroke="var(--active-beacon)" stroke-width="2.5"/><text x="174" y="180" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--active-beacon)">TRUNG</text>' +
+          '<circle cx="144" cy="264" r="24" fill="var(--sub-tap2-soft)" stroke="var(--ok)" stroke-width="2.5"/><text x="144" y="268" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ok)">NAM</text>' +
+          '<line x1="172" y1="68" x2="246" y2="54" stroke="var(--sub-lich-su)" stroke-width="2"/><rect x="246" y="18" width="298" height="82" rx="12" fill="var(--surface)" stroke="var(--sub-lich-su)" stroke-width="1.8"/>' +
+          '<text x="260" y="40" font-size="13" font-weight="800" fill="var(--sub-lich-su)">1. VĂN LANG – ÂU LẠC (Bắc Bộ &amp; Bắc Trung Bộ)</text>' +
+          '<text x="260" y="61" font-size="12" fill="var(--ink)">• TK VII TCN – 179 TCN · Đô: Phong Châu → Cổ Loa</text><text x="260" y="82" font-size="12" fill="var(--muted)">• Văn hoá Đông Sơn: trống đồng, lúa nước, nỏ đồng</text>' +
+          '<line x1="198" y1="176" x2="246" y2="160" stroke="var(--active-beacon)" stroke-width="2"/><rect x="246" y="114" width="298" height="86" rx="12" fill="var(--surface)" stroke="var(--active-beacon)" stroke-width="1.8"/>' +
+          '<text x="260" y="136" font-size="13" font-weight="800" fill="var(--active-beacon)">2. VƯƠNG QUỐC CHĂM-PA (Miền Trung)</text>' +
+          '<text x="260" y="157" font-size="12" fill="var(--ink)">• Từ năm 192 (Khu Liên) · Văn hoá Sa Huỳnh</text><text x="260" y="178" font-size="12" fill="var(--muted)">• Thánh địa Mỹ Sơn, chữ Chăm cổ, lễ hội Ka-tê</text>' +
+          '<line x1="168" y1="264" x2="246" y2="258" stroke="var(--ok)" stroke-width="2"/><rect x="246" y="214" width="298" height="88" rx="12" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.8"/>' +
+          '<text x="260" y="236" font-size="13" font-weight="800" fill="var(--ok)">3. VƯƠNG QUỐC PHÙ NAM (Nam Bộ)</text>' +
+          '<text x="260" y="257" font-size="12" fill="var(--ink)">• TK I–VII (đỉnh cao TK III–V) · Văn hoá Óc Eo</text><text x="260" y="278" font-size="12" fill="var(--muted)">• Cảng thị quốc tế Óc Eo, nhà sàn trên nước, tượng đá/gỗ</text>' +
+          '<text x="48" y="305" font-size="11.5" font-weight="800" fill="var(--accent)">BIỂN ĐÔNG</text>';
+      }
+
+      function renderLab(mode) {
+        activeLabMode = LAB_MODES[mode] ? mode : 'phase1';
+        labSeen[activeLabMode] = true;
+        var data = LAB_MODES[activeLabMode];
+        var svg = document.getElementById('ch5LabSvg');
+        if (svg) svg.innerHTML = activeLabMode === 'kingdoms' ? buildKingdomsSvg() : buildBattleSvg(activeLabMode);
+        document.getElementById('ch5LabBadge').textContent = data.badge;
+        document.getElementById('ch5LabStat').textContent = data.stat;
+        document.getElementById('ch5LabReadout').innerHTML = data.readout;
+        document.getElementById('ch5LabTakeaway').textContent = data.takeaway;
+        var seenCount = Object.keys(labSeen).length;
+        document.getElementById('ch5LabProgress').textContent = 'Đã khám phá: ' + seenCount + '/4 góc nhìn' + (seenCount === 4 ? ' ✅' : '');
+        if (seenCount === 4 && window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+          window.SubjectProgress.markTaskDone('lab-su-ch05', true);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+        document.querySelectorAll('[data-lab-mode]').forEach(function (btn) {
+          var isOn = btn.getAttribute('data-lab-mode') === activeLabMode;
+          btn.className = (isOn ? 'khtn-cta' : 'khtn-cta-subtle') + ' w-full justify-start text-left whitespace-normal leading-snug min-h-[48px]';
+        });
+      }
+
+      function initLab() {
+        document.querySelectorAll('[data-lab-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () { renderLab(btn.getAttribute('data-lab-mode')); });
+        });
+        var ttsBtn = document.getElementById('ch5LabTts');
+        if (ttsBtn) ttsBtn.addEventListener('click', function () {
+          var d = LAB_MODES[activeLabMode];
+          if (d && window.startTTS) window.startTTS('ch5-lab-' + activeLabMode, d.badge, d.tts);
+        });
+        renderLab('phase1');
+      }
+
+      ChapterEngine.init({
+        id: 'su-ch05',
+        code: 'Lịch sử · Chương 5',
+        title: 'Việt Nam đến năm 938',
+        principleTitle: 'Nguyên lý gốc Chương 5: Hơn 1000 năm không mất gốc vì có Văn hoá và Ý chí tự chủ',
+        principle: 'Từ 3 quốc gia cổ đầu tiên (<strong>Văn Lang – Âu Lạc, Chăm-pa, Phù Nam</strong>) đến hơn 1 000 năm Bắc thuộc, người Việt không bị đồng hoá nhờ giữ chặt <strong>tiếng Việt, làng xã, thờ cúng tổ tiên</strong>, tiếp thu chọn lọc tinh hoa và bền bỉ vùng dậy cho tới bước ngoặt <strong>Bạch Đằng năm 938</strong>.',
+        ttsSummary: 'Chương 5 Lịch sử 6: Việt Nam từ khoảng thế kỉ 7 trước Công nguyên đến đầu thế kỉ 10. Nguyên lý gốc: Hơn 1000 năm không mất gốc vì người Việt có nền văn hoá bản địa bền bỉ và ý chí tự chủ bất khuất, từ Văn Lang Âu Lạc qua các cuộc khởi nghĩa Hai Bà Trưng, Bà Triệu, Lý Bí, Mai Thúc Loan, Phùng Hưng, họ Khúc, họ Dương đến đại thắng Bạch Đằng năm 938 của Ngô Quyền, cùng sự toả sáng của Vương quốc Chăm-pa và Phù Nam.',
+        bridge: {
+          prev: { href: 'su-chuong-04-dong-nam-a.html#ly-thuyet', label: 'Ch.4 · Đông Nam Á (đến TK X)' },
+          why: 'Hoàn tất trọn vẹn 5 Chương Lịch sử 6 — sẵn sàng chốt 15 câu Quiz trên Bản đồ Lịch sử tổng hợp!',
+          next: { href: 'ban-do-lich-su-lop-6.html#quiz', label: '🏆 Bản đồ & Quiz 15 câu Lịch sử' }
+        },
+        lessons: (window.LSDL6_CHAPTER_LESSONS && window.LSDL6_CHAPTER_LESSONS['su-ch05']) || [],
+        formulaHeading: '🙈 Bảng 7 Mốc Vàng & 3 Vương quốc cổ — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Mốc / Quốc gia', 'Nhân vật & Địa danh lõi', 'Ý nghĩa / Thành tựu chốt điểm'],
+        formulaTable: [
+          ['Văn Lang (TK VII TCN)', 'Hùng Vương (18 đời) · 15 bộ · Đô Phong Châu', 'Nhà nước đầu tiên; trống đồng Đông Sơn, lúa nước'],
+          ['Âu Lạc (208 TCN)', 'An Dương Vương (Thục Phán) · Đô Cổ Loa', 'Thành 3 vòng xoáy trôn ốc 16 000 m, nỏ đồng'],
+          ['Hai Bà Trưng (40) &amp; Bà Triệu (248)', 'Cửa sông Hát → Mê Linh (chống Hán); Núi Nưa (chống Ngô)', 'Mở đầu truyền thống bất khuất, thức tỉnh ý thức dân tộc'],
+          ['Lý Bí (542–544) &amp; Mai Thúc Loan (713) &amp; Phùng Hưng', 'Vạn Xuân (Tô Lịch, chống Lương); Vạn An &amp; Tống Bình (chống Đường)', 'Dựng nhà nước độc lập, giữ tự chủ nhiều năm'],
+          ['Bước ngoặt đầu TK X (905 → 931 → 938)', 'Khúc Thừa Dụ &amp; Khúc Hạo → Dương Đình Nghệ → Ngô Quyền (Bạch Đằng)', 'Chấm dứt vĩnh viễn Bắc thuộc, mở kỉ nguyên độc lập'],
+          ['Chăm-pa (TK II–X · Miền Trung)', 'Khu Liên (192, Lâm Ấp) · Văn hoá Sa Huỳnh · Mỹ Sơn', 'Giỏi đi biển, trầm hương, chữ Chăm cổ, lễ hội Ka-tê'],
+          ['Phù Nam (TK I–VII · Nam Bộ)', 'Đỉnh cao TK III–V · Văn hoá &amp; Cảng thị Óc Eo', 'Đế chế thương mại đường biển, nhà sàn trên nước, tượng đá/gỗ']
+        ],
+        trapsHeading: '⚠️ 3 Bẫy hay mất điểm nhất ở Chương 5',
+        traps: [
+          { title: 'Bẫy 1: Nhầm mốc mở đầu tự chủ (905) với chấm dứt Bắc thuộc (938)', wrong: 'Ghi Ngô Quyền mở đầu quyền tự chủ đầu thế kỉ X hoặc Khúc Thừa Dụ đánh trận Bạch Đằng.', right: '<strong>Khúc Thừa Dụ (905)</strong> mở đầu dựng quyền tự chủ (xưng Tiết độ sứ); <strong>Ngô Quyền (938)</strong> đại thắng Bạch Đằng chấm dứt vĩnh viễn thời Bắc thuộc.' },
+          { title: 'Bẫy 2: Đánh tráo nền văn hoá và địa bàn 3 vương quốc cổ', wrong: 'Gắn Chăm-pa với văn hoá Óc Eo hoặc cho Phù Nam tồn tại đến thế kỉ X.', right: '<strong>Văn Lang – Âu Lạc</strong> (Bắc Bộ · Đông Sơn) · <strong>Chăm-pa</strong> (Miền Trung · Sa Huỳnh · TK II–X) · <strong>Phù Nam</strong> (Nam Bộ · Óc Eo · TK I–VII).' },
+          { title: 'Bẫy 3: Nhầm triều đại đô hộ của 5 cuộc khởi nghĩa', wrong: 'Ghi Lý Bí chống nhà Đường hoặc Hai Bà Trưng đánh quân Nam Hán.', right: 'Hai Bà Trưng chống <strong>Hán</strong> → Bà Triệu chống <strong>Ngô</strong> → Lý Bí chống <strong>Lương</strong> → Mai Thúc Loan &amp; Phùng Hưng chống <strong>Đường</strong> → Dương Đình Nghệ &amp; Ngô Quyền chống <strong>Nam Hán</strong>.' }
+        ],
+        essaysHeading: '✍️ 3 Câu Tự luận Trọng tâm Chương 5 (Mở từng bước chuẩn barem)',
+        essays: [
+          { id: 'c5-e1', badge: 'Chuẩn SGK · Bài 17', title: 'Vì sao suốt hơn 1 000 năm Bắc thuộc, người Việt không bị đồng hoá mà vẫn giữ vững bản sắc dân tộc?', hint: 'Chia 2 mũi nhọn: Giữ vững gốc rễ bản địa trong làng xã + Tiếp thu có chọn lọc văn hoá Trung Hoa.', steps: ['<strong>Ý 1 (Giữ tiếng Việt &amp; tín ngưỡng):</strong> Người Việt luôn nghe nói, truyền dạy tiếng mẹ đẻ và duy trì tín ngưỡng thờ cúng tổ tiên, thờ thần tự nhiên.', '<strong>Ý 2 (Sức sống làng xã &amp; phong tục):</strong> Trong làng xã do hào trưởng người Việt quản lí, các phong tục ăn trầu, nhuộm răng đen, xăm mình, làm bánh chưng bánh giầy vẫn bền vững.', '<strong>Ý 3 (Tiếp thu có chọn lọc):</strong> Học cái hay (làm giấy, thuỷ tinh, chữ Hán, Phật giáo, Tết Nguyên đán) nhưng Việt hoá cho phù hợp, vẫn giữ truyền thống tôn trọng người già và phụ nữ.'] },
+          { id: 'c5-e2', badge: 'Trọng tâm thi · Bài 18', title: 'Phân tích nét độc đáo trong kế hoạch đánh giặc của Ngô Quyền trên sông Bạch Đằng năm 938 và nêu ý nghĩa lịch sử.', hint: 'Nêu đủ 3 điểm độc đáo (địa hình – bãi cọc thuỷ triều – nhử địch) và 2 vế ý nghĩa.', steps: ['<strong>Ý 1 (Chủ động chọn chiến trường):</strong> Ngô Quyền phán đoán đúng địch tiến bằng đường thuỷ nên chọn cửa sông Bạch Đằng có thuỷ triều lên xuống chênh 2–3 m và nhiều cồn bãi phục kích.', '<strong>Ý 2 (Trận địa cọc kết hợp thuỷ triều):</strong> Đóng ngầm cọc gỗ vạt nhọn bịt sắt; lúc triều lên dùng thuyền nhẹ nhử địch vượt qua bãi cọc, lúc triều rút gấp cọc nhô lên thì tổng phản công tiêu diệt quân Nam Hán.', '<strong>Ý 3 (Ý nghĩa lịch sử):</strong> Chấm dứt vĩnh viễn hơn 1 000 năm Bắc thuộc và mở ra kỉ nguyên độc lập, tự chủ lâu dài cho dân tộc Việt Nam.'] },
+          { id: 'c5-e3', badge: 'Vận dụng so sánh · Bài 19–20', title: 'So sánh hoạt động kinh tế và thành tựu văn hoá tiêu biểu của Vương quốc Chăm-pa và Vương quốc Phù Nam.', hint: 'Nêu 2 điểm giống (giao thương biển, ảnh hưởng Ấn Độ) và 2 cặp điểm khác (miền Trung vs Nam Bộ).', steps: ['<strong>Ý 1 (Điểm giống nhau):</strong> Cả hai đều có kinh tế đa dạng, đặc biệt giỏi thương mại đường biển quốc tế; cùng có 4 tầng lớp xã hội và tiếp nhận Phật giáo, Bà La Môn giáo từ Ấn Độ.', '<strong>Ý 2 (Nét riêng Chăm-pa):</strong> Địa bàn miền Trung (văn hoá Sa Huỳnh); nổi tiếng xuất khẩu trầm hương, kì nam; sáng tạo chữ Chăm cổ, xây Thánh địa Mỹ Sơn và có lễ hội Ka-tê.', '<strong>Ý 3 (Nét riêng Phù Nam):</strong> Địa bàn Nam Bộ (văn hoá Óc Eo); cảng thị quốc tế Óc Eo sầm uất (huy chương La Mã, tiền kim loại); ở nhà sàn gỗ trên mặt nước và tạc tượng đá/gỗ phong cách Phù Nam.'] }
+        ],
+        quiz: [
+          { tag: 'Bài 14 · Đổi bối cảnh', q: 'Nếu Khải tham quan khu di tích có 3 vòng thành đắp đất hình xoáy trôn ốc dài 16 000 m cùng lẫy nỏ đồng, Khải đang đứng ở kinh đô của nhà nước nào?', opts: ['Nhà nước Văn Lang (Phong Châu)', 'Nhà nước Âu Lạc (Cổ Loa)', 'Vương quốc Chăm-pa (Sin-ha-pu-ra)', 'Nước Vạn Xuân (cửa sông Tô Lịch)'], ans: 1, exp: 'Thành Cổ Loa 3 vòng khép kín xoáy trôn ốc dài 16 000 m và lẫy nỏ đồng là dấu ấn kinh đô nước Âu Lạc thời An Dương Vương.' },
+          { tag: 'Bài 15 & 17 · Hiểu bản chất', q: 'Mặc dù nhà Hán đặt quan người Hán nắm từ cấp huyện trở lên và đưa người Hán sang ở lẫn, vì sao làng xã người Việt vẫn là "pháo đài" chống đồng hoá hiệu quả nhất?', opts: ['Vì làng xã vẫn do hào trưởng người Việt quản lí, giữ trọn tiếng Việt, thờ tổ tiên và phong tục cổ truyền', 'Vì chính quyền đô hộ cấm người Hán đặt chân đến Giao Chỉ', 'Vì ở làng xã không ai phải đóng thuế cho nhà Hán', 'Vì người Việt đã sớm chuyển sang dùng chữ La-tinh'], ans: 0, exp: 'Cấp làng xã do hào trưởng người Việt quản lí chính là nơi bảo toàn tiếng Việt, tín ngưỡng thờ tổ tiên và phong tục qua hơn 1 000 năm.' },
+          { tag: 'Bài 16 · Hệ thống khởi nghĩa', q: 'Chuỗi nào sắp xếp ĐÚNG trình tự thời gian từ sớm đến muộn của các cuộc khởi nghĩa tiêu biểu trước thế kỉ X?', opts: ['Bà Triệu → Hai Bà Trưng → Lý Bí → Phùng Hưng', 'Hai Bà Trưng (40) → Bà Triệu (248) → Lý Bí (542) → Mai Thúc Loan (713) → Phùng Hưng (cuối TK VIII)', 'Hai Bà Trưng → Lý Bí → Bà Triệu → Mai Thúc Loan', 'Lý Bí → Hai Bà Trưng → Mai Thúc Loan → Phùng Hưng'], ans: 1, exp: 'Nhớ trục thời gian vàng: 40 (Hai Bà Trưng) → 248 (Bà Triệu) → 542 (Lý Bí) → 713 (Mai Thúc Loan) → cuối TK VIII (Phùng Hưng).' },
+          { tag: 'Bài 18 · Tư duy chiến thuật', q: 'Nếu trong trận Bạch Đằng năm 938, Ngô Quyền cho quân tổng phản công ngay lúc thuỷ triều đang cao nhất thì kế hoạch bãi cọc sẽ gặp bất lợi gì?', opts: ['Thuyền nhẹ của quân ta không đi lại được', 'Bãi cọc còn chìm sâu dưới nước nên chiến thuyền lớn của Nam Hán chưa bị mắc cọc, dễ thoát ra biển', 'Cọc gỗ bị nước mặn làm mục nát ngay lập tức', 'Quân Hoằng Tháo không dám tiến vào cửa sông'], ans: 1, exp: 'Bí quyết nằm ở đúng nhịp thuỷ triều: triều lên để giấu cọc nhử địch vào sâu, đợi triều rút gấp cọc nhô lên mới khoá chặt và tiêu diệt thuyền địch!' },
+          { tag: 'Bài 19–20 · So sánh 2 vương quốc', q: 'Cặp ghép ĐÚNG giữa vương quốc cổ với nền văn hoá khảo cổ và di sản tiêu biểu của vương quốc đó là:', opts: ['Chăm-pa — Văn hoá Óc Eo — Huy chương La Mã', 'Phù Nam — Văn hoá Sa Huỳnh — Thánh địa Mỹ Sơn', 'Chăm-pa (Sa Huỳnh · Thánh địa Mỹ Sơn) và Phù Nam (Óc Eo · Cảng thị Óc Eo)', 'Chăm-pa và Phù Nam đều thuộc văn hoá Đông Sơn'], ans: 2, exp: 'Chăm-pa phát triển từ văn hoá Sa Huỳnh (miền Trung, Thánh địa Mỹ Sơn); Phù Nam phát triển từ văn hoá Óc Eo (Nam Bộ, cảng thị Óc Eo).' }
+        ],
+        onLabInit: initLab,
+        onLabShow: function () { renderLab(activeLabMode); }
+      });
+    })();
+  </script>
+</body>
+</html>

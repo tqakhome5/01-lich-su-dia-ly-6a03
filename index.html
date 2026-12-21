@@ -23,9 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/theme-warm-lab.css" />
   <style>
-    /* Editorial Warm Interactive Lab — 3-size body discipline (18px / 15.5px / 14px) */
     .lsdl-opening {
-      padding-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
       border-bottom: 1px solid var(--border);
     }
     .lsdl-progress-row {
@@ -33,16 +32,16 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem 1.25rem;
-      padding-top: 1.125rem;
-      margin-top: 1.25rem;
+      gap: 0.625rem 1.125rem;
+      padding-top: 1rem;
+      margin-top: 1rem;
       border-top: 1px solid var(--border);
     }
     .lsdl-metrics {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem 1.25rem;
+      gap: 0.5rem 1rem;
       font-variant-numeric: tabular-nums;
     }
     .lsdl-metric-sep {
@@ -50,8 +49,6 @@
       height: 14px;
       background-color: var(--border);
     }
-
-    /* Editorial Cartographic Mindmap Stage — kế thừa .khtn-mindmap-stage (Atlas v3.3.2) */
     .lsdl-atlas-stage {
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -67,22 +64,16 @@
       stroke: var(--border);
       transition: stroke 180ms var(--ease-out);
     }
-    .mm-node-group:hover .mindmap-box {
-      stroke: var(--accent);
-    }
-    .mindmap-node-su:hover .mindmap-box {
-      stroke: var(--sub-lich-su);
-    }
+    .mm-node-group:hover .mindmap-box { stroke: var(--accent); }
+    .mindmap-node-su:hover .mindmap-box { stroke: var(--sub-lich-su); }
     .mindmap-text { fill: var(--ink); }
     .mindmap-sub { fill: var(--muted); }
-
-    /* Two-Pillar Overview Cards */
     .lsdl-pillar {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1rem;
-      padding: 1.375rem 1.5rem;
+      gap: 0.75rem;
+      padding: 1.125rem 1.375rem;
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -90,95 +81,51 @@
       color: var(--ink);
       transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
     }
-    .lsdl-pillar:hover {
-      transform: translateY(-2px);
-    }
-    .lsdl-pillar-su { border-top: 2.5px solid var(--sub-lich-su); }
-    .lsdl-pillar-su:hover { border-color: var(--sub-lich-su); background-color: var(--sub-lich-su-soft); }
-    .lsdl-pillar-dia { border-top: 2.5px solid var(--sub-dia-li); }
-    .lsdl-pillar-dia:hover { border-color: var(--sub-dia-li); background-color: var(--sub-dia-li-soft); }
-
-    /* Featured 3D Lab + Hairline 2x2 Directory Sheet (zero nested card cages) */
+    .lsdl-pillar:hover { transform: translateY(-2px); }
+    .lsdl-pillar-hk1 { border-top: 2.5px solid var(--accent); }
+    .lsdl-pillar-hk1:hover { border-color: var(--accent); background-color: var(--accent-soft); }
     .lsdl-lab-sheet {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
     }
-    .lsdl-featured-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-      align-items: center;
-      padding: 1.5rem;
-      border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      background-color: var(--sub-dia-li-soft);
-      transition: background-color 180ms var(--ease-out);
-    }
-    @media (min-width: 768px) {
-      .lsdl-featured-row {
-        grid-template-columns: 1.35fr 0.65fr;
-        padding: 1.625rem 1.75rem;
-      }
-    }
-    .lsdl-featured-row:hover {
-      background-color: var(--surface-soft);
-    }
-    .lsdl-dir-grid {
+    .lsdl-lab-row {
       display: grid;
       grid-template-columns: 1fr;
     }
     @media (min-width: 768px) {
-      .lsdl-dir-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .lsdl-lab-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    .lsdl-dir-item {
+    .lsdl-lab-item {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 1.25rem 1.5rem;
+      gap: 0.5rem;
+      padding: 1.125rem 1.25rem;
       text-decoration: none;
       color: var(--ink);
       border-bottom: 1px solid var(--border);
       transition: background-color 180ms var(--ease-out);
     }
-    .lsdl-dir-item:last-child {
-      border-bottom: none;
-    }
+    .lsdl-lab-item:last-child { border-bottom: none; }
     @media (min-width: 768px) {
-      .lsdl-dir-item:nth-child(odd) {
-        border-right: 1px solid var(--border);
-      }
-      .lsdl-dir-item:nth-last-child(-n+2) {
-        border-bottom: none;
-      }
+      .lsdl-lab-item { border-bottom: none; border-right: 1px solid var(--border); }
+      .lsdl-lab-item:last-child { border-right: none; }
     }
-    .lsdl-dir-item:hover {
-      background-color: var(--surface-soft);
-    }
+    .lsdl-lab-item:hover { background-color: var(--surface-soft); }
     .lsdl-arrow {
       display: inline-block;
       transition: transform 180ms var(--ease-out);
     }
-    a:hover .lsdl-arrow {
-      transform: translateX(3px);
-    }
-
+    a:hover .lsdl-arrow { transform: translateX(3px); }
     @media (prefers-reduced-motion: reduce) {
-      .lsdl-pillar:hover,
-      a:hover .lsdl-arrow {
-        transform: none;
-      }
+      .lsdl-pillar:hover, a:hover .lsdl-arrow { transform: none; }
     }
   </style>
 </head>
 <body class="khtn-page antialiased" data-subject="tong-quan">
 
-  <!-- TOP BAR 1 DÒNG GỌN GÀNG (Atlas v2.2 gộp Breadcrumb đồng trục 52px) -->
   <header class="khtn-header">
     <div class="khtn-header-inner">
       <a href="index.html" class="khtn-brand">
@@ -196,50 +143,54 @@
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-9 flex-1 w-full">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-7 flex-1 w-full">
 
-    <!-- OPENING EDITORIAL SHEET (Mở thẳng vào H1 + hành động chính + dải tiến độ sống không lồng khung) -->
+    <!-- OPENING EDITORIAL SHEET -->
     <section class="lsdl-opening">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
-        <div class="space-y-2 max-w-[60ch]">
-          <h1 class="text-[1.75rem] sm:text-[2.25rem] font-extrabold tracking-[-0.03em] leading-[1.15]">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-1.5 max-w-[60ch]">
+          <h1 class="text-[1.75rem] sm:text-[2.15rem] font-extrabold tracking-[-0.03em] leading-[1.15]">
             Lịch sử &amp; Địa lí 6: Hiểu gốc từ Bản đồ Tri thức
           </h1>
           <p class="text-base khtn-muted leading-[1.65]">
-            Bản đồ tư duy, mô phỏng 3D và bài tự kiểm tra cho lớp 6A03 theo bộ sách Kết nối tri thức với cuộc sống.
+            Trọn bộ 12 chương, 51 bài Ôn nhanh 5 phút, phòng thí nghiệm SVG/3D và chuyên đề ôn thi cho lớp 6A03.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a href="on-tap-hk1.html" class="khtn-cta min-h-[44px]">
-            🎯 Ôn thi Học kì I
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="homeQuickPickerBtn" onclick="window.SubjectAtlas && window.SubjectAtlas.openLessonPicker()" class="khtn-cta min-h-[44px]">
+            ⚡ Chọn nhanh 51 Bài
+          </button>
+          <a href="on-tap-hk1.html" class="khtn-cta-subtle min-h-[44px]">
+            🎯 Ôn thi HK1
           </a>
           <a href="ban-do-lich-su-lop-6.html" class="khtn-cta-subtle min-h-[44px]" style="border-left: 2.5px solid var(--sub-lich-su);">
-            🏺 Lịch sử 6
+            🏺 Bản đồ Sử
           </a>
           <a href="ban-do-dia-li-lop-6.html" class="khtn-cta-subtle min-h-[44px]" style="border-left: 2.5px solid var(--sub-dia-li);">
-            🌍 Địa lí 6
+            🌍 Bản đồ Địa
           </a>
         </div>
       </div>
 
-      <!-- DẢI TIẾN ĐỘ SỐNG (SubjectProgress — thanh mảnh trên nền trang, không lồng card trong card) -->
+      <!-- DẢI TIẾN ĐỘ SỐNG -->
       <div class="lsdl-progress-row" id="homeProgressStrip">
         <div class="lsdl-metrics text-sm">
           <span class="font-bold text-[var(--ink)]">Tiến độ của Khải</span>
           <span class="khtn-star-pill" id="homeTotalStars">⭐ 0 sao</span>
           <span class="lsdl-metric-sep hidden sm:inline-block" aria-hidden="true"></span>
-          <span class="font-medium khtn-muted" id="homeLichSuBest">Quiz Lịch sử: chưa thi</span>
+          <span class="font-medium khtn-muted" id="homeLessonDone">Ôn 5 phút: 0/51 bài</span>
           <span class="lsdl-metric-sep hidden sm:inline-block" aria-hidden="true"></span>
-          <span class="font-medium khtn-muted" id="homeDia3dBest">Quiz 3D Địa lí: chưa thi</span>
+          <span class="font-medium khtn-muted" id="homeLichSuBest">Quiz Sử: chưa thi</span>
+          <span class="lsdl-metric-sep hidden sm:inline-block" aria-hidden="true"></span>
+          <span class="font-medium khtn-muted" id="homeDia3dBest">3D Địa: chưa thi</span>
         </div>
-        <a id="homeNextStep" href="ban-do-lich-su-lop-6.html#quiz" class="text-sm font-bold text-[var(--accent)] hover:underline">
-          Gợi ý bước tới: Thử sức 15 câu Quiz Lịch sử <span class="lsdl-arrow">→</span>
+        <a id="homeNextStep" href="on-tap-hk1.html" class="text-sm font-bold text-[var(--accent)] hover:underline">
+          Gợi ý bước tới: Chinh phục Chuyên đề Ôn thi Học kì I <span class="lsdl-arrow">→</span>
         </a>
       </div>
 
-      <!-- THẺ HỌC TIẾP TỪ CHỖ ĐANG DỪNG (Atlas v3.1 Persistent Mastery — chỉ hiện khi đã học >= 1 lá) -->
-      <a id="resumeStudyBanner" href="ban-do-dia-li-lop-6.html#tong-quan" class="hidden flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[var(--border)] border-l-[3px] border-l-[var(--accent)] bg-[var(--accent-soft)] hover:bg-[var(--surface-soft)] transition-colors no-underline">
+      <!-- THẺ HỌC TIẾP -->
+      <a id="resumeStudyBanner" href="ban-do-dia-li-lop-6.html#tong-quan" class="hidden mt-3 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[var(--border)] border-l-[3px] border-l-[var(--accent)] bg-[var(--accent-soft)] hover:bg-[var(--surface-soft)] transition-colors no-underline">
         <div class="min-w-0">
           <div class="text-sm font-bold text-[var(--accent)]" id="resumeStudyPath">▶️ Học tiếp từ chỗ đang dừng</div>
           <div class="text-base font-extrabold text-[var(--ink)] truncate" id="resumeStudyTitle">Tiếp tục bài học gần nhất</div>
@@ -248,301 +199,348 @@
       </a>
     </section>
 
-    <!-- CHUYÊN ĐỀ NỔI BẬT: ÔN THI HỌC KÌ I (ĐỀ CƯƠNG 6A03) -->
+    <!-- CHUYÊN ĐỀ NỔI BẬT: ÔN THI HỌC KÌ I -->
     <section>
-      <a href="on-tap-hk1.html" class="lsdl-pillar" style="border-top: 2.5px solid var(--accent);">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-2 max-w-[65ch]">
+      <a href="on-tap-hk1.html" class="lsdl-pillar lsdl-pillar-hk1">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="space-y-1 max-w-[65ch]">
             <div class="flex flex-wrap items-center gap-3">
-              <h2 class="text-lg sm:text-xl font-extrabold leading-snug">🎯 Chuyên đề Ôn thi Học kì I (Sử – Địa 6 · Đề cương 6A03)</h2>
+              <h2 class="text-lg font-extrabold leading-snug">🎯 Chuyên đề Ôn thi Học kì I (Đề cương 6A03 · 7 chặng)</h2>
               <span id="badge-hk1" class="text-sm font-bold text-[var(--accent)] khtn-nums"></span>
             </div>
-            <p class="text-base khtn-muted leading-[1.65]">
-              Lộ trình 7 chặng bám sát ma trận 60% Trắc nghiệm · 40% Tự luận: 4 Nguyên lý gốc, Ma trận 4 văn minh che ô tự ôn, Mô phỏng Cô-ri-ô-lít &amp; 22/6–22/12, trọn bộ Đề cương Sử–Địa (nhiều lựa chọn, Đúng/Sai, Điền khuyết), 8 câu Tự luận và Phòng Thi Thử 20 câu chấm thang 10.
+            <p class="text-base khtn-muted leading-[1.6]">
+              Đấu Phản xạ 60s Combo Streak, Ma trận 4 văn minh che ô, Mô phỏng Cô-ri-ô-lít &amp; 22/6–22/12, Flashcard 8 câu Tự luận và Thi thử 20 câu chấm thang 10.
             </p>
           </div>
-          <span class="text-base font-extrabold text-[var(--accent)] shrink-0">Bắt đầu ôn thi ngay <span class="lsdl-arrow">→</span></span>
+          <span class="text-base font-extrabold text-[var(--accent)] shrink-0">Bắt đầu ôn thi <span class="lsdl-arrow">→</span></span>
         </div>
       </a>
     </section>
 
-    <!-- BẢN ĐỒ TỔNG MINDMAP SVG SỬ ↔ ĐỊA (DESKTOP NGANG + MOBILE DỌC) -->
+    <!-- BẢN ĐỒ TỔNG MINDMAP SVG SỬ ↔ ĐỊA -->
     <section class="lsdl-atlas-stage">
-      <div class="px-5 sm:px-6 py-4 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+      <div class="px-5 py-3.5 border-b border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
         <h2 class="text-lg font-extrabold tracking-[-0.02em]">Bản đồ tổng Sử và Địa: Hai hòn đảo nối nhau</h2>
-        <p class="text-sm khtn-muted khtn-nums">12 chương · 51 bài học · Bấm thẳng vào từng nhánh để mở bài</p>
+        <p class="text-sm khtn-muted khtn-nums">12 chương · 51 bài học · Bấm vào từng nhánh để mở ngay</p>
       </div>
 
-      <!-- MINDMAP DESKTOP (NGANG) -->
-      <div class="hidden md:flex justify-center p-5 sm:p-6 khtn-mindmap-stage overflow-x-auto">
-        <svg viewBox="0 0 920 330" class="w-full max-w-[900px] h-auto select-none" role="img" aria-label="Sơ đồ tư duy kết nối phân môn Lịch sử và Địa lí lớp 6">
-          <!-- Subtle compass crosshairs -->
-          <line x1="460" y1="12" x2="460" y2="318" stroke="var(--mm-border)" stroke-width="1" stroke-dasharray="3 5" opacity="0.8" />
-          <line x1="20" y1="165" x2="900" y2="165" stroke="var(--mm-border)" stroke-width="1" stroke-dasharray="3 5" opacity="0.8" />
+      <!-- MINDMAP DESKTOP -->
+      <div class="hidden md:flex justify-center p-4 sm:p-5 khtn-mindmap-stage overflow-x-auto">
+        <svg viewBox="0 0 920 310" class="w-full max-w-[900px] h-auto select-none" role="img" aria-label="Sơ đồ tư duy kết nối phân môn Lịch sử và Địa lí lớp 6">
+          <line x1="460" y1="10" x2="460" y2="300" stroke="var(--mm-border)" stroke-width="1" stroke-dasharray="3 5" opacity="0.8" />
+          <line x1="20" y1="155" x2="900" y2="155" stroke="var(--mm-border)" stroke-width="1" stroke-dasharray="3 5" opacity="0.8" />
 
-          <!-- Bridge connecting History & Geography -->
-          <path d="M 335 165 C 400 122, 520 122, 585 165" fill="none" stroke="var(--sub-lich-su)" stroke-width="2" stroke-dasharray="5 4" opacity="0.75" />
-          <path d="M 335 165 C 400 208, 520 208, 585 165" fill="none" stroke="var(--sub-dia-li)" stroke-width="2" stroke-dasharray="5 4" opacity="0.75" />
-          <rect x="366" y="136" width="188" height="58" rx="14" class="mindmap-box" stroke-width="1.8" />
-          <text x="460" y="160" text-anchor="middle" font-size="13" font-weight="800" class="mm-bridge-text">🌉 Cầu nối cốt lõi</text>
-          <text x="460" y="179" text-anchor="middle" font-size="12" font-weight="600" class="mindmap-sub">Địa lí tạo nên Lịch sử</text>
+          <path d="M 335 155 C 400 112, 520 112, 585 155" fill="none" stroke="var(--sub-lich-su)" stroke-width="2" stroke-dasharray="5 4" opacity="0.75" />
+          <path d="M 335 155 C 400 198, 520 198, 585 155" fill="none" stroke="var(--sub-dia-li)" stroke-width="2" stroke-dasharray="5 4" opacity="0.75" />
+          <rect x="366" y="126" width="188" height="58" rx="14" class="mindmap-box" stroke-width="1.8" />
+          <text x="460" y="150" text-anchor="middle" font-size="13" font-weight="800" class="mm-bridge-text">🌉 Cầu nối cốt lõi</text>
+          <text x="460" y="169" text-anchor="middle" font-size="12" font-weight="600" class="mindmap-sub">Địa lí tạo nên Lịch sử</text>
 
           <!-- LEFT ISLAND: LỊCH SỬ -->
-          <path d="M 195 145 C 175 145, 175 57, 158 57" fill="none" stroke="var(--sub-lich-su)" stroke-width="1.8" opacity="0.65" />
-          <path d="M 195 165 L 158 165" fill="none" stroke="var(--sub-lich-su)" stroke-width="1.8" opacity="0.65" />
-          <path d="M 195 185 C 175 185, 175 271, 158 271" fill="none" stroke="var(--sub-lich-su)" stroke-width="1.8" opacity="0.65" />
-          <circle cx="158" cy="57" r="3.5" fill="var(--sub-lich-su)" />
-          <circle cx="158" cy="165" r="3.5" fill="var(--sub-lich-su)" />
-          <circle cx="158" cy="271" r="3.5" fill="var(--sub-lich-su)" />
+          <path d="M 195 135 C 175 135, 175 50, 158 50" fill="none" stroke="var(--sub-lich-su)" stroke-width="1.8" opacity="0.65" />
+          <path d="M 195 155 L 158 155" fill="none" stroke="var(--sub-lich-su)" stroke-width="1.8" opacity="0.65" />
+          <path d="M 195 175 C 175 175, 175 260, 158 260" fill="none" stroke="var(--sub-lich-su)" stroke-width="1.8" opacity="0.65" />
+          <circle cx="158" cy="50" r="3.5" fill="var(--sub-lich-su)" />
+          <circle cx="158" cy="155" r="3.5" fill="var(--sub-lich-su)" />
+          <circle cx="158" cy="260" r="3.5" fill="var(--sub-lich-su)" />
 
           <a href="ban-do-lich-su-lop-6.html" class="mm-node-group mindmap-node-su">
-            <rect x="195" y="125" width="142" height="80" rx="16" class="mm-su-rect" stroke-width="2.2" />
-            <text x="266" y="158" text-anchor="middle" font-size="15" font-weight="800" class="mm-su-title">🏺 Lịch sử 6</text>
-            <text x="266" y="179" text-anchor="middle" font-size="12" font-weight="600" class="mm-su-sub">5 chương · 20 bài</text>
+            <rect x="195" y="115" width="142" height="80" rx="16" class="mm-su-rect" stroke-width="2.2" />
+            <text x="266" y="148" text-anchor="middle" font-size="15" font-weight="800" class="mm-su-title">🏺 Lịch sử 6</text>
+            <text x="266" y="169" text-anchor="middle" font-size="12" font-weight="600" class="mm-su-sub">5 chương · 20 bài</text>
           </a>
 
-          <a href="ban-do-lich-su-lop-6.html#tong-quan" class="mm-node-group mindmap-node-su">
-            <rect x="10" y="28" width="148" height="58" rx="12" class="mindmap-box" stroke-width="1.5" />
-            <text x="84" y="53" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">12 mốc vàng &amp; năm</text>
-            <text x="84" y="71" text-anchor="middle" font-size="11.5" class="mindmap-sub">Trục thời gian + TCN/CN</text>
+          <a href="su-chuong-01-hoc-lich-su.html" class="mm-node-group mindmap-node-su">
+            <rect x="10" y="21" width="148" height="58" rx="12" class="mindmap-box" stroke-width="1.5" />
+            <text x="84" y="46" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">Ch.1–2 · Nguồn gốc</text>
+            <text x="84" y="64" text-anchor="middle" font-size="11.5" class="mindmap-sub">Tư liệu · TCN/CN · Nguyên thuỷ</text>
           </a>
-          <a href="ban-do-lich-su-lop-6.html#quy-luat" class="mm-node-group mindmap-node-su">
-            <rect x="10" y="136" width="148" height="58" rx="12" class="mindmap-box" stroke-width="1.5" />
-            <text x="84" y="161" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">6 quy luật nhân quả</text>
-            <text x="84" y="179" text-anchor="middle" font-size="11.5" class="mindmap-sub">4 ma trận so sánh cổ đại</text>
+          <a href="su-chuong-03-xa-hoi-co-dai.html" class="mm-node-group mindmap-node-su">
+            <rect x="10" y="126" width="148" height="58" rx="12" class="mindmap-box" stroke-width="1.5" />
+            <text x="84" y="151" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">Ch.3–4 · Cổ đại &amp; ĐNA</text>
+            <text x="84" y="169" text-anchor="middle" font-size="11.5" class="mindmap-sub">4 văn minh · Giao lưu biển</text>
           </a>
-          <a href="ban-do-lich-su-lop-6.html#quiz" class="mm-node-group mindmap-node-su">
-            <rect x="10" y="242" width="148" height="58" rx="12" class="mindmap-box" stroke-width="1.5" />
-            <text x="84" y="267" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">Top 10 bẫy &amp; Quiz</text>
-            <text x="84" y="285" text-anchor="middle" font-size="11.5" class="mindmap-sub">Đấu trường 15 câu 10đ</text>
+          <a href="su-chuong-05-viet-nam-den-938.html" class="mm-node-group mindmap-node-su">
+            <rect x="10" y="231" width="148" height="58" rx="12" class="mindmap-box" stroke-width="1.5" />
+            <text x="84" y="256" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">Ch.5 · Việt Nam 938</text>
+            <text x="84" y="274" text-anchor="middle" font-size="11.5" class="mindmap-sub">Văn Lang · Bạch Đằng · Chăm-pa</text>
           </a>
 
           <!-- RIGHT ISLAND: ĐỊA LÍ -->
-          <path d="M 725 140 C 742 140, 742 45, 758 45" fill="none" stroke="var(--sub-dia-li)" stroke-width="1.8" opacity="0.65" />
-          <path d="M 725 156 C 742 156, 742 123, 758 123" fill="none" stroke="var(--sub-dia-li)" stroke-width="1.8" opacity="0.65" />
-          <path d="M 725 174 C 742 174, 742 201, 758 201" fill="none" stroke="var(--sub-dia-li)" stroke-width="1.8" opacity="0.65" />
-          <path d="M 725 190 C 742 190, 742 279, 758 279" fill="none" stroke="var(--sub-dia-li)" stroke-width="1.8" opacity="0.65" />
-          <circle cx="758" cy="45" r="3.5" fill="var(--sub-dia-li)" />
-          <circle cx="758" cy="123" r="3.5" fill="var(--sub-dia-li)" />
-          <circle cx="758" cy="201" r="3.5" fill="var(--sub-dia-li)" />
-          <circle cx="758" cy="279" r="3.5" fill="var(--sub-dia-li)" />
+          <path d="M 725 130 C 742 130, 742 42, 758 42" fill="none" stroke="var(--sub-dia-li)" stroke-width="1.8" opacity="0.65" />
+          <path d="M 725 146 C 742 146, 742 117, 758 117" fill="none" stroke="var(--sub-dia-li)" stroke-width="1.8" opacity="0.65" />
+          <path d="M 725 164 C 742 164, 742 192, 758 192" fill="none" stroke="var(--sub-dia-li)" stroke-width="1.8" opacity="0.65" />
+          <path d="M 725 180 C 742 180, 742 267, 758 267" fill="none" stroke="var(--sub-dia-li)" stroke-width="1.8" opacity="0.65" />
+          <circle cx="758" cy="42" r="3.5" fill="var(--sub-dia-li)" />
+          <circle cx="758" cy="117" r="3.5" fill="var(--sub-dia-li)" />
+          <circle cx="758" cy="192" r="3.5" fill="var(--sub-dia-li)" />
+          <circle cx="758" cy="267" r="3.5" fill="var(--sub-dia-li)" />
 
           <a href="ban-do-dia-li-lop-6.html" class="mm-node-group">
-            <rect x="583" y="125" width="142" height="80" rx="16" class="mm-dia-rect" stroke-width="2.2" />
-            <text x="654" y="158" text-anchor="middle" font-size="15" font-weight="800" class="mm-dia-title">🌍 Địa lí 6</text>
-            <text x="654" y="179" text-anchor="middle" font-size="12" font-weight="600" class="mm-dia-sub">7 chương · 31 bài</text>
+            <rect x="583" y="115" width="142" height="80" rx="16" class="mm-dia-rect" stroke-width="2.2" />
+            <text x="654" y="148" text-anchor="middle" font-size="15" font-weight="800" class="mm-dia-title">🌍 Địa lí 6</text>
+            <text x="654" y="169" text-anchor="middle" font-size="12" font-weight="600" class="mm-dia-sub">7 chương · 31 bài</text>
           </a>
 
           <a href="on-tap-chuong-1-ban-do.html" class="mm-node-group">
-            <rect x="758" y="18" width="152" height="54" rx="12" class="mindmap-box" stroke-width="1.5" />
-            <text x="834" y="42" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">Ch.1: Bản đồ &amp; tỉ lệ</text>
-            <text x="834" y="59" text-anchor="middle" font-size="11.5" class="mindmap-sub">Ôn tập Bài 1 → Bài 5</text>
+            <rect x="758" y="15" width="152" height="54" rx="12" class="mindmap-box" stroke-width="1.5" />
+            <text x="834" y="39" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">Ch.1–2 · Bản đồ &amp; Vũ trụ</text>
+            <text x="834" y="56" text-anchor="middle" font-size="11.5" class="mindmap-sub">Tỉ lệ · Tự quay · 4 mùa</text>
           </a>
           <a href="giai-ma-kinh-vi-do-mui-gio-3d.html" class="mm-node-group">
-            <rect x="758" y="96" width="152" height="54" rx="12" class="mm-dia-rect" stroke-width="1.8" />
-            <text x="834" y="120" text-anchor="middle" font-size="12.5" font-weight="800" class="mm-dia-title">🌐 Quả cầu 3D &amp; GMT</text>
-            <text x="834" y="137" text-anchor="middle" font-size="11.5" class="mm-dia-sub">24 múi giờ + 17 câu Quiz</text>
+            <rect x="758" y="90" width="152" height="54" rx="12" class="mm-dia-rect" stroke-width="1.8" />
+            <text x="834" y="114" text-anchor="middle" font-size="12.5" font-weight="800" class="mm-dia-title">🌐 Quả cầu 3D &amp; GMT</text>
+            <text x="834" y="131" text-anchor="middle" font-size="11.5" class="mm-dia-sub">24 múi giờ + 17 câu Quiz</text>
           </a>
-          <a href="on-tap-chuong-2-trai-dat-vu-tru.html" class="mm-node-group">
-            <rect x="758" y="174" width="152" height="54" rx="12" class="mindmap-box" stroke-width="1.5" />
-            <text x="834" y="198" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">Ch.2: Trái Đất &amp; vũ trụ</text>
-            <text x="834" y="215" text-anchor="middle" font-size="11.5" class="mindmap-sub">Tự quay + quanh Mặt Trời</text>
+          <a href="dia-chuong-03-cau-tao-dia-hinh.html" class="mm-node-group">
+            <rect x="758" y="165" width="152" height="54" rx="12" class="mindmap-box" stroke-width="1.5" />
+            <text x="834" y="189" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">Ch.3–5 · Địa hình–Khí–Nước</text>
+            <text x="834" y="206" text-anchor="middle" font-size="11.5" class="mindmap-sub">Kiến tạo · Gió · Thuỷ triều</text>
           </a>
-          <a href="giai-ma-bon-mua-gan-xa-mat-troi.html" class="mm-node-group">
-            <rect x="758" y="252" width="152" height="54" rx="12" class="mindmap-box" stroke-width="1.5" />
-            <text x="834" y="276" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">Chí tuyến &amp; 4 mùa</text>
-            <text x="834" y="293" text-anchor="middle" font-size="11.5" class="mindmap-sub">23°27′ · 66°33′ · gần/xa</text>
+          <a href="dia-chuong-06-dat-sinh-vat.html" class="mm-node-group">
+            <rect x="758" y="240" width="152" height="54" rx="12" class="mindmap-box" stroke-width="1.5" />
+            <text x="834" y="264" text-anchor="middle" font-size="12.5" font-weight="700" class="mindmap-text">Ch.6–7 · Đất &amp; Con người</text>
+            <text x="834" y="281" text-anchor="middle" font-size="11.5" class="mindmap-sub">3 đới · Dân số · Bền vững</text>
           </a>
         </svg>
       </div>
 
-      <!-- MINDMAP MOBILE (DỌC) -->
+      <!-- MINDMAP MOBILE -->
       <div class="md:hidden flex justify-center p-4 khtn-mindmap-stage">
-        <svg viewBox="0 0 340 430" class="w-full max-w-[340px] h-auto select-none" role="img" aria-label="Sơ đồ tư duy dọc Lịch sử và Địa lí lớp 6">
-          <line x1="170" y1="68" x2="170" y2="365" stroke="var(--mm-border)" stroke-width="2" stroke-dasharray="5 4" />
+        <svg viewBox="0 0 340 410" class="w-full max-w-[340px] h-auto select-none" role="img" aria-label="Sơ đồ tư duy dọc Lịch sử và Địa lí lớp 6">
+          <line x1="170" y1="68" x2="170" y2="355" stroke="var(--mm-border)" stroke-width="2" stroke-dasharray="5 4" />
           <a href="ban-do-lich-su-lop-6.html" class="mm-node-group mindmap-node-su">
-            <rect x="20" y="14" width="300" height="56" rx="14" class="mm-su-rect" stroke-width="2.2" />
-            <text x="170" y="39" text-anchor="middle" font-size="15" font-weight="800" class="mm-su-title">🏺 Lịch sử 6 · 5 chương (20 bài)</text>
-            <text x="170" y="57" text-anchor="middle" font-size="12" class="mm-su-sub">Mốc vàng · 6 quy luật · ma trận · Quiz 15 câu</text>
+            <rect x="20" y="12" width="300" height="56" rx="14" class="mm-su-rect" stroke-width="2.2" />
+            <text x="170" y="37" text-anchor="middle" font-size="15" font-weight="800" class="mm-su-title">🏺 Lịch sử 6 · 5 chương (20 bài)</text>
+            <text x="170" y="55" text-anchor="middle" font-size="12" class="mm-su-sub">Bản đồ tổng · 5 Chương Ôn 5p · Quiz 15 câu</text>
           </a>
-
-          <rect x="65" y="96" width="210" height="44" rx="12" class="mindmap-box" stroke-width="1.8" />
-          <text x="170" y="123" text-anchor="middle" font-size="12.5" font-weight="700" class="mm-bridge-text">🌉 Địa lí tạo nên Lịch sử</text>
-
+          <rect x="65" y="90" width="210" height="42" rx="12" class="mindmap-box" stroke-width="1.8" />
+          <text x="170" y="116" text-anchor="middle" font-size="12.5" font-weight="700" class="mm-bridge-text">🌉 Địa lí tạo nên Lịch sử</text>
           <a href="ban-do-dia-li-lop-6.html" class="mm-node-group">
-            <rect x="20" y="166" width="300" height="56" rx="14" class="mm-dia-rect" stroke-width="2.2" />
-            <text x="170" y="191" text-anchor="middle" font-size="15" font-weight="800" class="mm-dia-title">🌍 Địa lí 6 · 7 chương (31 bài)</text>
-            <text x="170" y="209" text-anchor="middle" font-size="12" class="mm-dia-sub">Sơ đồ 7 chương · góc nghiêng trục · 31 bài</text>
+            <rect x="20" y="156" width="300" height="56" rx="14" class="mm-dia-rect" stroke-width="2.2" />
+            <text x="170" y="181" text-anchor="middle" font-size="15" font-weight="800" class="mm-dia-title">🌍 Địa lí 6 · 7 chương (31 bài)</text>
+            <text x="170" y="199" text-anchor="middle" font-size="12" class="mm-dia-sub">Sơ đồ 7 chương · 3 Phòng Lab 3D/SVG</text>
           </a>
-
-          <a href="on-tap-chuong-1-ban-do.html" class="mm-node-group">
-            <rect x="14" y="246" width="148" height="72" rx="12" class="mindmap-box" stroke-width="1.5" />
-            <text x="88" y="276" text-anchor="middle" font-size="13" font-weight="700" class="mindmap-text">🗺️ Chương 1</text>
-            <text x="88" y="297" text-anchor="middle" font-size="11.5" class="mindmap-sub">Bản đồ &amp; tỉ lệ</text>
+          <a href="su-chuong-03-xa-hoi-co-dai.html" class="mm-node-group mindmap-node-su">
+            <rect x="14" y="234" width="148" height="68" rx="12" class="mindmap-box" stroke-width="1.5" />
+            <text x="88" y="263" text-anchor="middle" font-size="13" font-weight="700" class="mindmap-text">🏺 Sử Ch.1–Ch.5</text>
+            <text x="88" y="283" text-anchor="middle" font-size="11.5" class="mindmap-sub">20 bài Ôn nhanh 5p</text>
           </a>
           <a href="giai-ma-kinh-vi-do-mui-gio-3d.html" class="mm-node-group">
-            <rect x="178" y="246" width="148" height="72" rx="12" class="mm-dia-rect" stroke-width="1.8" />
-            <text x="252" y="276" text-anchor="middle" font-size="13" font-weight="800" class="mm-dia-title">🌐 Quả cầu 3D</text>
-            <text x="252" y="297" text-anchor="middle" font-size="11.5" class="mm-dia-sub">Kinh vĩ độ &amp; GMT</text>
+            <rect x="178" y="234" width="148" height="68" rx="12" class="mm-dia-rect" stroke-width="1.8" />
+            <text x="252" y="263" text-anchor="middle" font-size="13" font-weight="800" class="mm-dia-title">🌐 Quả cầu 3D</text>
+            <text x="252" y="283" text-anchor="middle" font-size="11.5" class="mm-dia-sub">Kinh vĩ độ &amp; GMT</text>
           </a>
-          <a href="on-tap-chuong-2-trai-dat-vu-tru.html" class="mm-node-group">
-            <rect x="14" y="338" width="148" height="72" rx="12" class="mindmap-box" stroke-width="1.5" />
-            <text x="88" y="368" text-anchor="middle" font-size="13" font-weight="700" class="mindmap-text">🪐 Chương 2</text>
-            <text x="88" y="389" text-anchor="middle" font-size="11.5" class="mindmap-sub">Trái Đất &amp; vũ trụ</text>
+          <a href="dia-chuong-03-cau-tao-dia-hinh.html" class="mm-node-group">
+            <rect x="14" y="322" width="148" height="68" rx="12" class="mindmap-box" stroke-width="1.5" />
+            <text x="88" y="351" text-anchor="middle" font-size="13" font-weight="700" class="mindmap-text">⛰️ Địa Ch.3–Ch.5</text>
+            <text x="88" y="371" text-anchor="middle" font-size="11.5" class="mindmap-sub">Địa hình · Khí · Nước</text>
           </a>
-          <a href="giai-ma-bon-mua-gan-xa-mat-troi.html" class="mm-node-group">
-            <rect x="178" y="338" width="148" height="72" rx="12" class="mindmap-box" stroke-width="1.5" />
-            <text x="252" y="368" text-anchor="middle" font-size="13" font-weight="700" class="mindmap-text">☀️ 4 mùa &amp; trục</text>
-            <text x="252" y="389" text-anchor="middle" font-size="11.5" class="mindmap-sub">Chí tuyến &amp; vòng cực</text>
+          <a href="dia-chuong-06-dat-sinh-vat.html" class="mm-node-group">
+            <rect x="178" y="322" width="148" height="68" rx="12" class="mindmap-box" stroke-width="1.5" />
+            <text x="252" y="351" text-anchor="middle" font-size="13" font-weight="700" class="mindmap-text">🌳 Địa Ch.6–Ch.7</text>
+            <text x="252" y="371" text-anchor="middle" font-size="11.5" class="mindmap-sub">Đất · Sinh vật · Dân số</text>
           </a>
         </svg>
       </div>
     </section>
 
-    <!-- 2 BẢN ĐỒ TỔNG QUAN CHÍNH (Mở trực tiếp bằng H3 rõ lực, không eyebrow ALL CAPS) -->
+    <!-- LƯỚI ĐỦ 12 CHƯƠNG: 5 CHƯƠNG LỊCH SỬ + 7 CHƯƠNG ĐỊA LÍ -->
     <section class="space-y-4">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 class="text-lg font-extrabold tracking-[-0.02em]">Hai bản đồ tổng quan nên mở đầu tiên</h2>
-        <p class="text-sm khtn-muted">Bao quát toàn bộ chương trình cả năm học</p>
+        <h2 class="text-lg font-extrabold tracking-[-0.02em]" style="color: var(--sub-lich-su);">🏺 Phần Lịch sử · 5 Chương (20 bài Ôn nhanh 5 phút)</h2>
+        <a href="ban-do-lich-su-lop-6.html" class="text-sm font-bold hover:underline" style="color: var(--sub-lich-su);">Mở Bản đồ tổng &amp; Quiz 15 câu <span class="lsdl-arrow">→</span></a>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <a href="ban-do-lich-su-lop-6.html" class="lsdl-pillar lsdl-pillar-su">
-          <div class="space-y-2.5">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-lg font-extrabold leading-snug">🏺 Bản đồ Lịch sử 6 &amp; bí kíp 10 điểm</h3>
-              <span id="badge-lichsu" class="text-sm font-bold text-[var(--sub-lich-su)] shrink-0 khtn-nums"></span>
-            </div>
-            <p class="text-base khtn-muted leading-[1.65]">
-              12 mốc vàng tương tác, máy tính năm TCN/CN, 6 quy luật nhân quả, 4 ma trận so sánh che tự ôn và 15 câu Quiz phản xạ.
-            </p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <a href="su-chuong-01-hoc-lich-su.html" class="toan-ch-tile" style="--tile-accent: var(--sub-lich-su);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.1 · Vì sao học lịch sử?</h3>
+            <span id="badge-su-ch01" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-lich-su);"></span>
           </div>
-          <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-sm">
-            <span class="khtn-muted font-medium">5 chương · 20 bài học</span>
-            <span class="font-bold text-[var(--sub-lich-su)]">Mở Bản đồ Lịch sử <span class="lsdl-arrow">→</span></span>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 1–3 · Lab Trục TCN/CN</span>
+            <span class="font-bold" style="color: var(--sub-lich-su);">Vào học <span class="lsdl-arrow">→</span></span>
           </div>
         </a>
-
-        <a href="ban-do-dia-li-lop-6.html" class="lsdl-pillar lsdl-pillar-dia">
-          <div class="space-y-2.5">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-lg font-extrabold leading-snug">🌍 Bản đồ Địa lí 6 &amp; sổ tay tự học</h3>
-              <span id="badge-diali" class="text-sm font-bold text-[var(--sub-dia-li)] shrink-0 khtn-nums"></span>
-            </div>
-            <p class="text-base khtn-muted leading-[1.65]">
-              Sơ đồ liên kết 7 chương bằng vector sắc nét, mô phỏng góc nghiêng trục Trái Đất, 3 điểm dễ nhầm và bảng lọc 31 bài có giọng đọc TTS.
-            </p>
+        <a href="su-chuong-02-xa-hoi-nguyen-thuy.html" class="toan-ch-tile" style="--tile-accent: var(--sub-lich-su);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.2 · Xã hội nguyên thuỷ</h3>
+            <span id="badge-su-ch02" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-lich-su);"></span>
           </div>
-          <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-sm">
-            <span class="khtn-muted font-medium">7 chương · 31 bài học</span>
-            <span class="font-bold text-[var(--sub-dia-li)]">Mở Bản đồ Địa lí <span class="lsdl-arrow">→</span></span>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 4–6 · Lab Tiến hoá</span>
+            <span class="font-bold" style="color: var(--sub-lich-su);">Vào học <span class="lsdl-arrow">→</span></span>
+          </div>
+        </a>
+        <a href="su-chuong-03-xa-hoi-co-dai.html" class="toan-ch-tile" style="--tile-accent: var(--sub-lich-su);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.3 · Xã hội cổ đại</h3>
+            <span id="badge-su-ch03" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-lich-su);"></span>
+          </div>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 7–10 · Lab 5 Văn minh</span>
+            <span class="font-bold" style="color: var(--sub-lich-su);">Vào học <span class="lsdl-arrow">→</span></span>
+          </div>
+        </a>
+        <a href="su-chuong-04-dong-nam-a.html" class="toan-ch-tile" style="--tile-accent: var(--sub-lich-su);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.4 · Đông Nam Á (đến TK X)</h3>
+            <span id="badge-su-ch04" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-lich-su);"></span>
+          </div>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 11–13 · Lab Hải trình</span>
+            <span class="font-bold" style="color: var(--sub-lich-su);">Vào học <span class="lsdl-arrow">→</span></span>
+          </div>
+        </a>
+        <a href="su-chuong-05-viet-nam-den-938.html" class="toan-ch-tile" style="--tile-accent: var(--sub-lich-su);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.5 · Việt Nam đến năm 938</h3>
+            <span id="badge-su-ch05" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-lich-su);"></span>
+          </div>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 14–20 · Lab Bạch Đằng</span>
+            <span class="font-bold" style="color: var(--sub-lich-su);">Vào học <span class="lsdl-arrow">→</span></span>
+          </div>
+        </a>
+        <a href="ban-do-lich-su-lop-6.html" class="toan-ch-tile" style="--tile-accent: var(--sub-lich-su); background-color: var(--sub-lich-su-soft);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">🗺️ Bản đồ tổng &amp; Quiz 15 câu</h3>
+            <span id="badge-lichsu" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-lich-su);"></span>
+          </div>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>12 mốc vàng · 6 quy luật · Top 10 bẫy</span>
+            <span class="font-bold" style="color: var(--sub-lich-su);">Tổng ôn <span class="lsdl-arrow">→</span></span>
           </div>
         </a>
       </div>
     </section>
 
-    <!-- PHÒNG THÍ NGHIỆM 3D NỔI BẬT + DANH MỤC ÔN TẬP 2x2 ĐƯỜNG MẢNH 1PX (Cân đối tuyệt đối, không lẻ ô) -->
     <section class="space-y-4">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 class="text-lg font-extrabold tracking-[-0.02em]">Phòng thí nghiệm 3D &amp; chuyên đề Địa lí 6</h2>
-        <p class="text-sm khtn-muted">Tương tác trực tiếp để giải mã những phần dễ nhầm nhất</p>
+        <h2 class="text-lg font-extrabold tracking-[-0.02em]" style="color: var(--sub-dia-li);">🌍 Phần Địa lí · 7 Chương (31 bài Ôn nhanh 5 phút)</h2>
+        <a href="ban-do-dia-li-lop-6.html" class="text-sm font-bold hover:underline" style="color: var(--sub-dia-li);">Mở Bản đồ tổng 27 SVG &amp; 31 bài <span class="lsdl-arrow">→</span></a>
       </div>
-
-      <div class="lsdl-lab-sheet">
-        <!-- FEATURED STRIP: QUẢ ĐỊA CẦU 3D -->
-        <a href="giai-ma-kinh-vi-do-mui-gio-3d.html" class="lsdl-featured-row">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-lg font-extrabold leading-snug">🌐 Quả Địa Cầu 3D: Kinh vĩ độ, 24 múi giờ &amp; Google Maps</h3>
-              <span id="badge-3d" class="text-sm font-bold text-[var(--sub-dia-li)] shrink-0 khtn-nums"></span>
-            </div>
-            <p class="text-base khtn-muted leading-[1.65] max-w-[60ch]">
-              Xoay 2 quả địa cầu 3D mượt mắt để nhìn rõ Xích đạo, Chí tuyến, 17 thành phố giờ thật và chinh phục 17 câu kiểm tra phản xạ.
-            </p>
-            <div class="pt-1 flex flex-wrap items-center gap-4 text-sm">
-              <span class="font-bold text-[var(--sub-dia-li)]">Mở Quả Địa Cầu 3D <span class="lsdl-arrow">→</span></span>
-              <span class="khtn-muted font-medium">Chương 1 &amp; Bài 7 · Tự thu gọn Sidebar khi học</span>
-            </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <a href="on-tap-chuong-1-ban-do.html" class="toan-ch-tile" style="--tile-accent: var(--sub-dia-li);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.1 · Bản đồ &amp; Tọa độ</h3>
+            <span id="badge-c1" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-dia-li);"></span>
           </div>
-          <!-- Bespoke minimalist meridian globe SVG mark -->
-          <div class="hidden md:flex justify-end pr-2" aria-hidden="true">
-            <svg width="168" height="128" viewBox="0 0 168 128" fill="none">
-              <circle cx="84" cy="64" r="50" stroke="var(--sub-dia-li)" stroke-width="1.8" fill="var(--surface)" />
-              <ellipse cx="84" cy="64" rx="22" ry="50" stroke="var(--sub-dia-li)" stroke-width="1.2" opacity="0.55" />
-              <ellipse cx="84" cy="64" rx="38" ry="50" stroke="var(--sub-dia-li)" stroke-width="1" opacity="0.3" />
-              <line x1="84" y1="14" x2="84" y2="114" stroke="var(--sub-lich-su)" stroke-width="1.8" />
-              <ellipse cx="84" cy="64" rx="50" ry="15" stroke="var(--sub-dia-li)" stroke-width="1.8" />
-              <ellipse cx="84" cy="40" rx="44" ry="10" stroke="var(--sub-dia-li)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
-              <ellipse cx="84" cy="88" rx="44" ry="10" stroke="var(--sub-dia-li)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
-              <circle cx="115" cy="52" r="4.5" fill="var(--sub-lich-su)" />
-              <circle cx="58" cy="44" r="3.5" fill="var(--sub-dia-li)" />
-            </svg>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 1–5 · 10 câu Quiz</span>
+            <span class="font-bold" style="color: var(--sub-dia-li);">Ôn tập <span class="lsdl-arrow">→</span></span>
           </div>
         </a>
+        <a href="on-tap-chuong-2-trai-dat-vu-tru.html" class="toan-ch-tile" style="--tile-accent: var(--sub-dia-li);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.2 · Trái Đất &amp; Vũ trụ</h3>
+            <span id="badge-c2" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-dia-li);"></span>
+          </div>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 6–9 · 10 câu Quiz</span>
+            <span class="font-bold" style="color: var(--sub-dia-li);">Ôn tập <span class="lsdl-arrow">→</span></span>
+          </div>
+        </a>
+        <a href="dia-chuong-03-cau-tao-dia-hinh.html" class="toan-ch-tile" style="--tile-accent: var(--sub-dia-li);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.3 · Cấu tạo &amp; Địa hình</h3>
+            <span id="badge-dia-ch03" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-dia-li);"></span>
+          </div>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 10–14 · Lab Kiến tạo</span>
+            <span class="font-bold" style="color: var(--sub-dia-li);">Vào học <span class="lsdl-arrow">→</span></span>
+          </div>
+        </a>
+        <a href="dia-chuong-04-khi-hau.html" class="toan-ch-tile" style="--tile-accent: var(--sub-dia-li);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.4 · Khí hậu &amp; BĐKH</h3>
+            <span id="badge-dia-ch04" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-dia-li);"></span>
+          </div>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 15–18 · Lab Biểu đồ</span>
+            <span class="font-bold" style="color: var(--sub-dia-li);">Vào học <span class="lsdl-arrow">→</span></span>
+          </div>
+        </a>
+        <a href="dia-chuong-05-nuoc-trai-dat.html" class="toan-ch-tile" style="--tile-accent: var(--sub-dia-li);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.5 · Nước trên Trái Đất</h3>
+            <span id="badge-dia-ch05" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-dia-li);"></span>
+          </div>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 19–21 · Lab Thuỷ triều</span>
+            <span class="font-bold" style="color: var(--sub-dia-li);">Vào học <span class="lsdl-arrow">→</span></span>
+          </div>
+        </a>
+        <a href="dia-chuong-06-dat-sinh-vat.html" class="toan-ch-tile" style="--tile-accent: var(--sub-dia-li);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.6 · Đất &amp; Sinh vật</h3>
+            <span id="badge-dia-ch06" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-dia-li);"></span>
+          </div>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 22–26 · Lab 3 Đới</span>
+            <span class="font-bold" style="color: var(--sub-dia-li);">Vào học <span class="lsdl-arrow">→</span></span>
+          </div>
+        </a>
+        <a href="dia-chuong-07-con-nguoi-thien-nhien.html" class="toan-ch-tile" style="--tile-accent: var(--sub-dia-li);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">Ch.7 · Con người &amp; TN</h3>
+            <span id="badge-dia-ch07" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-dia-li);"></span>
+          </div>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài 27–30 · Lab Bền vững</span>
+            <span class="font-bold" style="color: var(--sub-dia-li);">Vào học <span class="lsdl-arrow">→</span></span>
+          </div>
+        </a>
+        <a href="ban-do-dia-li-lop-6.html" class="toan-ch-tile" style="--tile-accent: var(--sub-dia-li); background-color: var(--sub-dia-li-soft);">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-extrabold leading-snug">🗺️ Bản đồ 7 Chương &amp; 27 SVG</h3>
+            <span id="badge-diali" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-dia-li);"></span>
+          </div>
+          <div class="flex items-center justify-between text-sm khtn-muted">
+            <span>Bài mở đầu · Trục 23°27′ · 31 bài</span>
+            <span class="font-bold" style="color: var(--sub-dia-li);">Tổng ôn <span class="lsdl-arrow">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
 
-        <!-- BALANCED 2x2 HAIRLINE DIRECTORY -->
-        <div class="lsdl-dir-grid">
-          <a href="on-tap-chuong-1-ban-do.html" class="lsdl-dir-item">
-            <div class="space-y-1.5">
+    <!-- 3 PHÒNG THÍ NGHIỆM 3D / SVG ĐỈNH CAO -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-lg font-extrabold tracking-[-0.02em]">🔬 3 Phòng Thí Nghiệm 3D &amp; Trực Quan Địa lí 6</h2>
+        <p class="text-sm khtn-muted">Giải mã phần khó nhất bằng mô phỏng 3D và quả cầu xoay thật</p>
+      </div>
+      <div class="lsdl-lab-sheet">
+        <div class="lsdl-lab-row">
+          <a href="giai-ma-kinh-vi-do-mui-gio-3d.html" class="lsdl-lab-item" style="background-color: var(--sub-dia-li-soft);">
+            <div class="space-y-1">
               <div class="flex items-start justify-between gap-2">
-                <h3 class="text-lg font-extrabold leading-snug">🧭 Ôn tập Chương 1: Bản đồ &amp; tỉ lệ</h3>
-                <span id="badge-c1" class="text-sm font-bold text-[var(--sub-dia-li)] shrink-0 khtn-nums"></span>
+                <h3 class="text-base font-extrabold leading-snug">🌐 Quả Địa Cầu 3D &amp; 24 Múi giờ</h3>
+                <span id="badge-3d" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-dia-li);"></span>
               </div>
-              <p class="text-base khtn-muted leading-[1.65]">
-                Kinh vĩ tuyến, tọa độ địa lí, 8 hướng la bàn, máy tính tỉ lệ bản đồ và lược đồ trí nhớ.
-              </p>
+              <p class="text-base khtn-muted leading-[1.55]">2 quả cầu 3D xoay mượt, 17 thành phố giờ thật &amp; 17 câu Quiz.</p>
             </div>
-            <div class="flex items-center justify-between text-sm">
-              <span class="khtn-muted font-medium">Bài 1 → Bài 5 · 10 câu Quiz</span>
-              <span class="font-bold text-[var(--sub-dia-li)]">Vào ôn tập <span class="lsdl-arrow">→</span></span>
-            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-dia-li);">Mở Phòng Lab 3D <span class="lsdl-arrow">→</span></span>
           </a>
-
-          <a href="on-tap-chuong-2-trai-dat-vu-tru.html" class="lsdl-dir-item">
-            <div class="space-y-1.5">
+          <a href="giai-ma-chi-tuyen-vong-cuc.html" class="lsdl-lab-item">
+            <div class="space-y-1">
               <div class="flex items-start justify-between gap-2">
-                <h3 class="text-lg font-extrabold leading-snug">🪐 Ôn tập Chương 2: Trái Đất &amp; vũ trụ</h3>
-                <span id="badge-c2" class="text-sm font-bold text-[var(--sub-dia-li)] shrink-0 khtn-nums"></span>
+                <h3 class="text-base font-extrabold leading-snug">📐 Chí tuyến (23°27′) &amp; Vòng cực</h3>
+                <span id="badge-ct" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-dia-li);"></span>
               </div>
-              <p class="text-base khtn-muted leading-[1.65]">
-                Hệ Mặt Trời, chuyển động tự quay quanh trục, quanh Mặt Trời và xác định hướng ngoài thực tế.
-              </p>
+              <p class="text-base khtn-muted leading-[1.55]">Thí nghiệm đèn pin chiếu thẳng/xiên, ngày 24h &amp; 5 đới khí hậu.</p>
             </div>
-            <div class="flex items-center justify-between text-sm">
-              <span class="khtn-muted font-medium">Bài 6 → Bài 9 · 10 câu Quiz</span>
-              <span class="font-bold text-[var(--sub-dia-li)]">Vào ôn tập <span class="lsdl-arrow">→</span></span>
-            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-dia-li);">Khám phá <span class="lsdl-arrow">→</span></span>
           </a>
-
-          <a href="giai-ma-chi-tuyen-vong-cuc.html" class="lsdl-dir-item">
-            <div class="space-y-1.5">
+          <a href="giai-ma-bon-mua-gan-xa-mat-troi.html" class="lsdl-lab-item">
+            <div class="space-y-1">
               <div class="flex items-start justify-between gap-2">
-                <h3 class="text-lg font-extrabold leading-snug">📐 Giải mã Chí tuyến (23°27′) &amp; Vòng cực (66°33′)</h3>
-                <span id="badge-ct" class="text-sm font-bold text-[var(--sub-dia-li)] shrink-0 khtn-nums"></span>
+                <h3 class="text-base font-extrabold leading-snug">☀️ 4 Mùa &amp; Gần–Xa Mặt Trời</h3>
+                <span id="badge-4m" class="text-sm font-bold shrink-0 khtn-nums" style="color: var(--sub-dia-li);"></span>
               </div>
-              <p class="text-base khtn-muted leading-[1.65]">
-                Mô phỏng quả cầu quay 24 giờ, thí nghiệm đèn pin chiếu thẳng với chiếu xiên và 5 đới khí hậu.
-              </p>
+              <p class="text-base khtn-muted leading-[1.55]">Quỹ đạo 4 mùa, giải oan gần/xa Mặt Trời &amp; câu đố Việt Nam–Úc.</p>
             </div>
-            <div class="flex items-center justify-between text-sm">
-              <span class="khtn-muted font-medium">Chương 2 · Bài 6 đến Bài 8</span>
-              <span class="font-bold text-[var(--sub-dia-li)]">Khám phá <span class="lsdl-arrow">→</span></span>
-            </div>
-          </a>
-
-          <a href="giai-ma-bon-mua-gan-xa-mat-troi.html" class="lsdl-dir-item">
-            <div class="space-y-1.5">
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="text-lg font-extrabold leading-snug">☀️ Giải mã 4 mùa, gần/xa Mặt Trời &amp; ngày ngắn đêm dài</h3>
-                <span id="badge-4m" class="text-sm font-bold text-[var(--sub-dia-li)] shrink-0 khtn-nums"></span>
-              </div>
-              <p class="text-base khtn-muted leading-[1.65]">
-                Vì sao mùa đông Việt Nam Trái Đất lại ở gần Mặt Trời nhất mà vẫn lạnh, kèm quỹ đạo 4 mùa và câu đố Việt Nam với nước Úc.
-              </p>
-            </div>
-            <div class="flex items-center justify-between text-sm">
-              <span class="khtn-muted font-medium">Chương 2 · Bài 8</span>
-              <span class="font-bold text-[var(--sub-dia-li)]">Khám phá <span class="lsdl-arrow">→</span></span>
-            </div>
+            <span class="text-sm font-bold" style="color: var(--sub-dia-li);">Khám phá <span class="lsdl-arrow">→</span></span>
           </a>
         </div>
       </div>
@@ -561,7 +559,11 @@
     (function renderHomeProgress() {
       if (!window.SubjectProgress) return;
       var s = window.SubjectProgress.getSummary();
+      var allProg = window.SubjectProgress.getAll();
+      var tasks = allProg.hk1Tasks || {};
+      var visited = allProg.visitedNodes || {};
       var starsEl = document.getElementById('homeTotalStars');
+      var doneEl = document.getElementById('homeLessonDone');
       var lsEl = document.getElementById('homeLichSuBest');
       var d3El = document.getElementById('homeDia3dBest');
       var nextEl = document.getElementById('homeNextStep');
@@ -576,9 +578,24 @@
         resumeEl.classList.remove('hidden');
       }
 
+      /* Đếm số bài đã ôn trên tổng 51 bài */
+      var lessonDoneCount = 0;
+      var idxList = (window.SUBJECT_ATLAS_CONFIG && window.SUBJECT_ATLAS_CONFIG.lessonsIndex) || [];
+      var perCh = {};
+      idxList.forEach(function (ls) {
+        if (ls.chId) {
+          var ci = perCh[ls.chId] || 0;
+          perCh[ls.chId] = ci + 1;
+          if (tasks['lesson-' + ls.chId + '-' + ci]) lessonDoneCount++;
+        } else if (ls.trackKey && visited[ls.trackKey]) {
+          lessonDoneCount++;
+        }
+      });
+
       if (starsEl) starsEl.textContent = '⭐ ' + (s.totalStars || 0) + ' sao';
-      if (lsEl) lsEl.textContent = s.lichsuBest !== null ? ('Quiz Lịch sử: ' + s.lichsuBest + '/10đ') : 'Quiz Lịch sử: chưa thi';
-      if (d3El) d3El.textContent = s.diacau3dBest !== null ? ('Quiz 3D Địa lí: ' + s.diacau3dBest + '/10đ') : 'Quiz 3D Địa lí: chưa thi';
+      if (doneEl) doneEl.textContent = 'Ôn 5 phút: ' + lessonDoneCount + '/51 bài';
+      if (lsEl) lsEl.textContent = s.lichsuBest !== null ? ('Quiz Sử: ' + s.lichsuBest + '/10đ') : 'Quiz Sử: chưa thi';
+      if (d3El) d3El.textContent = s.diacau3dBest !== null ? ('3D Địa: ' + s.diacau3dBest + '/10đ') : '3D Địa: chưa thi';
 
       var lsBadge = document.getElementById('badge-lichsu');
       if (lsBadge && s.lichsuBest !== null) lsBadge.textContent = '🏆 ' + s.lichsuBest + 'đ';
@@ -586,19 +603,29 @@
       if (d3Badge && s.diacau3dBest !== null) d3Badge.textContent = '🏆 ' + s.diacau3dBest + 'đ';
       var hk1Rec = window.SubjectProgress.getBestScore('hk1');
       var hk1Badge = document.getElementById('badge-hk1');
-      if (hk1Badge && hk1Rec) hk1Badge.textContent = '🏆 Thi thử HK1: ' + hk1Rec.best + '/10đ';
+      if (hk1Badge && hk1Rec) hk1Badge.textContent = '🏆 ' + hk1Rec.best + '/10đ';
 
       var lessonBadges = [
         ['badge-diali', 'diali-tong'],
         ['badge-c1', 'diali-c1'],
         ['badge-c2', 'diali-c2'],
         ['badge-ct', 'diali-chituyen'],
-        ['badge-4m', 'diali-bonmua']
+        ['badge-4m', 'diali-bonmua'],
+        ['badge-su-ch01', 'su-ch01'],
+        ['badge-su-ch02', 'su-ch02'],
+        ['badge-su-ch03', 'su-ch03'],
+        ['badge-su-ch04', 'su-ch04'],
+        ['badge-su-ch05', 'su-ch05'],
+        ['badge-dia-ch03', 'dia-ch03'],
+        ['badge-dia-ch04', 'dia-ch04'],
+        ['badge-dia-ch05', 'dia-ch05'],
+        ['badge-dia-ch06', 'dia-ch06'],
+        ['badge-dia-ch07', 'dia-ch07']
       ];
       lessonBadges.forEach(function (pair) {
         var el = document.getElementById(pair[0]);
         var rec = window.SubjectProgress.getLessonStars(pair[1]);
-        if (el && rec && rec.stars > 0) el.textContent = '⭐ ' + rec.stars;
+        if (el && rec && rec.stars > 0) el.textContent = '⭐' + rec.stars;
       });
 
       if (nextEl) {
@@ -612,8 +639,8 @@
           nextEl.href = 'giai-ma-kinh-vi-do-mui-gio-3d.html';
           nextEl.innerHTML = 'Gợi ý bước tới: Chinh phục Quả Địa Cầu 3D <span class="lsdl-arrow">→</span>';
         } else {
-          nextEl.href = 'ban-do-dia-li-lop-6.html';
-          nextEl.innerHTML = 'Gợi ý bước tới: Ôn toàn cảnh 7 Chương Địa lí <span class="lsdl-arrow">→</span>';
+          nextEl.href = 'su-chuong-05-viet-nam-den-938.html#lab';
+          nextEl.innerHTML = 'Gợi ý bước tới: Chạy Sa bàn Trận Bạch Đằng 938 <span class="lsdl-arrow">→</span>';
         }
       }
     })();
